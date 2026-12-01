@@ -5,12 +5,39 @@ if C.bag.enable ~= true then return end
 --	Based on Stuffing(by Hungtar, editor Tukz)
 ----------------------------------------------------------------------------------------
 local BAGS_BACKPACK = {0, 1, 2, 3, 4, 5}
-local BAGS_BANK = {6, 7, 8, 9, 10, 11}
-local BAGS_BANK_1 = {6, 7, 8}
-local BAGS_BANK_2 = {9, 10, 11}
-local BAGS_WARBAND = {12, 13, 14, 15, 16}
-local BAGS_WARBAND_1 = {12, 13, 14}
-local BAGS_WARBAND_2 = {15, 16}
+
+-- Forever bank: every bank "tab" is a container (CharacterBankTab_1 is the base bank, the rest are bags
+-- placed in bank bag slots), so build the container lists from the client enum instead of hardcoding them
+local function GetBankContainers(prefix, firstID, count)
+	local list = {}
+	for i = 1, 20 do
+		local id = Enum.BagIndex and Enum.BagIndex[prefix..i]
+		if not id then break end
+		list[#list + 1] = id
+	end
+	if #list == 0 then
+		for i = 0, count - 1 do
+			list[#list + 1] = firstID + i
+		end
+	end
+	return list
+end
+
+local BAGS_BANK = GetBankContainers("CharacterBankTab_", 6, 9)
+local BAGS_WARBAND = GetBankContainers("AccountBankTab_", 15, 9)
+local BANK_TYPE_CHARACTER = Enum.BankType and Enum.BankType.Character or 0
+local BANK_TYPE_ACCOUNT = Enum.BankType and Enum.BankType.Account or 2
+local BANK_LAYOUT = {
+	bank = {bankType = BANK_TYPE_CHARACTER, bags = BAGS_BANK, bagIndex = Enum.BagIndex.Characterbanktab or -2, name = "StuffingBBag"},
+	warband = {bankType = BANK_TYPE_ACCOUNT, bags = BAGS_WARBAND, bagIndex = Enum.BagIndex.Accountbanktab or -3, name = "StuffingABag"},
+}
+local BANK_CONTAINER_LAYOUT = {}
+for layout, info in pairs(BANK_LAYOUT) do
+	for _, id in ipairs(info.bags) do
+		BANK_CONTAINER_LAYOUT[id] = layout
+	end
+end
+
 local ST_NORMAL = 1
 local ST_FISHBAG = 2
 local ST_SPECIAL = 3
@@ -405,18 +432,122 @@ function Stuffing:UpdateCooldowns(b)
 	end
 end
 
-local function AddBankTabSettingsToTooltip(tooltip, depositFlags)
-	if not tooltip or not depositFlags then return end
+-- Bank bag slots (Forever): a bag sits in slot N of the Characterbanktab/Accountbanktab bag index and its
+-- contents are container CharacterBankTab_N/AccountBankTab_N. Slot 1 is the base bank and holds no bag.
+local EMPTY_BAG_SLOT_TEXTURE = 136511 -- Interface\PaperDoll\UI-PaperDoll-Slot-Bag
 
-	if FlagsUtil.IsSet(depositFlags, Enum.BagSlotFlags.ExpansionCurrent) then
-		GameTooltip_AddNormalLine(tooltip, BANK_TAB_EXPANSION_ASSIGNMENT:format(BANK_TAB_EXPANSION_FILTER_CURRENT))
-	elseif FlagsUtil.IsSet(depositFlags, Enum.BagSlotFlags.ExpansionLegacy) then
-		GameTooltip_AddNormalLine(tooltip, BANK_TAB_EXPANSION_ASSIGNMENT:format(BANK_TAB_EXPANSION_FILTER_LEGACY))
+local function BankBagSlot_Pickup(self)
+	local b = self.stuffing
+	if not b or not b.purchased then return end
+	C_Container.PickupContainerItem(b.bagIndex, b.slot)
+end
+
+local function BankBagSlot_OnEnter(self)
+	local b = self.stuffing
+	if not b then return end
+
+	GameTooltip:SetOwner(self, "ANCHOR_LEFT", 19, 7)
+	GameTooltip:ClearLines()
+	if not b.purchased then
+		GameTooltip:SetText(BANK_BAG_PURCHASE)
+	elseif not (b.hasItem and GameTooltip:SetBagItem(b.bagIndex, b.slot)) then
+		GameTooltip:SetText(BANK_BAG)
+	end
+	GameTooltip:Show()
+
+	-- Highlight items of this bag
+	for _, btn in ipairs(Stuffing.buttons) do
+		if btn.bag == b.bag then
+			btn.frame.searchOverlay:Hide()
+		else
+			btn.frame.searchOverlay:Show()
+		end
+	end
+end
+
+local function BankBagSlot_OnLeave()
+	GameTooltip:Hide()
+	for _, btn in ipairs(Stuffing.buttons) do
+		btn.frame.searchOverlay:Hide()
+	end
+end
+
+function Stuffing:BankBagSlotNew(p, layout, slot)
+	local list = self.bankbag_buttons[layout]
+	if list[slot] then
+		return list[slot]
 	end
 
-	local filterList = ContainerFrameUtil_ConvertFilterFlagsToList(depositFlags)
-	if filterList then
-		GameTooltip_AddNormalLine(tooltip, BANK_TAB_DEPOSIT_ASSIGNMENTS:format(filterList), true)
+	local info = BANK_LAYOUT[layout]
+	local ret = {}
+	ret.layout = layout
+	ret.bankType = info.bankType
+	ret.bagIndex = info.bagIndex
+	ret.slot = slot
+	ret.bag = info.bags[slot]
+
+	ret.frame = CreateFrame("ItemButton", info.name..slot.."Slot", p, "")
+	Mixin(ret.frame, BackdropTemplateMixin)
+	ret.frame.stuffing = ret
+	ret.frame:SetID(slot)
+
+	ret.frame:RegisterForDrag("LeftButton")
+	ret.frame:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	ret.frame:SetScript("OnClick", BankBagSlot_Pickup)
+	ret.frame:SetScript("OnDragStart", BankBagSlot_Pickup)
+	ret.frame:SetScript("OnReceiveDrag", BankBagSlot_Pickup)
+	ret.frame:SetScript("OnEnter", BankBagSlot_OnEnter)
+	ret.frame:SetScript("OnLeave", BankBagSlot_OnLeave)
+
+	ret.frame:StyleButton()
+	ret.frame:SetTemplate("Default")
+	ret.frame:SetNormalTexture((0))
+
+	ret.icon = _G[ret.frame:GetName().."IconTexture"]
+	ret.icon:CropIcon()
+
+	list[slot] = ret
+	return ret
+end
+
+function Stuffing:BankBagSlotUpdate(b)
+	b.purchased = b.slot <= (C_Bank.FetchNumPurchasedBankTabs(b.bankType) or 0)
+
+	local texture, quality, locked
+	if b.purchased then
+		local location = ItemLocation:CreateFromBagAndSlot(b.bagIndex, b.slot)
+		if C_Item.DoesItemExist(location) then
+			texture = C_Item.GetItemIcon(location)
+			quality = C_Item.GetItemQuality(location)
+			locked = C_Item.IsLocked(location)
+		end
+	end
+	b.hasItem = texture ~= nil
+
+	b.icon:SetTexture(texture or EMPTY_BAG_SLOT_TEXTURE)
+	b.icon:SetDesaturated(not b.purchased or locked or false)
+	if not b.purchased then
+		b.icon:SetVertexColor(1, 0.1, 0.1)
+		b.frame:SetBackdropBorderColor(unpack(C.media.border_color))
+	else
+		b.icon:SetVertexColor(1, 1, 1)
+		if quality and quality > 1 then
+			local r, g, bl = C_Item.GetItemQualityColor(quality)
+			b.frame:SetBackdropBorderColor(r, g, bl)
+		else
+			b.frame:SetBackdropBorderColor(unpack(C.media.border_color))
+		end
+	end
+end
+
+function Stuffing:BankBagSlotsUpdate(layout)
+	local list = self.bankbag_buttons and self.bankbag_buttons[layout]
+	if not list then return end
+
+	for _, b in pairs(list) do
+		if b.frame:IsShown() then
+			self:BankBagSlotUpdate(b)
+		end
 	end
 end
 
@@ -429,37 +560,7 @@ function Stuffing:BagFrameSlotNew(p, slot)
 
 	local ret = {}
 
-	-- Bank and Account
-	if slot > 5 then
-		ret.slot = slot
-		local name = slot >= 12 and "StuffingABag" or "StuffingBBag"
-		slot = slot >= 12 and slot - 11 or slot - 5
-		ret.frame = CreateFrame("ItemButton", name..slot.."Slot", p, "")
-		Mixin(ret.frame, BackdropTemplateMixin)
-
-		ret.frame:SetID(ret.slot)
-		ret.frame.bagID = slot
-
-		_G[ret.frame:GetName().."IconTexture"]:SetTexture(136511)
-
-		local tooltip_show = function(self)
-			if not BankFrame.BankPanel.purchasedBankTabData then return end
-			local data = BankFrame.BankPanel.purchasedBankTabData[self.bagID]
-			if not data then return end
-
-			GameTooltip:SetOwner(self, "ANCHOR_LEFT", 19, 7)
-			GameTooltip:ClearLines()
-			GameTooltip_SetTitle(GameTooltip, data.name, NORMAL_FONT_COLOR)
-			AddBankTabSettingsToTooltip(GameTooltip, data.depositFlags)
-			GameTooltip_AddInstructionLine(GameTooltip, BANK_TAB_TOOLTIP_CLICK_INSTRUCTION)
-			GameTooltip:Show()
-		end
-
-		ret.frame:HookScript("OnEnter", tooltip_show)
-		ret.frame:HookScript("OnLeave", function() GameTooltip:Hide() end)
-
-		table.insert(self.bagframe_buttons, ret)
-	else
+	do
 		ret.frame = CreateFrame("ItemButton", "StuffingFBag"..(slot + 1).."Slot", p, "")
 		Mixin(ret.frame, BackdropTemplateMixin)
 
@@ -775,42 +876,6 @@ function Stuffing:SearchReset()
 	self.frame.detail:Show()
 end
 
-function Stuffing:ToggleSlots(frame, first)
-	local slotShow, slotHide, tabSelected, tabEmpty
-	if frame == "bank" then
-		slotShow = first and BAGS_BANK_1 or BAGS_BANK_2
-		slotHide = first and BAGS_BANK_2 or BAGS_BANK_1
-		tabSelected = first and StuffingFrameBankTab1 or StuffingFrameBankTab2
-		tabEmpty = first and StuffingFrameBankTab2 or StuffingFrameBankTab1
-		self.frame.bank_first = first
-	else
-		slotShow = first and BAGS_WARBAND_1 or BAGS_WARBAND_2
-		slotHide = first and BAGS_WARBAND_2 or BAGS_WARBAND_1
-		tabSelected = first and StuffingFrameWarbandTab1 or StuffingFrameWarbandTab2
-		tabEmpty = first and StuffingFrameWarbandTab2 or StuffingFrameWarbandTab1
-		self.frame.warband_first = first
-	end
-
-	for _, x in ipairs(slotHide) do
-		for _, v in ipairs(self.buttons) do
-			if v.bag == x then
-				v.frame:Hide()
-			end
-		end
-	end
-
-	for _, x in ipairs(slotShow) do
-		for _, v in ipairs(self.buttons) do
-			if v.bag == x then
-				v.frame:Show()
-			end
-		end
-	end
-
-	tabSelected.overlay:SetVertexColor(0.4, 0.4, 0.4, 1)
-	tabEmpty.overlay:SetVertexColor(0.1, 0.1, 0.1, 1)
-end
-
 local function DragFunction(self, mode)
 	for index = 1, select("#", self:GetChildren()) do
 		local frame = select(index, self:GetChildren())
@@ -964,51 +1029,7 @@ function Stuffing:CreateBagFrame(w)
 			end)
 		end
 
-		-- Tab
-		for i = 1, 2 do
-			f.tab = CreateFrame("Button", n.."Tab"..i, f, "")
-			f.tab:SetSize(17 + C.font.bags_font_size, 17 + C.font.bags_font_size)
-			f.tab:SetTemplate("Overlay")
-			f.tab:EnableMouse(true)
-			f.tab.text = f.tab:CreateFontString(nil, "ARTWORK")
-			f.tab.text:SetFont(C.font.bags_font, C.font.bags_font_size, C.font.bags_font_style)
-			f.tab.text:SetPoint("CENTER", 1, 0)
-			f.tab.text:SetTextColor(1, 1, 1)
-			if i == 1 then
-				f.tab:SetPoint("TOPLEFT", f, "TOPRIGHT", 3, 0)
-				f.tab.overlay:SetVertexColor(0.4, 0.4, 0.4, 1)
-				f.tab.text:SetText("1")
-			else
-				f.tab:SetPoint("TOPLEFT", _G[n.."Tab"..i-1], "BOTTOMLEFT", 0, -3)
-				f.tab.text:SetText("2")
-			end
-
-			f.tab:RegisterForClicks("AnyUp")
-			f.tab:SetScript("OnClick", function()
-				if i == 1 then
-					if w == "Bank" then
-						Stuffing:ToggleSlots("bank", true)
-					else
-						Stuffing:ToggleSlots("warband", true)
-					end
-				else
-					if w == "Bank" then
-						if not f.tab.bank then	-- need only one time, save cpu
-							Stuffing:Layout("bank_2")
-							f.tab.bank = true
-						end
-						Stuffing:ToggleSlots("bank", false)
-					else
-						if not f.tab.warband then
-							Stuffing:Layout("warband_2")
-							f.tab.warband = true
-						end
-						Stuffing:ToggleSlots("warband", false)
-					end
-				end
-				PlaySound(SOUNDKIT.IG_MAINMENU_OPTION)
-			end)
-		end
+		-- Forever bank tabs are bags, so all bank containers are shown in one frame (no 1/2 page tabs)
 
 		-- Buy button
 		fb.b_purchase = CreateFrame("ItemButton", "StuffingPurchaseButton"..w, fb, "InsecureActionButtonTemplate")
@@ -1030,11 +1051,20 @@ function Stuffing:CreateBagFrame(w)
 		fb.b_purchase.icon:CropIcon()
 		fb.b_purchase.icon:SetTexture(135769)
 
-		if C_Bank.CanPurchaseBankTab(w == "Bank" and Enum.BankType.Character or Enum.BankType.Account) then
-			fb.b_purchase:Show()
-		else
-			fb.b_purchase:Hide()
-		end
+		local purchaseBankType = w == "Bank" and BANK_TYPE_CHARACTER or BANK_TYPE_ACCOUNT
+		fb.b_purchase:HookScript("OnEnter", function(self)
+			GameTooltip:SetOwner(self, "ANCHOR_LEFT", 19, 7)
+			GameTooltip:ClearLines()
+			GameTooltip:AddLine(BANKSLOTPURCHASE)
+			local tabData = C_Bank.FetchNextPurchasableBankTabData(purchaseBankType)
+			if tabData and tabData.tabCost then
+				GameTooltip:AddLine(COSTS_LABEL.." "..GetMoneyString(tabData.tabCost, true), 1, 1, 1)
+			end
+			GameTooltip:Show()
+		end)
+		fb.b_purchase:HookScript("OnLeave", function() GameTooltip:Hide() end)
+
+		fb.b_purchase:SetShown(C_Bank.CanPurchaseBankTab(purchaseBankType))
 	end
 
 	if w == "Warband" then
@@ -1133,38 +1163,43 @@ function Stuffing:InitBank()
 	f:Hide()
 	f:SetScript("OnHide", StuffingWarband_OnHide)
 	self.warbandFrame = f
+end
 
-	-- Update bank bags icon
-	hooksecurefunc(BankFrame.BankPanel, "RefreshBankTabs", function(self)
-		if not self.purchasedBankTabData then return end
+local function GetBankLayoutFrame(layout)
+	if layout == "warband" then
+		return Stuffing.warbandFrame
+	end
+	return Stuffing.bankFrame
+end
 
-		if not BankFrame.BankPanel.purchasedBankTabData[4] then -- only first 3 bags exist
-			local data = BankFrame.BankPanel.purchasedBankTabData[1]
-			if data then
-				if data.bankType == 0 then
-					StuffingFrameBankTab1:Hide()
-					StuffingFrameBankTab2:Hide()
-				else
-					StuffingFrameWarbandTab1:Hide()
-					StuffingFrameWarbandTab2:Hide()
-				end
-			end
-		end
+-- Show only the bank buttons that this bank type supports (Forever may not have a Warband bank or auto deposit)
+function Stuffing:UpdateBankHeader(layout)
+	local f = GetBankLayoutFrame(layout)
+	if not f or not f.b_switch then return end
 
-		for _, data in pairs(self.purchasedBankTabData) do
-			if data.ID >= 12 then
-				local slot = data.ID - 11
-				if _G["StuffingABag"..slot.."Slot"] then
-					_G["StuffingABag"..slot.."SlotIconTexture"]:SetTexture(data.icon)
-				end
-			else
-				local slot = data.ID - 5
-				if _G["StuffingBBag"..slot.."Slot"] then
-					_G["StuffingBBag"..slot.."SlotIconTexture"]:SetTexture(data.icon)
-				end
-			end
-		end
-	end)
+	local bankType = BANK_LAYOUT[layout].bankType
+	local otherType = layout == "bank" and BANK_TYPE_ACCOUNT or BANK_TYPE_CHARACTER
+	local canSwitch = C_Bank.CanViewBank(otherType) and (C_Bank.FetchMaxNumBankTabs(otherType) or 0) > 0
+	f.b_switch:SetShown(canSwitch)
+
+	f.b_deposit:ClearAllPoints()
+	if canSwitch then
+		f.b_deposit:SetPoint("TOPLEFT", f.b_switch, "TOPRIGHT", 3, 0)
+	else
+		f.b_deposit:SetPoint("TOPLEFT", 10, -4)
+	end
+	f.b_deposit:SetShown(C_Bank.DoesBankTypeSupportAutoDeposit(bankType))
+end
+
+-- Re-layout an open bank frame after bags were added, removed, swapped or a bag slot was bought
+function Stuffing:UpdateBankLayout(layout)
+	local f = GetBankLayoutFrame(layout)
+	if not f or not f:IsShown() then return end
+
+	self:Layout(layout)
+	for _, x in ipairs(BANK_LAYOUT[layout].bags) do
+		self:BagSlotUpdate(x)
+	end
 end
 
 function Stuffing:InitBags()
@@ -1173,6 +1208,7 @@ function Stuffing:InitBags()
 	self.buttons = {}
 	self.bags = {}
 	self.bagframe_buttons = {}
+	self.bankbag_buttons = {bank = {}, warband = {}}
 	self.bags_num = {}
 
 	local f = self:CreateBagFrame("Bags")
@@ -1304,23 +1340,60 @@ function Stuffing:InitBags()
 	f:Hide()
 end
 
-local function TabOnClick(self, btn)
-	if not BankFrame.BankPanel.purchasedBankTabData then return end
-
-	local data = BankFrame.BankPanel.purchasedBankTabData[self.bagID]
-	if not data then return end
-
-	if btn == "RightButton" then
-		local menu = BankFrame.BankPanel.TabSettingsMenu
-		if menu then
-			if menu:IsShown() then menu:Hide() end
-			menu:SetParent(UIParent)
-			menu:ClearAllPoints()
-			menu:SetPoint("CENTER", 0, 100)
-			menu:EnableMouse(true)
-			menu:SetFrameStrata("DIALOG")
-			menu:OnOpenTabSettingsRequested(self:GetID())
+-- Remove buttons of slots that no longer exist (bag removed or swapped for a smaller one)
+function Stuffing:PruneSlots(bagList)
+	for _, bag in ipairs(bagList) do
+		local numSlots = C_Container.GetContainerNumSlots(bag)
+		for i = #self.buttons, 1, -1 do
+			local v = self.buttons[i]
+			if v.bag == bag and v.slot > numSlots then
+				v.frame:Hide()
+				v.frame.lock = false
+				table.insert(trashButton, #trashButton + 1, v.frame)
+				table.remove(self.buttons, i)
+			end
 		end
+	end
+end
+
+-- Bank bag slots bar: one button per bank bag slot (slot 1 is the base bank), plus the purchase button
+function Stuffing:LayoutBankBags(layout, f)
+	local fb = f.bags_frame
+	local bankType = BANK_LAYOUT[layout].bankType
+	local maxTabs = C_Bank.FetchMaxNumBankTabs(bankType) or 0
+	local canPurchase = C_Bank.CanPurchaseBankTab(bankType)
+	local bsize = C.bag.button_size
+
+	if fb.b_purchase then
+		fb.b_purchase:SetShown(canPurchase)
+	end
+
+	local idx = 0
+	for slot = 2, maxTabs do
+		local b = self:BankBagSlotNew(fb, layout, slot)
+		b.frame:ClearAllPoints()
+		b.frame:SetPoint("LEFT", fb, "LEFT", 10 + (idx * bsize) + (idx * C.bag.button_space), 0)
+		b.frame:SetSize(bsize, bsize)
+		b.frame:Show()
+		self:BankBagSlotUpdate(b)
+		idx = idx + 1
+	end
+
+	for slot, b in pairs(self.bankbag_buttons[layout]) do
+		if slot > maxTabs then
+			b.frame:Hide()
+		end
+	end
+
+	local count = idx + (canPurchase and 1 or 0)
+	if bag_bars == 1 and count > 0 then
+		fb:SetClampedToScreen(1)
+		fb:SetTemplate("Transparent")
+		fb:SetHeight(2 * 10 + bsize)
+		fb:SetWidth(2 * 10 + (count * bsize) + ((count - 1) * C.bag.button_space))
+		fb:Show()
+	else
+		fb:Hide()
 	end
 end
 
@@ -1328,35 +1401,20 @@ function Stuffing:Layout(type)
 	local slots = 0
 	local rows = 0
 	local off = 20
-	local cols, f, bsf, bs
-	local mult = 0
+	local cols, f, bs
 
 	if type == "bank" then
-		bsf = BAGS_BANK
-		bs = BAGS_BANK_1
-		cols = C.bag.bank_columns
-		f = self.bankFrame
-	elseif type == "bank_2" then
-		bsf = BAGS_BANK
-		bs = BAGS_BANK_2
+		bs = BAGS_BANK
 		cols = C.bag.bank_columns
 		f = self.bankFrame
 	elseif type == "warband" then
-		bsf = BAGS_WARBAND
-		bs = BAGS_WARBAND_1
-		cols = C.bag.bank_columns
-		f = self.warbandFrame
-	elseif type == "warband_2" then
-		bsf = BAGS_WARBAND
-		bs = BAGS_WARBAND_2
+		bs = BAGS_WARBAND
 		cols = C.bag.bank_columns
 		f = self.warbandFrame
 	else
-		bsf = BAGS_BACKPACK
 		bs = BAGS_BACKPACK
 		cols = C.bag.bag_columns
 		f = self.frame
-		mult = 1
 
 		f.editbox:SetFont(C.media.normal_font, C.font.bags_font_size + 3, "")
 		f.detail:SetFont(C.font.bags_font, C.font.bags_font_size, C.font.bags_font_style)
@@ -1366,63 +1424,70 @@ function Stuffing:Layout(type)
 	f:SetClampedToScreen(1)
 	f:SetTemplate("Transparent")
 
+	self:PruneSlots(bs)
+
 	-- Bag frame stuff
 	local fb = f.bags_frame
-	if bag_bars == 1 then
-		fb:SetClampedToScreen(1)
-		fb:SetTemplate("Transparent")
-
-		local bsize = C.bag.button_size
-
-		local w = 2 * 10
-		w = w + ((#bsf - mult) * bsize) + ((#bsf - 1 - mult) * C.bag.button_space)
-
-		fb:SetHeight(2 * 10 + bsize)
-		fb:SetWidth(w)
-		fb:Show()
+	if type then
+		self:LayoutBankBags(type, f)
 	else
-		fb:Hide()
-	end
+		if bag_bars == 1 then
+			fb:SetClampedToScreen(1)
+			fb:SetTemplate("Transparent")
 
-	local idx = 0
-	for _, v in ipairs(bsf) do
-		if (not type and v <= 4) or (type and v ~= -1) then
 			local bsize = C.bag.button_size
-			local b = self:BagFrameSlotNew(fb, v)
-			local xoff = 10
 
-			xoff = xoff + (idx * bsize) + (idx * C.bag.button_space)
+			local w = 2 * 10
+			w = w + ((#BAGS_BACKPACK - 1) * bsize) + ((#BAGS_BACKPACK - 2) * C.bag.button_space)
 
-			b.frame:ClearAllPoints()
-			b.frame:SetPoint("LEFT", fb, "LEFT", xoff, 0)
-			b.frame:SetSize(bsize, bsize)
+			fb:SetHeight(2 * 10 + bsize)
+			fb:SetWidth(w)
+			fb:Show()
+		else
+			fb:Hide()
+		end
 
-			local btns = self.buttons
-			b.frame:HookScript("OnEnter", function()
-				local bag
-				if type then bag = v else bag = v + 1 end
+		local idx = 0
+		for _, v in ipairs(BAGS_BACKPACK) do
+			if v <= 4 then
+				local bsize = C.bag.button_size
+				local b = self:BagFrameSlotNew(fb, v)
+				local xoff = 10
 
-				for _, val in ipairs(btns) do
-					if val.bag == bag then
-						val.frame.searchOverlay:Hide()
-					else
-						val.frame.searchOverlay:Show()
-					end
+				xoff = xoff + (idx * bsize) + (idx * C.bag.button_space)
+
+				b.frame:ClearAllPoints()
+				b.frame:SetPoint("LEFT", fb, "LEFT", xoff, 0)
+				b.frame:SetSize(bsize, bsize)
+
+				if not b.hooked then
+					local btns = self.buttons
+					b.frame:HookScript("OnEnter", function()
+						local bag = v + 1
+
+						for _, val in ipairs(btns) do
+							if val.bag == bag then
+								val.frame.searchOverlay:Hide()
+							else
+								val.frame.searchOverlay:Show()
+							end
+						end
+					end)
+
+					b.frame:HookScript("OnLeave", function()
+						for _, btn in ipairs(btns) do
+							btn.frame.searchOverlay:Hide()
+						end
+					end)
+					b.hooked = true
 				end
-			end)
 
-			b.frame:HookScript("OnLeave", function()
-				for _, btn in ipairs(btns) do
-					btn.frame.searchOverlay:Hide()
-				end
-			end)
+				b.frame:SetScript("OnClick", nil)
 
-			b.frame:SetScript("OnClick", type and TabOnClick or nil)
-
-			idx = idx + 1
+				idx = idx + 1
+			end
 		end
 	end
-
 	for _, i in ipairs(bs) do
 		local x = C_Container.GetContainerNumSlots(i)
 		if x > 0 then
@@ -1609,17 +1674,11 @@ function Stuffing:SortBags()
 	BS_clearData()
 
 	local bagList
-	if Stuffing.warbandFrame and Stuffing.warbandFrame:IsShown() then
-		if self.frame.warband_first then
-			bagList = {14, 13, 12}
-		else
-			bagList = {16, 15}
-		end
-	elseif Stuffing.bankFrame and Stuffing.bankFrame:IsShown() then
-		if self.frame.bank_first then
-			bagList = {8, 7, 6}
-		else
-			bagList = {11, 10, 9}
+	local bankBags = (Stuffing.warbandFrame and Stuffing.warbandFrame:IsShown()) and BAGS_WARBAND or (Stuffing.bankFrame and Stuffing.bankFrame:IsShown()) and BAGS_BANK
+	if bankBags then
+		bagList = {}
+		for i = #bankBags, 1, -1 do
+			bagList[#bagList + 1] = bankBags[i]
 		end
 	else
 		bagList = {4, 3, 2, 1, 0}
@@ -1888,6 +1947,10 @@ function Stuffing:ADDON_LOADED(addon)
 	self:RegisterEvent("BAG_UPDATE_COOLDOWN")
 	self:RegisterEvent("BAG_CONTAINER_UPDATE")
 	self:RegisterEvent("BAG_UPDATE_DELAYED")
+	self:RegisterEvent("BANK_TABS_CHANGED")
+	if not C_EventUtils or C_EventUtils.IsEventValid("PLAYER_ACCOUNT_BANK_TAB_SLOTS_CHANGED") then
+		self:RegisterEvent("PLAYER_ACCOUNT_BANK_TAB_SLOTS_CHANGED")
+	end
 
 	self:InitBags()
 
@@ -1919,6 +1982,17 @@ function Stuffing:ADDON_LOADED(addon)
 	BankFrame:SetAlpha(0)
 	BankFrame:ClearAllPoints()
 	BankFrame:SetPoint("TOPLEFT")
+
+	-- The Forever BankFrame reads the active bank type from BankPanel while it is shown and errors
+	-- (FetchMaxNumBankTabs bad argument #1) if BankPanel is hidden. BankPanel is hidden on BANKFRAME_CLOSED
+	-- to drop the tainted bank type, so show it again right before BankFrame selects its tab on the next open.
+	if BankPanel and BankFrame.RefreshTabVisibility then
+		hooksecurefunc(BankFrame, "RefreshTabVisibility", function()
+			if not BankPanel:IsShown() then
+				BankPanel:Show()
+			end
+		end)
+	end
 end
 
 function Stuffing:PLAYER_ENTERING_WORLD()
@@ -1927,25 +2001,36 @@ function Stuffing:PLAYER_ENTERING_WORLD()
 	ToggleBackpack()
 end
 
-function Stuffing:PLAYERBANKSLOTS_CHANGED()
-	if self.bankFrame and self.bankFrame:IsShown() then
-		self:BagSlotUpdate(-1)
-	end
-end
+-- Re-layout an open bank frame if any of its bags changed size, otherwise just refresh its bag slots
+local function CheckBankLayout(layout)
+	local f = GetBankLayoutFrame(layout)
+	if not f or not f:IsShown() then return end
 
-local function UpdateTab(id)
-	if Stuffing.bankFrame and Stuffing.bankFrame:IsShown() then
-		if id > 8 and Stuffing.frame.bank_first then
-			Stuffing:ToggleSlots("bank", true)
-		elseif id < 9 and not Stuffing.frame.bank_first then
-			Stuffing:ToggleSlots("bank", false)
+	for _, i in ipairs(BANK_LAYOUT[layout].bags) do
+		if (Stuffing.bags_num[i] or 0) ~= C_Container.GetContainerNumSlots(i) then
+			Stuffing:UpdateBankLayout(layout)
+			return
 		end
 	end
+	Stuffing:BankBagSlotsUpdate(layout)
+end
+
+function Stuffing:PLAYERBANKSLOTS_CHANGED()
+	CheckBankLayout("bank")
+end
+
+function Stuffing:PLAYER_ACCOUNT_BANK_TAB_SLOTS_CHANGED()
+	CheckBankLayout("warband")
+end
+
+function Stuffing:BANK_TABS_CHANGED(bankType)
+	local layout = bankType == BANK_TYPE_ACCOUNT and "warband" or "bank"
+	self:UpdateBankHeader(layout)
+	self:UpdateBankLayout(layout)
 end
 
 function Stuffing:BAG_UPDATE(id)
 	self:BagSlotUpdate(id)
-	UpdateTab(id) -- prevent changing tab
 end
 
 function Stuffing:BAG_UPDATE_DELAYED()
@@ -1953,9 +2038,12 @@ function Stuffing:BAG_UPDATE_DELAYED()
 		local numSlots = C_Container.GetContainerNumSlots(i)
 		if self.bags_num[i] and self.bags_num[i] ~= numSlots then
 			self:Layout()
-			return
+			break
 		end
 	end
+
+	CheckBankLayout("bank")
+	CheckBankLayout("warband")
 end
 
 function Stuffing:ITEM_LOCK_CHANGED(bag, slot)
@@ -1973,6 +2061,7 @@ function Stuffing:BANKFRAME_OPENED()
 		self:InitBank()
 	end
 
+	self:UpdateBankHeader("bank")
 	self:Layout("bank")
 	for _, x in ipairs(BAGS_BANK) do
 		self:BagSlotUpdate(x)
@@ -1981,17 +2070,16 @@ function Stuffing:BANKFRAME_OPENED()
 	self.bankFrame:Show()
 	Stuffing_Open()
 
-	self:Layout("warband")
-	for _, x in ipairs(BAGS_WARBAND) do
-		self:BagSlotUpdate(x)
+	if C_Bank.CanViewBank(BANK_TYPE_ACCOUNT) then
+		self:UpdateBankHeader("warband")
+		self:Layout("warband")
+		for _, x in ipairs(BAGS_WARBAND) do
+			self:BagSlotUpdate(x)
+		end
 	end
 
-	-- Reset selected tab
-	Stuffing:ToggleSlots("bank", true)
-	Stuffing:ToggleSlots("warband", true)
-
 	-- If open via Warband Bank Distance Inhibitor
-	if not C_Bank.CanViewBank(Enum.BankType.Character) and C_Bank.CanViewBank(Enum.BankType.Account) then
+	if not C_Bank.CanViewBank(BANK_TYPE_CHARACTER) and C_Bank.CanViewBank(BANK_TYPE_ACCOUNT) then
 		StuffingSwitchButtonBank:Click()
 	end
 end
@@ -2000,7 +2088,10 @@ function Stuffing:BANKFRAME_CLOSED()
 	if self.bankFrame then
 		self.bankFrame:Hide()
 	end
-	BankPanel:Hide() -- fix taint UseContainerItem() after close bank
+	if self.warbandFrame then
+		self.warbandFrame:Hide()
+	end
+	BankPanel:Hide() -- fix taint UseContainerItem() after close bank (shown again by the RefreshTabVisibility hook)
 end
 
 function Stuffing:PLAYER_INTERACTION_MANAGER_FRAME_SHOW(...)
@@ -2024,7 +2115,7 @@ end
 function Stuffing:BAG_CLOSED(id)
 	local b = self.bags[id]
 	if b then
-		table.remove(self.bags, id)
+		self.bags[id] = nil -- keyed by bag ID, table.remove would shift the other bags
 		b:Hide()
 		table.insert(trashBag, #trashBag + 1, b)
 		self.bags_num[id] = -1
@@ -2050,8 +2141,11 @@ function Stuffing:BAG_CLOSED(id)
 			break
 		end
 	end
-	if id > 5 then
-		Stuffing_Close() -- prevent graphical bug with empty slots
+
+	-- A bank bag was removed: re-layout the open bank instead of closing everything
+	local layout = BANK_CONTAINER_LAYOUT[id]
+	if layout then
+		self:UpdateBankLayout(layout)
 	end
 end
 
@@ -2080,6 +2174,9 @@ function Stuffing:BAG_CONTAINER_UPDATE()
 			_G[v.frame:GetName().."IconTexture"]:SetTexture(bag_tex)
 		end
 	end
+
+	CheckBankLayout("bank")
+	CheckBankLayout("warband")
 end
 
 -- Kill Blizzard functions
