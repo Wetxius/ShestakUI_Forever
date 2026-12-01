@@ -165,16 +165,32 @@ local function LoadSkin()
 
 	BankPanel.MoneyFrame.Border:Hide()
 
-	BankPanel.AutoDepositFrame.DepositButton:SkinButton()
+	-- Forever (Camelot) BankPanel has no AutoDepositFrame and BankFrame has no TabSystem
+	if BankPanel.AutoDepositFrame then
+		BankPanel.AutoDepositFrame.DepositButton:SkinButton()
+	end
 	T.SkinCloseButton(BankFrameCloseButton, BankFrame.backdrop)
 
-	hooksecurefunc(BankPanel, "GenerateItemSlotsForSelectedTab", SkinItemSlots)
+	local function SkinBankItemSlots(self)
+		for button in self.itemButtonPool:EnumerateActive() do
+			SkinBagSlots(button)
+			-- Camelot bank buttons re-apply the slot atlas on every refresh
+			local normal = button:GetNormalTexture()
+			if normal then
+				normal:SetAlpha(0)
+			end
+		end
+	end
+
+	hooksecurefunc(BankPanel, "GenerateItemSlotsForSelectedTab", SkinBankItemSlots)
 
 	-- Tabs
-	for i = 1, 3 do
-		local tab = select(i, BankFrame.TabSystem:GetChildren())
-		if tab then
-			T.SkinTab(tab)
+	if BankFrame.TabSystem then
+		for i = 1, 3 do
+			local tab = select(i, BankFrame.TabSystem:GetChildren())
+			if tab then
+				T.SkinTab(tab)
+			end
 		end
 	end
 
@@ -203,6 +219,7 @@ local function LoadSkin()
 	end
 
 	hooksecurefunc(BankPanel, "RefreshBankTabs", function(self)
+		if not self.bankTabPool then return end -- not created when bank tabs are player bags (Forever)
 		for tab in self.bankTabPool:EnumerateActive() do
 			SkinBankTab(tab)
 		end
@@ -211,7 +228,14 @@ local function LoadSkin()
 
 	BankPanel.MoneyFrame.WithdrawButton:SkinButton()
 	BankPanel.MoneyFrame.DepositButton:SkinButton()
-	T.SkinCheckBox(BankPanel.AutoDepositFrame.IncludeReagentsCheckbox)
+	if BankPanel.AutoDepositFrame then
+		T.SkinCheckBox(BankPanel.AutoDepositFrame.IncludeReagentsCheckbox)
+	end
+
+	-- Forever bank bag slot purchase button
+	if BankPanel.PurchaseButton then
+		BankPanel.PurchaseButton:SkinButton()
+	end
 
 	BankPanel.PurchasePrompt:StripTextures()
 	BankPanel.PurchasePrompt:CreateBackdrop("Overlay")
