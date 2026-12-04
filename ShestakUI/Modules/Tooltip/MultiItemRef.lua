@@ -4,26 +4,15 @@ if C.tooltip.enable ~= true then return end
 ----------------------------------------------------------------------------------------
 --	Multi ItemRefTooltip
 ----------------------------------------------------------------------------------------
-local tips = {[1] = _G["ItemRefTooltip"]}
+-- ItemRefTooltip itself is left to Blizzard. Replacing or calling its SetHyperlink from an addon
+-- taints link clicks, then Blizzard's ItemRefSetHyperlink fails on secret values in instances.
+-- When a click replaces the link ItemRefTooltip shows, the previous link moves to an extra tooltip.
+local tips = {}
 local types = {item = true, enchant = true, spell = true, quest = true, unit = true, talent = true, achievement = true, glyph = true, instancelock = true, currency = true}
-local shown
+local mainLink, mainInfo
 
-local CreateTip = function(link)
-	for _, v in ipairs(tips) do
-		for _, tip in ipairs(tips) do
-			if tip:IsShown() and tip.link == link then
-				tip.link = nil
-				HideUIPanel(tip)
-				return
-			end
-		end
-		if not v:IsShown() then
-			v.link = link
-			return v
-		end
-	end
-
-	local num = #tips + 1
+local CreateTip = function()
+	local num = #tips + 2
 	local tip = CreateFrame("GameTooltip", "ItemRefTooltip"..num, UIParent, "GameTooltipTemplate")
 	if num == 2 then
 		tip:SetPoint("LEFT", ItemRefTooltip, "RIGHT", 3, 0)
@@ -51,10 +40,27 @@ local CreateTip = function(link)
 
 	table.insert(UISpecialFrames, tip:GetName())
 
-	tip.link = link
-	tips[num] = tip
+	tips[#tips + 1] = tip
 
 	return tip
+end
+
+local FindTip = function(link)
+	for _, tip in ipairs(tips) do
+		if tip:IsShown() and tip.link == link then
+			return tip
+		end
+	end
+end
+
+local GetFreeTip = function()
+	for _, tip in ipairs(tips) do
+		if not tip:IsShown() then
+			return tip
+		end
+	end
+
+	return CreateTip()
 end
 
 local ShowTip = function(tip, link)
@@ -62,21 +68,39 @@ local ShowTip = function(tip, link)
 	if not tip:IsShown() then
 		tip:SetOwner(UIParent, "ANCHOR_PRESERVE")
 	end
-	shown = true
 	tip:SetHyperlink(link)
-	shown = nil
+	tip.link = link
 end
 
-local SetHyperlink = _G.ItemRefTooltip.SetHyperlink
-function _G.ItemRefTooltip:SetHyperlink(link, ...)
-	local handled = strsplit(":", link)
-	if not InCombatLockdown() and not IsModifiedClick() and handled and types[handled] and not shown then
-		local tip = CreateTip(link)
-		if tip then
-			ShowTip(tip, link)
-		end
-		return
+hooksecurefunc(ItemRefTooltip, "SetHyperlink", function(self, link)
+	local oldLink = mainLink
+	mainLink, mainInfo = nil, nil
+	if not self:IsShown() or T.IsSecretValue(link) then return end
+	mainLink, mainInfo = link, self:GetPrimaryTooltipInfo()
+
+	local linkType = strsplit(":", link)
+	if not oldLink or oldLink == link or not types[linkType] or InCombatLockdown() or IsModifiedClick() then return end
+
+	-- ItemRefTooltip shows the link now, close its copy in an extra tooltip
+	local tip = FindTip(link)
+	if tip then
+		HideUIPanel(tip)
 	end
 
-	SetHyperlink(self, link, ...)
-end
+	-- Keep the link ItemRefTooltip showed before
+	if not FindTip(oldLink) then
+		ShowTip(GetFreeTip(), oldLink)
+	end
+end)
+
+-- Forget the link once ItemRefTooltip hides or shows other content
+ItemRefTooltip:HookScript("OnHide", function()
+	mainLink, mainInfo = nil, nil
+end)
+
+-- SetHyperlink replaces the info list before it clears the lines, other content leaves the list in place
+ItemRefTooltip:HookScript("OnTooltipCleared", function(self)
+	if mainInfo and self:GetPrimaryTooltipInfo() == mainInfo then
+		mainLink, mainInfo = nil, nil
+	end
+end)
