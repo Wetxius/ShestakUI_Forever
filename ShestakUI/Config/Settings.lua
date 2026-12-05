@@ -681,5 +681,4 @@ C["misc"] = {
 	["click_cast"] = false,						-- Simple click2cast spell binder
 	["click_cast_filter"] = false,				-- Ignore Player and Target frames for click2cast
 	["chars_currency"] = false,					-- Tracks your currency tokens across multiple characters
-	["mail_buttons"] = true,					-- "All" and "Money" buttons in the mailbox (turn off when another mail addon adds its own)
 }

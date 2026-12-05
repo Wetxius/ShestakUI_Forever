@@ -93,9 +93,6 @@ local function LoadSkin()
 	SendMailMailButton:SkinButton()
 	SendMailCancelButton:SkinButton()
 
-	-- Blizzard's Open All button shows when ShestakUI's mail buttons are turned off
-	if OpenAllMail then OpenAllMail:SkinButton() end
-
 	SendMailSendMoneyButton:SetSize(18, 18)
 	SendMailCODButton:SetSize(18, 18)
 	T.SkinCheckBox(SendMailSendMoneyButton)
