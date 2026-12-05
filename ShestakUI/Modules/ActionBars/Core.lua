@@ -432,9 +432,47 @@ if not C.actionbar.show_grid then
 		tinsert(allButtons, button)
 	end
 
+	-- Buttons made transparent here, so they are shown again once they get an action
+	local hiddenByGrid = {}
+
+	-- Something that can be put on a button is on the cursor.
+	-- After a swap this is the action that was on the target button.
+	local function CursorHasAction()
+		local cursorType = GetCursorInfo()
+		return cursorType and cursorType ~= "money" and cursorType ~= "merchant"
+	end
+
+	local function UpdateGrid(showActions)
+		local dragging = CursorHasAction()
+		for i = 1, #allButtons do
+			local button = allButtons[i]
+			if dragging then
+				button:SetAlpha(1)
+				hiddenByGrid[button] = nil
+			elseif not button:HasAction() then
+				button:SetAlpha(0)
+				hiddenByGrid[button] = true
+			elseif showActions or hiddenByGrid[button] then
+				button:SetAlpha(1)
+				hiddenByGrid[button] = nil
+			end
+		end
+	end
+
+	local updatePending
+	local function QueueUpdate()
+		if updatePending then return end
+		updatePending = true
+		C_Timer.After(0.05, function()
+			updatePending = nil
+			UpdateGrid()
+		end)
+	end
+
 	local frame = CreateFrame("Frame")
 	frame:RegisterEvent("ACTIONBAR_SHOWGRID")
 	frame:RegisterEvent("ACTIONBAR_HIDEGRID")
+	frame:RegisterEvent("ACTIONBAR_SLOT_CHANGED")
 	frame:RegisterEvent("PLAYER_ENTERING_WORLD")
 	frame:RegisterEvent("ACTIONBAR_PAGE_CHANGED")
 	frame:RegisterEvent("ACTIONBAR_UPDATE_STATE")
@@ -444,25 +482,13 @@ if not C.actionbar.show_grid then
 			for i = 1, #allButtons do
 				allButtons[i]:SetAlpha(1)
 			end
+			wipe(hiddenByGrid)
 		elseif event == "ACTIONBAR_PAGE_CHANGED" or event == "ACTIONBAR_UPDATE_STATE" or event == "UPDATE_VEHICLE_ACTIONBAR" then
 			C_Timer.After(0.02, function()
-				for i = 1, #allButtons do
-					local button = allButtons[i]
-					button:SetAlpha(1)
-					if not button:HasAction() then
-						button:SetAlpha(0)
-					end
-				end
+				UpdateGrid(true)
 			end)
 		else
-			C_Timer.After(0.05, function()
-				for i = 1, #allButtons do
-					local button = allButtons[i]
-					if not button:HasAction() then
-						button:SetAlpha(0)
-					end
-				end
-			end)
+			QueueUpdate()
 		end
 	end)
 end
