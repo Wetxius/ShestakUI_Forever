@@ -688,3 +688,5 @@ L.misc_click_cast_desc = "Allows you to assign spells (analog Clique) to the mou
 L.misc_click_cast_filter = "Ignore Player and Target frames"
 L.misc_chars_currency = "Tracks your currency tokens across multiple characters"
 L.misc_chars_currency_desc = "Hover over the icon of the required currency in the character window to display information in the tooltip"
+L.misc_mail_buttons = "'All' and 'Money' buttons in the mailbox"
+L.misc_mail_buttons_desc = "Turn off if you use another mail addon with its own Open All button (Postal, OpenAll and TSM Mailing already turn these off automatically). Blizzard's Open All button shows instead when this is off."

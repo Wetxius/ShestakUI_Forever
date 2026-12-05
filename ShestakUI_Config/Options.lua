@@ -3392,6 +3392,9 @@ do
 
 	local chars_currency = ns.CreateCheckBox(parent, "chars_currency")
 	chars_currency:SetPoint("TOPLEFT", click_cast_filter, "BOTTOMLEFT", -20, 0)
+
+	local mail_buttons = ns.CreateCheckBox(parent, "mail_buttons")
+	mail_buttons:SetPoint("TOPLEFT", chars_currency, "BOTTOMLEFT", 0, 0)
 end
 
 ----------------------------------------------------------------------------------------
