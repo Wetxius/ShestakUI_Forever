@@ -6,6 +6,19 @@ local STATE = {}
 
 local unitIsUnit = Private.unitIsUnit
 
+-- ShestakUI: crop the round 2D portrait to the shape of the frame instead of stretching it.
+-- Uses the largest rectangle with the frame's aspect ratio that fits inside the portrait's
+-- round mask, so a square frame keeps the usual 0.15 - 0.85 crop.
+local function CropPortrait(element)
+	local width, height = element:GetSize()
+	local x, y = 0.35, 0.35
+	if(not issecretvalue(width) and not issecretvalue(height) and width > 0 and height > 0) then
+		local scale = 0.35 * math.sqrt(2) / math.sqrt(width * width + height * height)
+		x, y = width * scale, height * scale
+	end
+	element.Icon:SetTexCoord(0.5 - x, 0.5 + x, 0.5 - y, 0.5 + y)
+end
+
 local function Update(self, event, unit)
 	if(not unit or not unitIsUnit(self.__unit, unit)) then return end
 
@@ -33,18 +46,37 @@ local function Update(self, event, unit)
 
 	if(hasStateChanged) then
 		if(element:IsObjectType('PlayerModel')) then
+			-- ShestakUI: SetUnit needs access to the unit's identity. In secret protected areas
+			-- (battlegrounds, dungeons, raids, delves, Mythic+) mobs and enemy players have a
+			-- secret identity, so the 3D model stays empty. Show the 2D portrait there instead.
+			local modelBlocked = isAvailable and C_Secrets and C_Secrets.ShouldUnitIdentityBeSecret(unit)
+
 			if(not isAvailable) then
 				element:SetCamDistanceScale(0.25)
 				element:SetPortraitZoom(0)
 				element:SetPosition(0, 0, 0.25)
 				element:ClearModel()
 				element:SetModel([[Interface\Buttons\TalkToMeQuestionMark.m2]])
+			elseif(modelBlocked) then
+				element:ClearModel()
 			else
 				element:SetCamDistanceScale(1)
 				element:SetPortraitZoom(1)
 				element:SetPosition(0, 0, 0)
 				element:ClearModel()
-				element:SetUnit(unit)
+				if(element:SetUnit(unit) == false) then
+					modelBlocked = true
+				end
+			end
+
+			if(element.fallback2D and element.Icon) then
+				if(modelBlocked) then
+					SetPortraitTexture(element.Icon, unit)
+					CropPortrait(element)
+					element.Icon:Show()
+				else
+					element.Icon:Hide()
+				end
 			end
 		else
 			-- SheatakUI
@@ -53,7 +85,7 @@ local function Update(self, event, unit)
 				element.Icon:SetAtlas("classicon-"..class)
 			else
 				SetPortraitTexture(element.Icon, unit)
-				element.Icon:SetTexCoord(0.15, 0.85, 0.15, 0.85)
+				CropPortrait(element)
 			end
 		end
 

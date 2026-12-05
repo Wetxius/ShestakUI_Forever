@@ -551,6 +551,9 @@ local function Shared(self, unit)
 
 			if C.unitframe.portrait_type == "ICONS" then
 				self.Portrait.classIcons = true
+			elseif C.unitframe.portrait_type == "3D" then
+				-- Show the 2D portrait when the 3D model can't be used (secret protected areas)
+				self.Portrait.fallback2D = true
 			end
 
 			self.Portrait:CreateBackdrop("Transparent")
