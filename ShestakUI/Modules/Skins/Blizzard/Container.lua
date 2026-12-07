@@ -15,7 +15,10 @@ local function LoadSkin()
 			button:StyleButton()
 			button:SetTemplate("Default")
 
-			icon:CropIcon()
+			icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+			icon:ClearAllPoints()
+			icon:SetPoint("TOPLEFT", 2, -2)
+			icon:SetPoint("BOTTOMRIGHT", -2, 2)
 
 			button.Count:SetFont(C.font.bags_font, C.font.bags_font_size, C.font.bags_font_style)
 			button.Count:SetShadowOffset(C.font.bags_font_shadow and 1 or 0, C.font.bags_font_shadow and -1 or 0)
@@ -43,10 +46,22 @@ local function LoadSkin()
 	BagItemSearchBox:CreateBackdrop("Overlay")
 	BagItemSearchBox.backdrop:SetPoint("TOPLEFT", 13, 0)
 	BagItemSearchBox.backdrop:SetPoint("BOTTOMRIGHT", -2, 0)
-	BagItemSearchBox:ClearAllPoints()
-	BagItemSearchBox:SetPoint("TOPRIGHT", BagItemAutoSortButton, "TOPLEFT", -3, 0)
-	BagItemSearchBox.ClearAllPoints = T.dummy
-	BagItemSearchBox.SetPoint = T.dummy
+	-- Re-anchor after Blizzard places the search box instead of replacing its ClearAllPoints/SetPoint.
+	-- Blizzard calls them from ContainerFrameMixin:UpdateSearchBox, so replacing them tainted every bag open,
+	-- including the one in BankFrame:OnShow. BankPanel.bankType was then set while tainted and
+	-- C_Bank.PurchaseBankTab() in the CONFIRM_BUY_BANK_TAB popup was blocked.
+	local function AnchorSearchBox(_, searchBox)
+		searchBox:ClearAllPoints()
+		searchBox:SetPoint("TOPRIGHT", BagItemAutoSortButton, "TOPLEFT", -3, 0)
+	end
+	AnchorSearchBox(nil, BagItemSearchBox)
+	hooksecurefunc(ContainerFrameCombinedBags, "SetSearchBoxPoint", AnchorSearchBox)
+	for i = 1, NUM_CONTAINER_FRAMES do
+		local frame = _G["ContainerFrame"..i]
+		if frame and frame.SetSearchBoxPoint then
+			hooksecurefunc(frame, "SetSearchBoxPoint", AnchorSearchBox)
+		end
+	end
 
 	BagItemAutoSortButton:SetSize(18, 18)
 	BagItemAutoSortButton:StyleButton()
@@ -63,9 +78,6 @@ local function LoadSkin()
 	T.SkinCloseButton(ContainerFrameCombinedBags.CloseButton)
 
 	local point, anchor, attachTo, x, y = unpack(C.position.bag)
-	if C.minimap.on_top then
-		point, anchor, attachTo, x, y = "BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -23, 22
-	end
 	hooksecurefunc(ContainerFrameCombinedBags, "SetPoint", function(self, _, _, _, newx, newy)
 		if newx ~= x and newy ~= y then
 			ContainerFrameCombinedBags:ClearAllPoints()
@@ -209,7 +221,10 @@ local function LoadSkin()
 			button.SelectedTexture:SetPoint("TOPLEFT", 2, -2)
 			button.SelectedTexture:SetPoint("BOTTOMRIGHT", -2, 2)
 
-			button.Icon:CropIcon()
+			button.Icon:ClearAllPoints()
+			button.Icon:SetPoint("TOPLEFT", 2, -2)
+			button.Icon:SetPoint("BOTTOMRIGHT", -2, 2)
+			button.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 
 			button.styled = true
 		end
