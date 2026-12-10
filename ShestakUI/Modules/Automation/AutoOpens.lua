@@ -54,6 +54,8 @@ end)
 
 frame:Register("BAG_UPDATE_DELAYED", function()
 	if atBank or atMail or atMerchant then return end
+	-- With a trade or auction window open, UseContainerItem puts the item into that window instead of opening it
+	if InCombatLockdown() or (TradeFrame and TradeFrame:IsShown()) or (AuctionHouseFrame and AuctionHouseFrame:IsShown()) then return end
 	for bag = 0, 4 do
 		for slot = 0, C_Container.GetContainerNumSlots(bag) do
 			local _, _, locked, _, _, lootable, _, _, _, id = GetContainerItemInfo(bag, slot)
