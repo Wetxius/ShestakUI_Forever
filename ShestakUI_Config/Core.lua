@@ -716,7 +716,7 @@ ns.addCategory = function(name, text, subText, num)
 		local PrevPageButton = CreateFrame("Button", baseName..name.."PrevButton", ShestakUIOptionsPanel)
 		PrevPageButton:SetPoint("TOPRIGHT", -45, -44)
 		PrevPageButton:SetSize(28, 28)
-		PrevPageButton:SetHighlightTexture("Interface\Buttons\UI-Common-MouseHilight")
+		PrevPageButton:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight")
 		PrevPageButton:Hide()
 		PrevPageButton:Disable()
 
@@ -727,7 +727,7 @@ ns.addCategory = function(name, text, subText, num)
 		local NextPageButton = CreateFrame("Button", baseName..name.."NextButton", PrevPageButton)
 		NextPageButton:SetPoint("LEFT", PrevPageButton, "RIGHT", 5, 0)
 		NextPageButton:SetSize(28, 28)
-		NextPageButton:SetHighlightTexture("Interface\Buttons\UI-Common-MouseHilight")
+		NextPageButton:SetHighlightTexture("Interface\\Buttons\\UI-Common-MouseHilight")
 
 		panel.currentPage = 1
 		panel.maxPages = numPages
