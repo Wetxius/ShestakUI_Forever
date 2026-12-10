@@ -32,15 +32,23 @@ C["filger_spells"] = {
 			-- Berserk [Season of Discovery]
 			{spellID = 417141, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Dash
-			{spellID = 1850, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 1850, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 9821, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Enrage
 			{spellID = 5229, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Frenzied Regeneration
-			{spellID = 22842, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 22842, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 22895, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 22896, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Nature's Grace
 			{spellID = 16886, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Nature's Grasp
-			{spellID = 16689, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 16689, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16810, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16811, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16812, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16813, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 17329, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Nature's Swiftness
 			{spellID = 17116, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Savage Roar [Season of Discovery]
@@ -48,7 +56,10 @@ C["filger_spells"] = {
 			-- Survival Instincts [Season of Discovery]
 			{spellID = 408024, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Tiger's Fury
-			{spellID = 5217, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 5217, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 6793, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 9845, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 9846, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 		},
 		{
 			Name = "P_PROC_ICON",
@@ -92,7 +103,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -192,17 +206,31 @@ C["filger_spells"] = {
 			-- Challenging Roar
 			{spellID = 5209, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Demoralizing Roar
-			{spellID = 99, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 99, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 1735, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 9490, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 9747, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 9898, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Faerie Fire
-			{spellID = 770, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 770, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 778, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 9749, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 9907, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Faerie Fire (Feral)
-			{spellID = 16857, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 16857, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 17390, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 17391, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 17392, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Feral Charge Effect
 			{spellID = 19675, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Hurricane
 			-- {spellID = 16914, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Insect Swarm
-			{spellID = 5570, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 5570, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 24974, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 24975, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 24976, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 24977, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Lacerate [Season of Discovery]
 			{spellID = 414644, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Mangle (Bear) [Season of Discovery]
@@ -210,7 +238,16 @@ C["filger_spells"] = {
 			-- Mangle (Cat) [Season of Discovery]
 			-- {spellID = 407993, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Moonfire
-			{spellID = 8921, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 8921, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8924, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8925, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8926, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8927, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8928, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8929, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9833, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9834, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9835, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Pounce r1
 			{spellID = 9005, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Pounce r2
@@ -218,13 +255,25 @@ C["filger_spells"] = {
 			-- Pounce r3
 			{spellID = 9827, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Pounce Bleed
-			{spellID = 9007, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 9007, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9824, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9826, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Rake
-			{spellID = 1822, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1822, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 1823, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 1824, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9904, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Rip
-			{spellID = 1079, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1079, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9492, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9493, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9752, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9894, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9896, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Soothe Animal
-			{spellID = 2908, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2908, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8955, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 9901, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Sunfire [Season of Discovery]
 			{spellID = 414684, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Sunfire (Bear) [Season of Discovery]
@@ -449,7 +498,10 @@ C["filger_spells"] = {
 			-- Frenzy Effect
 			{spellID = 19615, unitID = "pet", caster = "all", filter = "BUFF"},
 			-- Furious Howl (Wolf)
-			{spellID = 24604, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 24604, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 24605, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 24603, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 24597, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Kill Command [Season of Discovery]
 			{spellID = 409418, unitID = "pet", caster = "player", filter = "BUFF"},
 			-- Lock and Load [Season of Discovery]
@@ -473,7 +525,9 @@ C["filger_spells"] = {
 			-- Tame Beast
 			-- {spellID = 1515, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Trueshot Aura
-			{spellID = 20905, unitID = "pet", caster = "player", filter = "BUFF"},
+			{spellID = 20905, unitID = "pet", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19506, unitID = "pet", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20906, unitID = "pet", caster = "player", filter = "BUFF", absID = true},
 		},
 		{
 			Name = "P_PROC_ICON",
@@ -511,7 +565,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -561,7 +618,9 @@ C["filger_spells"] = {
 			-- Concussive Shot
 			{spellID = 5116, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Counterattack
-			{spellID = 19306, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 19306, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20909, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20910, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Entrapment
 			{spellID = 19185, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Explosive Shot [Season of Discovery]
@@ -573,7 +632,10 @@ C["filger_spells"] = {
 			-- Frost Trap Aura
 			{spellID = 13810, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Hunter's Mark
-			{spellID = 1130, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1130, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14323, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14324, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14325, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Immolation Trap
 			{spellID = 13797, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			{spellID = 14298, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
@@ -599,11 +661,18 @@ C["filger_spells"] = {
 			-- Scorpid Poison r4 (Scorpid)
 			{spellID = 24587, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Scorpid Sting
-			{spellID = 3043, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 3043, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 14275, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 14276, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 14277, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Screech r1 (Bat / Bird of Prey / Carrion Bird)
 			{spellID = 24423, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Screech r2 (Bat / Bird of Prey / Carrion Bird)
 			{spellID = 24577, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			-- Screech r3 (Bat / Bird of Prey / Carrion Bird)
+			{spellID = 24578, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			-- Screech r4 (Bat / Bird of Prey / Carrion Bird)
+			{spellID = 24579, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Serpent Sting
 			{spellID = 1978, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			{spellID = 13549, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
@@ -613,10 +682,15 @@ C["filger_spells"] = {
 			{spellID = 13553, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			{spellID = 13554, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			{spellID = 13555, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 25295, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Viper Sting
-			{spellID = 3034, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 3034, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14279, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14280, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Wing Clip
-			{spellID = 2974, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2974, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14267, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 14268, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 
 			-- Item Sets
 			-- Expose Weakness (Special, Proc) [Dragonstalker Armor]
@@ -817,6 +891,9 @@ C["filger_spells"] = {
 			{spellID = 28609, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Ice Barrier
 			{spellID = 11426, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 13031, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 13032, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 13033, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Ice Block
 			{spellID = 11958, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Icy Veins [Season of Discovery]
@@ -898,7 +975,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -1010,7 +1090,10 @@ C["filger_spells"] = {
 			-- Flamestrike
 			-- {spellID = 2120, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Frost Nova
-			{spellID = 122, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 122, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 865, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 6131, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 10230, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Frostbite
 			{spellID = 12494, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Frostbolt r1
@@ -1046,7 +1129,14 @@ C["filger_spells"] = {
 			-- Living Flame [Season of Discovery]
 			-- {spellID = 401558, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Pyroblast
-			{spellID = 11366, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 11366, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12505, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12522, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12523, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12524, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12525, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 12526, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 18809, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Spellfrost Bolt [Season of Discovery]
 			{spellID = 412532, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Winter's Chill
@@ -1211,7 +1301,8 @@ C["filger_spells"] = {
 			-- Divine Protection r2
 			{spellID = 5573, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Divine Shield
-			{spellID = 642, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 642, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 1020, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Fire Resistance Aura
 			-- {spellID = 19891, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Forbearance
@@ -1239,19 +1330,40 @@ C["filger_spells"] = {
 			-- Sanctity Aura
 			-- {spellID = 20218, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Seal of Command
-			{spellID = 20375, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 20375, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20915, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20918, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20919, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20920, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Seal of Justice
 			{spellID = 20164, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Seal of Light
-			{spellID = 20165, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 20165, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20347, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20348, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20349, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Seal of Martyrdom [Season of Discovery]
 			{spellID = 407798, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Seal of Righteousness
-			{spellID = 21084, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 21084, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20287, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20288, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20289, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20290, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20291, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20292, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20293, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Seal of Wisdom
-			{spellID = 20166, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 20166, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20356, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20357, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Seal of the Crusader
-			{spellID = 21082, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 21082, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20162, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20305, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20306, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20307, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20308, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Shadow Resistance Aura
 			-- {spellID = 19876, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Sheath of Light [Season of Discovery]
@@ -1282,7 +1394,11 @@ C["filger_spells"] = {
 			-- Reckoning
 			{spellID = 20178, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Redoubt
-			{spellID = 20128, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 20128, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20131, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20132, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20133, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 20134, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- The Art of War [Season of Discovery]
 			{spellID = 53489, unitID = "player", caster = "player", filter = "BUFF"},
 
@@ -1311,7 +1427,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -1409,27 +1528,47 @@ C["filger_spells"] = {
 			-- Avenger's Shield [Season of Discovery]
 			{spellID = 407669, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Consecration
-			{spellID = 26573, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 26573, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20116, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20922, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20923, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20924, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Hammer of Justice
-			{spellID = 853, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 853, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 5588, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 5589, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10308, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Hand of Reckoning [Season of Discovery]
 			{spellID = 407631, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Holy Wrath [Season of Discovery]
-			{spellID = 2812, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2812, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10318, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Judgement of Justice
 			{spellID = 20184, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Judgement of Light
-			{spellID = 20185, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 20185, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20344, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20345, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20346, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Judgement of Wisdom
-			{spellID = 20186, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 20186, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20354, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20355, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Judgement of the Crusader
-			{spellID = 21183, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 21183, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20188, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20300, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20301, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20302, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20303, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Repentance
 			{spellID = 20066, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Seal of Justice (Stun)
 			{spellID = 20170, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Vindication
-			{spellID = 67, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 67, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 26017, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 26018, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 
 			-- Trinket Effects
 
@@ -1582,7 +1721,11 @@ C["filger_spells"] = {
 			-- Dispersion [Season of Discovery]
 			{spellID = 425294, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Elune's Grace
-			{spellID = 2651, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 2651, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19289, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19291, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19292, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19293, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Fade r1
 			{spellID = 586, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Fade r2
@@ -1596,9 +1739,18 @@ C["filger_spells"] = {
 			-- Fade r6
 			{spellID = 10942, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Feedback
-			{spellID = 13896, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 13896, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19271, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19273, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19274, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19275, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Inner Fire
-			{spellID = 588, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 588, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 7128, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 602, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 1006, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 10951, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 10952, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Inner Focus
 			{spellID = 14751, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Mind Spike [Season of Discovery]
@@ -1608,11 +1760,21 @@ C["filger_spells"] = {
 			-- Shadowform
 			{spellID = 15473, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Shadowguard
-			{spellID = 18137, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 18137, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19308, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19309, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19310, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19311, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19312, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Spirit of Redemption
 			{spellID = 27827, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Touch of Weakness
-			{spellID = 2652, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 2652, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19261, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19262, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19264, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19265, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19266, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Vampiric Embrace
 			-- {spellID = 15290, unitID = "player", caster = "player", filter = "BUFF"},
 		},
@@ -1627,9 +1789,12 @@ C["filger_spells"] = {
 
 			-- Buffs
 			-- Blessed Recovery
-			{spellID = 27813, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 27813, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 27817, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 27818, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Focused Casting [Martyrdom]
-			{spellID = 14743, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 14743, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 27828, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Spirit Tap
 			{spellID = 15271, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Surge of Light [Season of Discovery]
@@ -1664,7 +1829,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -1738,13 +1906,32 @@ C["filger_spells"] = {
 			-- Demoralize (Homunculi) [Season of Discovery]
 			{spellID = 402811, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Devouring Plague
-			{spellID = 2944, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2944, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19276, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19277, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19278, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19279, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19280, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Hex of Weakness
-			{spellID = 9035, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 9035, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19281, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19282, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19283, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19284, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19285, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Holy Fire
-			{spellID = 14914, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 14914, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15262, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15263, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15264, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15265, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15266, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15267, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 15261, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mind Control
-			{spellID = 605, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 605, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10911, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10912, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mind Flay r1
 			{spellID = 15407, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mind Flay r2
@@ -1762,21 +1949,45 @@ C["filger_spells"] = {
 			-- Mind Sear (Secondary) [Season of Discovery]
 			{spellID = 413260, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mind Soothe
-			{spellID = 453, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 453, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8192, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10953, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mind Vision
-			{spellID = 2096, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2096, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10909, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Psychic Scream
-			{spellID = 8122, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 8122, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8124, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10888, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10890, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Shadow Vulnerability (Shadow Weaving)
 			{spellID = 15258, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Shadow Word: Pain
-			{spellID = 589, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 589, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 594, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 970, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 992, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 2767, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10892, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10893, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10894, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Silence
 			{spellID = 15487, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Starshards
-			{spellID = 10797, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 10797, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19296, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19299, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19302, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19303, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19304, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 19305, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Touch of Weakness
-			{spellID = 2943, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 2943, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19249, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19251, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19252, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19253, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 19254, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Vampiric Embrace
 			{spellID = 15286, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Void Plague [Season of Discovery]
@@ -1806,7 +2017,9 @@ C["filger_spells"] = {
 			-- Greater Heal (HoT, Proc) [Vestments of Transcendence]
 			{spellID = 22009, unitID = "target", caster = "player", filter = "BUFF"},
 			-- Inspiration
-			{spellID = 14893, unitID = "target", caster = "player", filter = "BUFF"},
+			{spellID = 14893, unitID = "target", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 15357, unitID = "target", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 15359, unitID = "target", caster = "player", filter = "BUFF", absID = true},
 			-- Lightwell Renew
 			{spellID = 7001, unitID = "target", caster = "player", filter = "BUFF", absID = true},
 			{spellID = 27873, unitID = "target", caster = "player", filter = "BUFF", absID = true},
@@ -1983,9 +2196,12 @@ C["filger_spells"] = {
 			-- Shadowstep [Season of Discovery]
 			{spellID = 406722, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Slice and Dice
-			{spellID = 5171, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 5171, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 6774, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Sprint
-			{spellID = 2983, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 2983, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 8696, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 11305, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Stealth
 			-- {spellID = 1784, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 		},
@@ -2000,7 +2216,8 @@ C["filger_spells"] = {
 
 			-- Buffs
 			-- Remorseless Attacks
-			{spellID = 14143, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 14143, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 14149, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Item Sets
 			-- Bloodfang (HoT, Proc) [Bloodfang Armor]
@@ -2017,7 +2234,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -2079,21 +2299,43 @@ C["filger_spells"] = {
 			-- Crippling Poison r2
 			{spellID = 11201, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Deadly Poison
-			{spellID = 2818, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 2818, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 2819, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11353, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11354, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 25349, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Expose Armor
-			{spellID = 8647, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 8647, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 8649, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 8650, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11197, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11198, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Garrote
-			{spellID = 703, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 703, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8631, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8632, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8633, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11289, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11290, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Gouge
-			{spellID = 1776, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1776, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 1777, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8629, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11285, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11286, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Hemorrhage
-			{spellID = 16511, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 16511, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 17347, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 17348, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Kick - Silenced
 			{spellID = 18425, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Kidney Shot
-			{spellID = 408, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 408, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 8643, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Mind-numbing Poison
-			{spellID = 5760, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 5760, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 8692, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11398, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Numbing Poison [Season of Discovery]
 			{spellID = 439472, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Quick Draw [Season of Discovery]
@@ -2101,17 +2343,27 @@ C["filger_spells"] = {
 			-- Riposte
 			{spellID = 14251, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Rupture
-			{spellID = 1943, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1943, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8639, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8640, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11273, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11274, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11275, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Saber Lash [Season of Discovery]
 			{spellID = 424785, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Sap
-			{spellID = 6770, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 6770, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 2070, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11297, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Sebacious Poison [Season of Discovery]
 			{spellID = 439471, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Waylay [Season of Discovery]
 			{spellID = 415725, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Wound Poison
-			{spellID = 13218, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 13218, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 13222, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 13223, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 13224, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 
 			-- Mace Specialization
 			-- Mace Stun Effect
@@ -2265,7 +2517,9 @@ C["filger_spells"] = {
 			-- Decoy Totem (Immunity) [Season of Discovery]
 			-- {spellID = 436391, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Elemental Devastation
-			{spellID = 30165, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 30165, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 29177, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 29178, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Elemental Mastery
 			{spellID = 16166, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Far Sight
@@ -2279,7 +2533,11 @@ C["filger_spells"] = {
 			{spellID = 10535, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			--]]
 			-- Flurry
-			{spellID = 16257, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 16257, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16277, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16278, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16279, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16280, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			--[[
 			-- Frost Resistance Totem r1
 			{spellID = 8182, unitID = "player", caster = "player", filter = "BUFF", absID = true},
@@ -2401,7 +2659,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -2489,7 +2750,12 @@ C["filger_spells"] = {
 			-- Earthbind
 			{spellID = 3600, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Flame Shock
-			{spellID = 8050, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 8050, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8052, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8053, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10447, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10448, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 29228, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Frost Shock r1
 			{spellID = 8056, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Frost Shock r2
@@ -2499,7 +2765,11 @@ C["filger_spells"] = {
 			-- Frost Shock r4
 			{spellID = 10473, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Frostbrand Attack
-			{spellID = 8034, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 8034, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8037, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 10458, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 16352, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 16353, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Stormstrike
 			{spellID = 17364, unitID = "target", caster = "all", filter = "DEBUFF"},
 
@@ -2527,7 +2797,9 @@ C["filger_spells"] = {
 			Position = {"LEFT", T_DE_BUFF_BAR_Anchor},
 
 			-- Ancestral Fortitude
-			{spellID = 16177, unitID = "target", caster = "player", filter = "BUFF"},
+			{spellID = 16177, unitID = "target", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16236, unitID = "target", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16237, unitID = "target", caster = "player", filter = "BUFF", absID = true},
 			-- Earth Shield [Season of Discovery]
 			{spellID = 974, unitID = "target", caster = "player", filter = "BUFF"},
 			-- Earth Shock (Way of Earth) [Season of Discovery]
@@ -2707,9 +2979,17 @@ C["filger_spells"] = {
 			-- Phase Shift (Imp)
 			-- {spellID = 4511, unitID = "pet", caster = "all", filter = "BUFF"},
 			-- Sacrifice (Voidwalker)
-			{spellID = 7812, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 7812, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19438, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19440, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19441, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19442, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 19443, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Shadow Ward
-			{spellID = 6229, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 6229, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 11739, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 11740, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 28610, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Soul Link
 			-- {spellID = 25228, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Tainted Blood (Felhunter)
@@ -2757,7 +3037,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -2821,7 +3104,12 @@ C["filger_spells"] = {
 			-- Cripple (Doomguard)
 			{spellID = 20812, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of Agony
-			{spellID = 980, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 980, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 1014, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 6217, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11711, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11712, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11713, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Curse of Doom
 			{spellID = 603, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Curse of Exhaustion
@@ -2829,11 +3117,16 @@ C["filger_spells"] = {
 			-- Curse of Idiocy
 			{spellID = 1010, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Curse of Recklessness
-			{spellID = 704, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 704, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 7658, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 7659, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11717, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of Shadow
-			{spellID = 17862, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 17862, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 17937, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of Tongues
-			{spellID = 1714, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 1714, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11719, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of Weakness r1
 			{spellID = 702, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of Weakness r2
@@ -2847,25 +3140,50 @@ C["filger_spells"] = {
 			-- Curse of Weakness r6
 			{spellID = 11708, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Curse of the Elements
-			{spellID = 1490, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 1490, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11721, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11722, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Death Coil
-			{spellID = 6789, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 6789, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 17925, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 17926, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Demonic Howl (Metamorphosis) [Season of Discovery]
 			{spellID = 412789, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Drain Life
-			{spellID = 689, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 689, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 699, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 709, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 7651, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11699, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11700, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Drain Mana
-			{spellID = 5138, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 5138, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 6226, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11703, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11704, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Drain Soul
-			{spellID = 1120, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1120, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8288, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 8289, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11675, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Enslave Demon
-			{spellID = 1098, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 1098, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11725, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11726, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Haunt [Season of Discovery]
 			{spellID = 403501, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Howl of Terror
-			{spellID = 5484, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 5484, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 17928, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Immolate
-			{spellID = 348, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 348, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 707, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 1094, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 2941, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11665, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11667, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 11668, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 25309, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Lake of Fire [Season of Discovery]
 			-- {spellID = 403650, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Menace (Metamorphosis) [Season of Discovery]
@@ -2889,7 +3207,10 @@ C["filger_spells"] = {
 			-- Shadow Vulnerability r5 (Improved Shadow Bolt)
 			{spellID = 17800, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Siphon Life
-			{spellID = 18265, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 18265, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 18879, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 18880, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 18881, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Spell Lock (Felhunter)
 			{spellID = 24259, unitID = "target", caster = "all", filter = "DEBUFF"},
 			-- Rend (Doomguard)
@@ -3033,13 +3354,22 @@ C["filger_spells"] = {
 			Position = {"TOP", P_BUFF_ICON_Anchor},
 
 			-- Battle Shout
-			{spellID = 6673, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 6673, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 5242, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 6192, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 11549, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 11550, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 11551, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 25289, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Berserker Rage
 			{spellID = 18499, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Bloodrage
 			{spellID = 29131, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Bloodthirst
-			{spellID = 23885, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 23885, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23886, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23887, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23888, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Commanding Shout [Season of Discovery]
 			{spellID = 403215, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Death Wish
@@ -3051,9 +3381,14 @@ C["filger_spells"] = {
 			-- Flagellation [Season of Discovery]
 			{spellID = 402906, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Flurry
-			{spellID = 12966, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 12966, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 12967, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 12968, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 12969, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 12970, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Last Stand
-			{spellID = 12975, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 12975, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 12976, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Rampage [Season of Discovery]
 			--FIXME {spellID = 426942, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Recklessness
@@ -3076,11 +3411,17 @@ C["filger_spells"] = {
 
 			-- Buffs
 			-- Blood Craze
-			{spellID = 16488, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 16488, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16490, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 16491, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Blood Surge [Season of Discovery]
 			{spellID = 413399, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Enrage
 			{spellID = 12880, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 14201, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 14202, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 14203, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 14204, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Enrage (Consumed By Rage) [Season of Discovery]
 			{spellID = 425415, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Taste for Blood [Season of Discovery]
@@ -3113,7 +3454,10 @@ C["filger_spells"] = {
 			-- Aura of Protection (Absorb, Use) [Arena Grand Master]
 			{spellID = 23506, unitID = "player", caster = "player", filter = "BUFF"},
 			-- Damage Absorb (Absorb, Use) [Arathi Basin Trinket]
-			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF"},
+			{spellID = 25750, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25747, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 25746, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			{spellID = 23991, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 
 			-- Universal
 			-- Arcane Shroud (Threat Reduction, Use) [Fetish of the Sand Reaver]
@@ -3183,7 +3527,11 @@ C["filger_spells"] = {
 			-- Concussion Blow
 			{spellID = 12809, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Demoralizing Shout
-			{spellID = 1160, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 1160, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 6190, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11554, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11555, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11556, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Disarm
 			{spellID = 676, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Hamstring r1
@@ -3195,15 +3543,24 @@ C["filger_spells"] = {
 			-- Improved Hamstring
 			{spellID = 23694, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Intercept Stun
-			{spellID = 20253, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 20253, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20614, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20615, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Intimidating Shout (Cower)
 			{spellID = 20511, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Intimidating Shout (Fear)
 			{spellID = 5246, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Mocking Blow
-			{spellID = 694, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 694, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 7400, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 7402, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20559, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
+			{spellID = 20560, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Mortal Strike
-			{spellID = 12294, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 12294, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 21551, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 21552, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 21553, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Piercing Howl
 			{spellID = 12323, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Rend r1
@@ -3221,11 +3578,15 @@ C["filger_spells"] = {
 			-- Rend r7
 			{spellID = 11574, unitID = "target", caster = "player", filter = "DEBUFF", absID = true},
 			-- Revenge Stun
-			{spellID = 11574, unitID = "target", caster = "player", filter = "DEBUFF"},
+			{spellID = 12798, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Shield Bash - Silenced
 			{spellID = 18498, unitID = "target", caster = "player", filter = "DEBUFF"},
 			-- Sunder Armor
-			{spellID = 7386, unitID = "target", caster = "all", filter = "DEBUFF"},
+			{spellID = 7386, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 7405, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 8380, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11596, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
+			{spellID = 11597, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Thunder Clap r1
 			{spellID = 6343, unitID = "target", caster = "all", filter = "DEBUFF", absID = true},
 			-- Thunder Clap r2
@@ -3461,6 +3822,8 @@ C["filger_spells"] = {
 			{spellID = 26296, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Berserking (Energy)
 			{spellID = 26297, unitID = "player", caster = "player", filter = "BUFF", absID = true},
+			-- Berserking (buff)
+			{spellID = 26635, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Blood Fury
 			{spellID = 23234, unitID = "player", caster = "player", filter = "BUFF", absID = true},
 			-- Perception (Human)
@@ -3488,13 +3851,17 @@ C["filger_spells"] = {
 			-- Barkskin [Season of Discovery]
 			{spellID = 22812, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Blessing of Protection
-			{spellID = 1022, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 1022, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 5599, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 10278, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Blessing of Sacrifice
-			{spellID = 6940, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 6940, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 20729, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Divine Sacrifice [Season of Discovery]
 			{spellID = 407804, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Lay on Hands (Armor Bonus)
-			{spellID = 20233, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 20233, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 20236, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Pain Suppression [Season of Discovery]
 			{spellID = 402004, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Power Word: Barrier [Season of Discovery]
@@ -3508,7 +3875,9 @@ C["filger_spells"] = {
 			-- Innervate
 			{spellID = 29166, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Mana Tide
-			{spellID = 16191, unitID = "player", caster = "all", filter = "BUFF"},
+			{spellID = 16191, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 17355, unitID = "player", caster = "all", filter = "BUFF", absID = true},
+			{spellID = 17360, unitID = "player", caster = "all", filter = "BUFF", absID = true},
 			-- Beacon of Light [Season of Discovery]
 			{spellID = 407613, unitID = "player", caster = "all", filter = "BUFF"},
 			-- Sacred Shield [Season of Discovery]
