@@ -43,7 +43,7 @@ end
 
 local list_keyword = {}
 for word in gmatch(C.automation.invite_keyword, "%S+") do
-	list_keyword[word] = true
+	list_keyword[word:lower()] = true
 end
 
 local autoinvite = CreateFrame("Frame")
@@ -51,15 +51,20 @@ autoinvite:RegisterEvent("CHAT_MSG_WHISPER")
 autoinvite:RegisterEvent("CHAT_MSG_BN_WHISPER")
 autoinvite:SetScript("OnEvent", function(_, event, arg1, arg2, ...)
 	if not C.automation.whisper_invite then return end
+	-- Whisper text and sender are secret during chat lockdown; string methods on them error
+	if not canaccessvalue(arg1) or not canaccessvalue(arg2) then return end
 	if ((not UnitExists("party1") or UnitIsGroupLeader("player") or UnitIsGroupAssistant("player"))) and not QueueStatusButton:IsShown() then
-		for word in pairs(list_keyword) do
-			if arg1:lower():match(word) then
-				if event == "CHAT_MSG_WHISPER" then
-					C_PartyInfo.InviteUnit(arg2)
-				elseif event == "CHAT_MSG_BN_WHISPER" then
-					local bnetIDAccount = select(11, ...)
-					local accountInfo = C_BattleNet.GetAccountInfoByID(bnetIDAccount)
-					C_BattleNet.InviteFriend(accountInfo.gameAccountInfo.gameAccountID)
+		-- Whole message must be a keyword: a substring/pattern match invited anyone whose whisper merely
+		-- contained "inv" or "+" (e.g. "inventory", "+1"), and keywords with [ ( % broke the pattern
+		if list_keyword[strtrim(arg1):lower()] then
+			if event == "CHAT_MSG_WHISPER" then
+				C_PartyInfo.InviteUnit(arg2)
+			elseif event == "CHAT_MSG_BN_WHISPER" then
+				local bnetIDAccount = select(11, ...)
+				local accountInfo = bnetIDAccount and C_BattleNet.GetAccountInfoByID(bnetIDAccount)
+				local gameAccountID = accountInfo and accountInfo.gameAccountInfo and accountInfo.gameAccountInfo.gameAccountID
+				if gameAccountID then
+					C_BattleNet.InviteFriend(gameAccountID)
 				end
 			end
 		end
