@@ -10,9 +10,12 @@ AutoSummon:RegisterEvent("CONFIRM_SUMMON")
 AutoSummon:SetScript("OnEvent", function(_, event)
 	if event == "CONFIRM_SUMMON" then
 		if not UnitAffectingCombat("player") and PlayerCanTeleport() then
+			disable = false -- a Cancel only applies to the summon it was shown for
 			StaticPopup_Show("CANCEL_SUMMON")
 			C_Timer.After(10, function()
 				if disable then return end
+				-- Summon may have expired or been declined by hand in the meantime
+				if C_SummonInfo.GetSummonConfirmTimeLeft() <= 0 then return end
 				if not UnitAffectingCombat("player") and PlayerCanTeleport() then
 					C_SummonInfo.ConfirmSummon()
 					StaticPopup_Hide("CONFIRM_SUMMON")
