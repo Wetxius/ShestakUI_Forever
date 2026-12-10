@@ -486,7 +486,7 @@ local InitMove = function(msg)
 	end
 end
 
-local RestoreUI = function(self)
+local function RestoreUI(self)
 	if InCombatLockdown() then
 		if not self.shedule then self.shedule = CreateFrame("Frame", nil, self) end
 		self.shedule:RegisterEvent("PLAYER_REGEN_ENABLED")
