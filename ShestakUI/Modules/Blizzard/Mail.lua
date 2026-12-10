@@ -29,6 +29,7 @@ function openMail(index)
 	if not InboxFrame:IsVisible() then return stopOpening(L_MAIL_NEED) end
 	if index == 0 then MinimapCluster.IndicatorFrame.MailFrame:Hide() return stopOpening(L_MAIL_COMPLETE) end
 	local _, _, _, _, money, COD, _, numItems = GetInboxHeaderInfo(index)
+	money, COD = money or 0, COD or 0 -- nil if the mail is already gone
 	if money > 0 then
 		TakeInboxMoney(index)
 		needsToWait = true
@@ -55,6 +56,7 @@ function waitForMail(_, elapsed)
 		needsToWait = false
 		button:SetScript("OnUpdate", nil)
 		local _, _, _, _, money, COD, _, numItems = GetInboxHeaderInfo(lastopened)
+		money, COD = money or 0, COD or 0 -- nil if the mail was deleted after its last item was taken
 		if money > 0 or ((not takingOnlyCash) and COD <= 0 and numItems and (numItems > 0)) then
 			openMail(lastopened)
 		else
@@ -121,9 +123,9 @@ button2:SetScript("OnClick", openAllCash)
 button2:SetScript("OnEnter", function()
 	if not total_cash then
 		total_cash = 0
-		for index = 0, GetInboxNumItems() do
+		for index = 1, GetInboxNumItems() do
 			local _, _, _, _, money = GetInboxHeaderInfo(index)
-			total_cash = total_cash + money
+			total_cash = total_cash + (money or 0)
 		end
 	end
 	GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
@@ -131,6 +133,14 @@ button2:SetScript("OnEnter", function()
 	GameTooltip:Show()
 end)
 button2:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+-- Closing the mailbox mid-run hides the button, so its OnUpdate stops and never restores InboxFrame_OnClick
+-- and the button scripts; the run would also resume by itself the next time the mailbox opens
+InboxFrame:HookScript("OnHide", function()
+	if not button:GetScript("OnClick") then
+		stopOpening()
+	end
+end)
 
 if C.skins.blizzard_frames == true then
 	OpenAllButton:SkinButton()
