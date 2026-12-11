@@ -4,7 +4,11 @@ local T, C, L = unpack(ShestakUI)
 --	Alt+Click to buy a stack
 ----------------------------------------------------------------------------------------
 hooksecurefunc("MerchantItemButton_OnModifiedClick", function(self)
-	if IsAltKeyDown() then
+	-- Buy tab only: on the Buyback tab the button ID is a buyback slot, not a merchant item
+	if IsAltKeyDown() and MerchantFrame.selectedTab == 1 then
+		-- Leave purchases Blizzard asks to confirm (item/currency cost, non-refundable, high price) to its own dialogs
+		if self.extendedCost or self.showNonrefundablePrompt or (self.price and self.price >= MERCHANT_HIGH_PRICE_COST) then return end
+
 		local id = self:GetID()
 		local itemLink = GetMerchantItemLink(id)
 		if not itemLink then return end
