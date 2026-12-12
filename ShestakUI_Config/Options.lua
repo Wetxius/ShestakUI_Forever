@@ -1472,6 +1472,7 @@ do
 		{"details"},
 		{"dominos"},
 		{"flyout_button"},
+		{"macro_toolkit"},
 		{"my_role_play"},
 		{"opie"},
 		{"plater"},
