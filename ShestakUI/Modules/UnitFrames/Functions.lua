@@ -1258,16 +1258,17 @@ T.CreateFilgerAuras = function(self, unit)
 			self.SBuffs.tooltipOffsetY = 3
 			self.SBuffs.disableMouse = not C.filger.show_tooltip
 
-			self.SBuffs:AddGroup("HELPFUL|!BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", {
-				maxFrameCount = 2,
+			self.SBuffs:AddGroup("HELPFUL", {
+				maxFrameCount = 5,
 				candidateFilters = {includeSpellIDs = T.Filger_S_P_BUFF}
 			})
-			self.SBuffs:AddGroup("HELPFUL|BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", {
-				maxFrameCount = 2
-			})
-			self.SBuffs:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
-				maxFrameCount = 1
-			})
+			-- Forever doesn't apply BIG_DEFENSIVE/EXTERNAL_DEFENSIVE (any buff passes), defensives are in the spell list
+			-- self.SBuffs:AddGroup("HELPFUL|BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", {
+				-- maxFrameCount = 2
+			-- })
+			-- self.SBuffs:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
+				-- maxFrameCount = 1
+			-- })
 		end
 		if C.filger.show_buff then
 			-- Player buffs
@@ -1287,7 +1288,7 @@ T.CreateFilgerAuras = function(self, unit)
 			self.PBuffs.tooltipOffsetY = 3
 			self.PBuffs.disableMouse = not C.filger.show_tooltip
 
-			self.PBuffs:AddGroup("HELPFUL|PLAYER|!BIG_DEFENSIVE", {
+			self.PBuffs:AddGroup("HELPFUL|PLAYER", {
 				maxFrameCount = 6,
 				candidateFilters = {includeSpellIDs = T.Filger_P_BUFF}
 			})
@@ -1336,30 +1337,31 @@ T.CreateFilgerAuras = function(self, unit)
 				maxFrameCount = 2,
 			})
 		end
-		if C.filger.show_pvp_target then
-			-- Defensive spells on target
-			self.TBuffs = self:CreateAurasElement({
-				growthX = "RIGHT",
-				growthY = "UP",
-				layoutLimit = C.filger.pvp_size + C.filger.pvp_space
-			})
-			self.TBuffs.size = C.filger.pvp_size
-			self.TBuffs.showCount = true
-			self.TBuffs.lineSpacing = C.filger.pvp_space
-			self.TBuffs.sortDirection = AuraContainerSortDirection.Reverse
-			self.TBuffs.PostCreateButton = T.PostCreateFilgerIcon
-			self.TBuffs:SetPoint("TOPLEFT", T_BUFF_Anchor)
-			self.TBuffs.tooltipAnchor = "ANCHOR_TOPLEFT"
-			self.TBuffs.tooltipOffsetY = 3
-			self.TBuffs.disableMouse = not C.filger.show_tooltip
+		-- Forever doesn't apply BIG_DEFENSIVE/EXTERNAL_DEFENSIVE (any buff passes, so both groups showed the same buff)
+		-- if C.filger.show_pvp_target then
+			-- -- Defensive spells on target
+			-- self.TBuffs = self:CreateAurasElement({
+				-- growthX = "RIGHT",
+				-- growthY = "UP",
+				-- layoutLimit = C.filger.pvp_size + C.filger.pvp_space
+			-- })
+			-- self.TBuffs.size = C.filger.pvp_size
+			-- self.TBuffs.showCount = true
+			-- self.TBuffs.lineSpacing = C.filger.pvp_space
+			-- self.TBuffs.sortDirection = AuraContainerSortDirection.Reverse
+			-- self.TBuffs.PostCreateButton = T.PostCreateFilgerIcon
+			-- self.TBuffs:SetPoint("TOPLEFT", T_BUFF_Anchor)
+			-- self.TBuffs.tooltipAnchor = "ANCHOR_TOPLEFT"
+			-- self.TBuffs.tooltipOffsetY = 3
+			-- self.TBuffs.disableMouse = not C.filger.show_tooltip
 
-			self.TBuffs:AddGroup("HELPFUL|BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", {
-				maxFrameCount = 1
-			})
-			self.TBuffs:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
-				maxFrameCount = 1
-			})
-		end
+			-- self.TBuffs:AddGroup("HELPFUL|BIG_DEFENSIVE|!EXTERNAL_DEFENSIVE", {
+				-- maxFrameCount = 1
+			-- })
+			-- self.TBuffs:AddGroup("HELPFUL|EXTERNAL_DEFENSIVE", {
+				-- maxFrameCount = 1
+			-- })
+		-- end
 		if C.filger.show_debuff then
 			-- Player's Debuffs on target
 			self.PDebuffs = self:CreateAurasElement({
