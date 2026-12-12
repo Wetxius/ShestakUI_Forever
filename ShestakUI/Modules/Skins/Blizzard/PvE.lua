@@ -96,9 +96,13 @@ local function LoadSkin()
 		if not checkbox.isSkinned then
 			T.SkinCheckBox(checkbox)
 			checkbox:SetFrameLevel(checkbox:GetFrameLevel() - 2)
-			checkbox.SetCheckedTexture = T.dummy -- Blizzard changes checked texture, prevent it
 			checkbox:SetSize(26, 26)
 			checkbox.isSkinned = true
+		end
+		-- Blizzard sets its checked texture on every row setup, color it back (don't replace SetCheckedTexture, it taints the row's OnClick)
+		local checked = checkbox:GetCheckedTexture()
+		if checked then
+			checked:SetColorTexture(1, 0.82, 0, 0.8)
 		end
 	end
 
