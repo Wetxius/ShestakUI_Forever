@@ -387,7 +387,10 @@ if fps.enabled then
 	end
 
 	local memoryt = {}
+	local lastMemoryUpdate, lastTotalMemory = 0, 0
 	local function UpdateMemory()
+		-- UpdateAddOnMemoryUsage is expensive, the tooltip refreshes every second while hovered
+		if GetTime() - lastMemoryUpdate < 10 then return lastTotalMemory end
 		local totalMemory = 0
 		UpdateAddOnMemoryUsage()
 		wipe(memoryt)
@@ -398,6 +401,7 @@ if fps.enabled then
 			totalMemory = totalMemory + memory
 		end
 		table.sort(memoryt, sortdesc)
+		lastMemoryUpdate, lastTotalMemory = GetTime(), totalMemory
 		return totalMemory
 	end
 
@@ -504,6 +508,7 @@ if fps.enabled then
 				UpdateAddOnMemoryUsage()
 				print(format("|cff66C6FF%s:|r %s", L_STATS_GARBAGE_COLLECTED, formatmem(before - gcinfo())))
 				self.timer, self.text.elapsed = nil, 5
+				lastMemoryUpdate = 0
 				self:GetScript("OnEnter")(self)
 			elseif button == "LeftButton" then
 				if AddonList:IsShown() then
@@ -879,9 +884,6 @@ if guild.enabled then
 			if self.hovered then
 				self:GetScript("OnEnter")(self)
 			end
-			if IsInGuild() then
-				BuildGuildTable()
-			end
 		end,
 		OnUpdate = function(self, u)
 			if IsInGuild() then
@@ -911,6 +913,7 @@ if guild.enabled then
 				self:GetScript("OnEnter")(self)
 			elseif b == "RightButton" and IsInGuild() then
 				HideTT(self)
+				BuildGuildTable() -- only the menu uses it, so build it here instead of on every roster update
 
 				local grouped
 				local menuCountWhispers = 0
