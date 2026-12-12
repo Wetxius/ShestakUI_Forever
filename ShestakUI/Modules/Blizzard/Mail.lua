@@ -1,5 +1,5 @@
 ﻿local T, C, L = unpack(ShestakUI)
-if C_AddOns.IsAddOnLoaded("OpenAll") or C_AddOns.IsAddOnLoaded("Postal") or C_AddOns.IsAddOnLoaded("TradeSkillMaster_Mailing") or C_AddOns.IsAddOnLoaded("GaarMailForever") or C_AddOns.IsAddOnLoaded("Mailwright") then return end
+if C_AddOns.IsAddOnLoaded("OpenAll") or C_AddOns.IsAddOnLoaded("Postal") or C_AddOns.IsAddOnLoaded("TradeSkillMaster_Mailing") or C_AddOns.IsAddOnLoaded("GaarMailForever") or C_AddOns.IsAddOnLoaded("Mailwright") or C_AddOns.IsAddOnLoaded("Posty_Forever") then return end
 
 ----------------------------------------------------------------------------------------
 --	Grab mail in 1 button(OpenAll by Kemayo)
