@@ -49,8 +49,6 @@ L.general_color_picker_desc = "Add copy/paste buttons and digit text entry for B
 L.general_minimize_mouseover = "Quest minimize button on mouseover"
 L.general_hide_banner = "Hide Boss Banner Loot Frame"
 L.general_hide_talking_head = "Hide Talking Head Frame"
-L.general_hide_communities_watermark = "Hide guild/community logo in the member list"
-L.general_hide_communities_watermark_desc = "Hide the faint guild emblem or community icon that Blizzard draws in the corner of the member list in the Guild & Communities window"
 
 -- Media options
 L.media_border_color = "Color for borders"

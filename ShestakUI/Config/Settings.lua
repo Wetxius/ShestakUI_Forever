@@ -41,7 +41,6 @@ C["general"] = {
 	["minimize_mouseover"] = false,				-- Quest minimize button on mouseover
 	["hide_banner"] = false,					-- Hide Boss Banner Loot Frame
 	["hide_talking_head"] = false,				-- Hide Talking Head Frame
-	["hide_communities_watermark"] = false,		-- Hide guild/community logo in Guild & Communities member list
 }
 
 if T.screenHeight > 1400 and T.screenHeight < 1500 then
