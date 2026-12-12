@@ -114,6 +114,17 @@ if C.general.hide_banner == true then
 end
 
 ----------------------------------------------------------------------------------------
+--	Hide guild/community logo in Guild & Communities member list
+----------------------------------------------------------------------------------------
+if C.general.hide_communities_watermark == true then
+	EventUtil.ContinueOnAddOnLoaded("Blizzard_Communities", function()
+		-- Blizzard re-shows WatermarkFrame (SetShown) and sets the texture's alpha,
+		-- but never changes the frame's alpha, so this stays hidden
+		CommunitiesFrame.MemberList.WatermarkFrame:SetAlpha(0)
+	end)
+end
+
+----------------------------------------------------------------------------------------
 --	Easy delete good items
 ----------------------------------------------------------------------------------------
 local deleteDialog = StaticPopupDialogs["DELETE_GOOD_ITEM"]
