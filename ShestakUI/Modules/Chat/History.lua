@@ -38,6 +38,85 @@ local function restore(frame, elements)
 	end
 end
 
+-- Battle.net names in chat lines are Kstrings (|K...|k), and their name links carry a bnetAccountID. Both are only
+-- valid for the game session that made them: after a restart the same values belong to other friends, so restored
+-- lines showed another friend's name and clicking that name whispered the other friend. So saved lines get the
+-- friend's BattleTag as plain text instead, while the values are still valid.
+local nameLinks = {BNplayer = true, BNplayerCommunity = true, discorduser = true, discorduserCommunity = true}
+
+local function hasBattleNet(message)
+	return message:find("|K", 1, true) or message:find("|HBNplayer", 1, true) or message:find("|Hdiscorduser", 1, true)
+end
+
+-- Full BattleTag (Name#1234) for a Kstring or bnetAccountID of the current session, nil if not found
+local function battleTag(kstring, id)
+	id = tonumber(id)
+	if (not id or id == 0) and type(kstring) == "string" and not issecretvalue(kstring) and kstring ~= "" then
+		id = BNet_GetBNetIDAccount(kstring)
+	end
+	local info = id and id ~= 0 and C_BattleNet.GetAccountInfoByID(id)
+	local tag = info and info.battleTag
+	if type(tag) == "string" and tag ~= "" then return tag end
+end
+
+-- Name links lose the link and keep their text, Kstrings become the BattleTag name. names caches lookups while saving;
+-- without it (lines saved by an older version, whose values may belong to someone else now) every name becomes UNKNOWN.
+local function scrub(message, names)
+	message = message:gsub("|H(.-)|h(.-)|h", function(data, text)
+		local linkType, name, id = data:match("^([^:]*):?([^:]*):?([^:]*)")
+		if nameLinks[linkType] then
+			if names and (linkType == "BNplayer" or linkType == "BNplayerCommunity") and name ~= "" and names[name] == nil then
+				names[name] = battleTag(name, id) or false
+			end
+			return text
+		end
+	end)
+	return (message:gsub("|K[^|]*|k", function(kstring)
+		local tag
+		if names then
+			if names[kstring] == nil then
+				names[kstring] = battleTag(kstring) or false
+			end
+			tag = names[kstring]
+		end
+		return tag and tag:match("^[^#]+") or UNKNOWN
+	end))
+end
+
+-- Copy of a line with a cleaned message. Keeps the chat type ID (used when chat colors change) and drops the rest of
+-- the extra data (access IDs and event arguments, which hold the same session-only values).
+local function cleanLine(e, message)
+	local typeID = type(e.extraData) == "table" and e.extraData[1]
+	return {message = message, r = e.r, g = e.g, b = e.b, timestamp = e.timestamp, extraData = type(typeID) == "number" and {typeID, n = 1} or nil}
+end
+
+-- The lines to save for a window. Lines with Battle.net names are saved as cleaned copies; the window keeps its own.
+local function linesToSave(frame)
+	local saved, names = {}, {}
+	for _, e in ipairs(frame.historyBuffer.elements) do
+		local message = e.message
+		if issecretvalue(message) then
+			-- hidden from addons (chat lockdown), so it can't be checked for Battle.net names: not saved
+		elseif type(message) == "string" and hasBattleNet(message) then
+			saved[#saved + 1] = cleanLine(e, scrub(message, names))
+		else
+			saved[#saved + 1] = e
+		end
+	end
+	return saved
+end
+
+-- Where a window's lines are saved: ChatFrame1-10 by ID, temporary windows (whispers, Pet Battle Log) by name.
+-- A Battle.net whisper tab is named by its Kstring, so it's saved by the friend's BattleTag instead (nil if not found).
+local function saveKey(frame, chatType, chatTarget)
+	if CF[frame] <= Constants.ChatFrameConstants.MaxChatWindows then return CF[frame] end
+	if (chatType or frame.chatType) == "BN_WHISPER" then
+		local tag = battleTag(chatTarget or frame.chatTarget)
+		return tag and "BN:"..tag
+	end
+	return frame.name
+end
+
  -- CircularBuffer bug (feature?) due to modulus usage (CircularBuffer.lua:38,46,123), causing elements to be added at the back when buffer is full, screwing up saved data
 function t.pushfront(frame)
 	if frame == COMBATLOG then return end -- ensure Combat Log is ignored
@@ -53,12 +132,10 @@ function t.pushfront(frame)
 end
 
  -- element fading timestamp comes from GetTime() (ScrollingMessageFrame.lua:583), causing restored elements to effectively not fade if you restart your computer
-function t.timestamps(frame)
-	local nameorid, timestamp = CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and frame.name or CF[frame], GetTime()
-	if DB[nameorid] then
-		for element = #DB[nameorid], 1, -1 do
-			DB[nameorid][element].timestamp = timestamp
-		end
+function t.timestamps(saved)
+	local timestamp = GetTime()
+	for element = #saved, 1, -1 do
+		saved[element].timestamp = timestamp
 	end
 end
 
@@ -68,6 +145,8 @@ function t.ADDON_LOADED(addon)
 		for frame, elements in next, DB do
 			if type(elements) ~= "table" then
 				DB[frame] = nil -- not a list of chat lines (e.g. saved by another build of this module), drop it instead of stopping here
+			elseif type(frame) == "string" and frame:find("|K", 1, true) then
+				DB[frame] = nil -- Battle.net whisper tab saved by an older version under its Kstring, which may be another friend now
 			else
 				for element = #elements, 1, -1 do
 					local e = elements[element]
@@ -83,6 +162,12 @@ function t.ADDON_LOADED(addon)
 						end
 					end
 				end
+				for element = 1, #elements do
+					local e = elements[element]
+					if type(e.message) == "string" and hasBattleNet(e.message) then
+						elements[element] = cleanLine(e, scrub(e.message)) -- saved by an older version: its Battle.net names can't be trusted
+					end
+				end
 			end
 		end
 		hooksecurefunc("FCF_SetWindowName", function(frame)
@@ -90,18 +175,22 @@ function t.ADDON_LOADED(addon)
 			CF[frame] = id -- main ChatFrame pointers
 			cfid[id] = frame -- access by id, used for /tcfh and ordered iteration of t.missed
 		end)
-		hooksecurefunc("FCFManager_RegisterDedicatedFrame", function(frame)
+		hooksecurefunc("FCFManager_RegisterDedicatedFrame", function(frame, chatType, chatTarget)
 			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows then
 				t.pushfront(frame)
-				if DB[frame.name] then
-					t.timestamps(frame)
-					restore(frame, DB[frame.name])
+				local saved = DB[saveKey(frame, chatType, chatTarget)]
+				if saved then
+					t.timestamps(saved)
+					restore(frame, saved)
 				end
 			end
 		end) -- restore any history for Pet Combat Log and whispers
-		hooksecurefunc("FCFManager_UnregisterDedicatedFrame", function(frame)
+		hooksecurefunc("FCFManager_UnregisterDedicatedFrame", function(frame, chatType, chatTarget)
 			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows then
-				DB[frame.name] = frame.historyBuffer.elements
+				local key = saveKey(frame, chatType, chatTarget)
+				if key then
+					DB[key] = linesToSave(frame)
+				end
 			end
 		end) -- save any history for Pet Combat Log and whispers
 	end
@@ -120,12 +209,14 @@ function t.PLAYER_ENTERING_WORLD()
 
 	for id = #cfid, 1, -1 do
 		if cfid[id] ~= COMBATLOG then
+			local saved = DB[saveKey(cfid[id])]
 			t.pushfront(cfid[id])
-			t.timestamps(cfid[id])
-			if id <= Constants.ChatFrameConstants.MaxChatWindows and DB[id] and #DB[id] > 0 then
-				restore(cfid[id], DB[id])
+			if saved then
+				t.timestamps(saved)
+			end
+			if id <= Constants.ChatFrameConstants.MaxChatWindows and saved and #saved > 0 then
+				restore(cfid[id], saved)
 			end -- restore any history for ChatFrame1-10 (excluding Combat Log)
-			local saved = DB[id > Constants.ChatFrameConstants.MaxChatWindows and cfid[id].name or id]
 			if saved and #saved > 0 then
 				prnt(cfid[id], "|cffBCEE68--- "..HISTORY.." ---|r")
 			end -- only mark windows that got saved lines back, so empty windows (e.g. a docked damage meter) stay blank
@@ -135,9 +226,12 @@ function t.PLAYER_ENTERING_WORLD()
 end
 
 function t.PLAYER_LEAVING_WORLD()
-	for frame, id in next, CF do
+	for frame in next, CF do
 		if frame ~= COMBATLOG then
-			DB[id > Constants.ChatFrameConstants.MaxChatWindows and frame.name or id] = frame.historyBuffer.elements
+			local key = saveKey(frame)
+			if key then
+				DB[key] = linesToSave(frame)
+			end
 		end
 	end -- save any history for all ChatFrames (excluding Combat Log)
 end
