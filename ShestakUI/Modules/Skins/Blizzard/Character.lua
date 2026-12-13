@@ -172,18 +172,16 @@ local function LoadSkin()
 
 		for i = 1, 23 do
 			local button = _G["EquipmentFlyoutFrameButton"..i]
-			local icon = _G["EquipmentFlyoutFrameButton"..i.."IconTexture"]
-			if button then
+			if button and not button.styled then
 				button:StyleButton()
-				button.IconBorder:Hide()
-				button:GetNormalTexture():SetTexture(nil)
+				button.IconBorder:SetAlpha(0)
+				button:SetNormalTexture(0)
+				button:SetTemplate("Default")
 
+				local icon = _G["EquipmentFlyoutFrameButton"..i.."IconTexture"]
 				icon:CropIcon()
-				button:SetFrameStrata("DIALOG")
-				if not button.backdrop then
-					button:CreateBackdrop("Default")
-					button.backdrop:SetAllPoints()
-				end
+
+				button.styled = true
 			end
 		end
 	end
