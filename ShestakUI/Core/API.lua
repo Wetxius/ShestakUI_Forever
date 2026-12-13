@@ -385,7 +385,14 @@ local function resetIcon(icon, x1)
 	end
 end
 
+-- Hook each icon only once. Skins can run CropIcon/SkinIcon again on the same icon
+-- (the item flyout skin does on every EquipmentFlyout_Show), and every extra hook
+-- adds a C call level to SetTexCoord until it fails with "C stack overflow".
+local texCoordHooked = setmetatable({}, {__mode = "k"})
+
 T.ResetTexCoord = function(icon)
+	if texCoordHooked[icon] then return end
+	texCoordHooked[icon] = true
 	hooksecurefunc(icon, "SetTexCoord", resetIcon)
 end
 
