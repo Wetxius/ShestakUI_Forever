@@ -114,6 +114,7 @@ local function saveKey(frame, chatType, chatTarget)
 		local tag = battleTag(chatTarget or frame.chatTarget)
 		return tag and "BN:"..tag
 	end
+	if issecretvalue(frame.name) then return end -- whisper tab opened during chat lockdown: a secret name can't be a key
 	return frame.name
 end
 
