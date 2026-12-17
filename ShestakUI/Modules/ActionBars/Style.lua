@@ -184,6 +184,12 @@ local function StyleNormalButton(button, size)
 			loc:SetInside(button)
 		end
 
+
+		local overlayTex = button.overlayTex
+		if overlayTex then
+			overlayTex:SetTexture("")
+		end
+
 		button:StyleButton()
 
 		button.isSkinned = true
@@ -275,6 +281,12 @@ frame:SetScript("OnEvent", function()
 		StyleNormalButton(_G["MultiBar5Button"..i], C.actionbar.editor and C.actionbar.bar6_size)
 		StyleNormalButton(_G["MultiBar6Button"..i], C.actionbar.bar7_size)
 		StyleNormalButton(_G["MultiBar7Button"..i], C.actionbar.bar8_size)
+	end
+
+	-- Totem bar
+	for i = 1, 4 do
+		StyleNormalButton(_G["MultiCastActionButton"..i])
+		_G["MultiCastSlotButton"..i]:StripTextures()
 	end
 
 	StyleNormalButton(ExtraActionButton1)

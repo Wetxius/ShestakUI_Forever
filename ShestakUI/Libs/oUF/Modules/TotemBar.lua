@@ -7,63 +7,20 @@ if C.unitframe.enable ~= true or C.unitframe_class_bar.totem ~= true then return
 local _, ns = ...
 local oUF = ns.oUF
 
--- In the order, fire, earth, water, air
-local colors = {
-	[1] = {0.58, 0.23, 0.10},
-	[2] = {0.23, 0.45, 0.13},
-	[3] = {0.19, 0.48, 0.60},
-	[4] = {0.42, 0.18, 0.74},
-}
-
--- local function onUpdate(self, elapsed)
-	-- self.elapsed = (self.elapsed or 0) + elapsed
-	-- if self.elapsed < 0.1 then return end
-	-- self.elapsed = 0
-	-- local time = self.finish - GetTime()
-	-- self:SetValue(time)
--- end
-
 local function UpdateSlot(self, slot)
 	local element = self.TotemBar
 	if not element[slot] then return end
 
 	local totem = element[slot]
-	-- local haveTotem, _, startTime, duration = GetTotemInfo(slot)
 	local haveTotem = GetTotemInfo(slot)
 	local durationObj = GetTotemDuration(slot)
-
-	totem:SetStatusBarColor(unpack(element.colors[slot]))
-
-	-- Multipliers
-	if totem.bg.multiplier then
-		-- local mu = totem.bg.multiplier
-		-- local r, g, b = totem:GetStatusBarColor()
-		-- r, g, b = r * mu, g * mu, b * mu -- secret value error
-		-- totem.bg:SetVertexColor(r, g, b)
-		totem.bg:SetVertexColor(0.2, 0.2, 0.2, 1)
-	end
 
 	totem:SetAlphaFromBoolean(haveTotem, 1, 0)
 	if durationObj then
 		totem:SetTimerDuration(durationObj, Enum.StatusBarInterpolation.Immediate, Enum.StatusBarTimerDirection.RemainingTime)
+	else
+		totem:SetAlpha(0)
 	end
-
-	-- if (canaccessvalue(haveTotem) and haveTotem) and duration > 0 then
-		-- totem.finish = startTime + duration
-		-- totem:SetMinMaxValues(0, duration)
-		-- totem:SetValue(duration)
-		-- totem:SetScript('OnUpdate', onUpdate)
-
-		-- if T.class ~= "SHAMAN" then
-			-- totem:Show()
-		-- end
-	-- else
-		-- totem:SetValue(0)
-		-- totem:SetScript("OnUpdate", nil)
-		-- if T.class ~= "SHAMAN" then
-			-- totem:Hide()
-		-- end
-	-- end
 end
 
 local function Update(self)

@@ -379,12 +379,14 @@ local function Shared(self, unit)
 					self.TotemBar[i]:SetPoint("TOPLEFT", self.TotemBar[i-1], "TOPRIGHT", 1, 0)
 				end
 				self.TotemBar[i]:SetStatusBarTexture(C.media.texture)
+				local color = self.colors.totem[i]
+				self.TotemBar[i]:SetStatusBarColor(color:GetRGB())
 				self.TotemBar[i]:SetMinMaxValues(0, 1)
 
-				self.TotemBar[i].bg = self.TotemBar[i]:CreateTexture(nil, "BORDER")
-				self.TotemBar[i].bg:SetAllPoints()
+				self.TotemBar[i].bg = self.TotemBar:CreateTexture(nil, "BORDER")
+				self.TotemBar[i].bg:SetAllPoints(self.TotemBar[i])
 				self.TotemBar[i].bg:SetTexture(C.media.texture)
-				self.TotemBar[i].bg.multiplier = 0.2
+				self.TotemBar[i].bg:SetVertexColor(color:GetRGBA())
 			end
 		end
 
@@ -405,13 +407,15 @@ local function Shared(self, unit)
 					self.TotemBar[i]:SetPoint("TOPLEFT", self.TotemBar[i-1], "TOPRIGHT", 0, 0)
 				end
 				self.TotemBar[i]:SetStatusBarTexture(C.media.texture)
+				local color = self.colors.totem[i]
+				self.TotemBar[i]:SetStatusBarColor(color:GetRGB())
 				self.TotemBar[i]:SetMinMaxValues(0, 1)
 				self.TotemBar[i]:CreateBorder(false, true)
 
 				self.TotemBar[i].bg = self.TotemBar[i]:CreateTexture(nil, "BORDER")
 				self.TotemBar[i].bg:SetAllPoints()
 				self.TotemBar[i].bg:SetTexture(C.media.texture)
-				self.TotemBar[i].bg.multiplier = 0.2
+				self.TotemBar[i].bg:SetVertexColor(0.2, 0.2, 0.2, 1)
 			end
 		end
 
