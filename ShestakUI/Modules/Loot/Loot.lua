@@ -147,15 +147,8 @@ function Butsu:LOOT_CLOSED()
 end
 Butsu:RegisterEvent("LOOT_CLOSED")
 
-function Butsu:OPEN_MASTER_LOOT_LIST()
-	ToggleDropDownMenu(nil, nil, GroupLootDropDown, LootFrame.selectedLootButton, 0, 0)
-end
-Butsu:RegisterEvent("OPEN_MASTER_LOOT_LIST")
-
-function Butsu:UPDATE_MASTER_LOOT_LIST()
-	UIDropDownMenu_Refresh(GroupLootDropDown)
-end
-Butsu:RegisterEvent("UPDATE_MASTER_LOOT_LIST")
+-- Master loot: Blizzard's own menu (GroupLootFrame, OPEN_MASTER_LOOT_LIST) opens the Assign Loot window.
+-- GroupLootDropDown does not exist on this client and the ShestakUI dropdown is disabled (MasterLoot.lua FIXME).
 
 do
 	local title = Butsu:CreateFontString(nil, "OVERLAY")
