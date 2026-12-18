@@ -730,6 +730,34 @@ local function callback(self, _, unit)
 	end
 end
 
+-- Player and pet names can use any alphabet, so use the game fonts for Korean and Chinese
+local nameFont
+if T.client ~= "koKR" and T.client ~= "zhCN" and T.client ~= "zhTW" then
+	local font, size, flags = C.font.nameplates_font, C.font.nameplates_font_size, C.font.nameplates_font_style
+	local asianFlags = flags == "MONOCHROMEOUTLINE" and "OUTLINE" or flags
+	nameFont = CreateFontFamily("ShestakUI_NameplateNameFont", {
+		{alphabet = "roman", file = font, height = size, flags = flags},
+		{alphabet = "russian", file = font, height = size, flags = flags},
+		{alphabet = "korean", file = "Fonts\\2002.ttf", height = size, flags = asianFlags},
+		{alphabet = "simplifiedchinese", file = "Fonts\\ARKai_T.ttf", height = size, flags = asianFlags},
+		{alphabet = "traditionalchinese", file = "Fonts\\bLEI00D.ttf", height = size, flags = asianFlags},
+	})
+end
+
+local function SetNameFont(text)
+	if nameFont then
+		text:SetFontObject(nameFont) -- SetFont would override the font family
+	else
+		text:SetFont(C.font.nameplates_font, C.font.nameplates_font_size, C.font.nameplates_font_style)
+	end
+	if C.font.nameplates_font_shadow then
+		text:SetShadowColor(0, 0, 0)
+		text:SetShadowOffset(1, -1)
+	else
+		text:SetShadowOffset(0, 0)
+	end
+end
+
 local function style(self, unit)
 	self.__unit = unit
 
@@ -764,8 +792,7 @@ local function style(self, unit)
 
 	-- Name Text
 	self.Name = self:CreateFontString(nil, "OVERLAY")
-	self.Name:SetFont(C.font.nameplates_font, C.font.nameplates_font_size, C.font.nameplates_font_style)
-	self.Name:SetShadowOffset(C.font.nameplates_font_shadow and 1 or 0, C.font.nameplates_font_shadow and -1 or 0)
+	SetNameFont(self.Name)
 	self.Name:SetPoint("BOTTOMLEFT", self, "TOPLEFT", -3, 4)
 	self.Name:SetPoint("BOTTOMRIGHT", self, "TOPRIGHT", 3, 4)
 	self.Name:SetWordWrap(false)
@@ -824,8 +851,7 @@ local function style(self, unit)
 		self.Castbar.Text = self.Castbar:CreateFontString(nil, "OVERLAY")
 		self.Castbar.Text:SetPoint("LEFT", self.Castbar, "LEFT", 3, 0)
 		self.Castbar.Text:SetPoint("RIGHT", self.Castbar.Time, "LEFT", -1, 0)
-		self.Castbar.Text:SetFont(C.font.nameplates_font, C.font.nameplates_font_size, C.font.nameplates_font_style)
-		self.Castbar.Text:SetShadowOffset(C.font.nameplates_font_shadow and 1 or 0, C.font.nameplates_font_shadow and -1 or 0)
+		SetNameFont(self.Castbar.Text)
 		self.Castbar.Text:SetHeight(C.font.nameplates_font_size)
 		self.Castbar.Text:SetJustifyH("LEFT")
 
