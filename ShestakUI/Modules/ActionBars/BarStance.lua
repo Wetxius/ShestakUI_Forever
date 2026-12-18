@@ -27,6 +27,18 @@ bar:RegisterEvent("UPDATE_SHAPESHIFT_FORMS")
 bar:RegisterEvent("UPDATE_SHAPESHIFT_USABLE")
 bar:RegisterEvent("UPDATE_SHAPESHIFT_COOLDOWN")
 bar:RegisterEvent("ACTIONBAR_PAGE_CHANGED")
+
+local function UpdateButtons()
+	for i = 1, 10 do
+		local button = _G["StanceButton"..i]
+		if GetShapeshiftFormInfo(i) then
+			button:Show()
+		else
+			button:Hide()
+		end
+	end
+end
+
 bar:SetScript("OnEvent", function(self, event)
 	if event == "PLAYER_LOGIN" then
 		for i = 1, 10 do
@@ -47,30 +59,22 @@ bar:SetScript("OnEvent", function(self, event)
 					button:SetPoint("TOP", previous, "BOTTOM", 0, -C.actionbar.button_space)
 				end
 			end
-			local icon = GetShapeshiftFormInfo(i)
-			if icon then
-				button:Show()
-			else
-				button:Hide()
-			end
 		end
+		UpdateButtons()
 	elseif event == "PLAYER_ENTERING_WORLD" then
 		T.StyleShift()
 	elseif event == "UPDATE_SHAPESHIFT_FORMS" then
 		if InCombatLockdown() then return end
-		for i = 1, 10 do
-			local button = _G["StanceButton"..i]
-			local icon = GetShapeshiftFormInfo(i)
-			if icon then
-				button:Show()
-			else
-				button:Hide()
-			end
-		end
+		UpdateButtons()
 		T.ShiftBarUpdate()
 	else
 		T.ShiftBarUpdate()
 	end
+end)
+
+_G.EditModeManagerFrame:HookScript("OnHide", function() -- after exit editmode keep showing stance buttons
+	if InCombatLockdown() then return end
+	UpdateButtons()
 end)
 
 local function reposition()
