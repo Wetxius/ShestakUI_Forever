@@ -4,7 +4,6 @@ if C.chat.enable ~= true then return end
 ----------------------------------------------------------------------------------------
 --	Colors links in Battle.net whispers(RealLinks by p3lim)
 ----------------------------------------------------------------------------------------
-local queuedMessages = {}
 local function GetLinkColor(data)
 	local type, arg1, arg2, arg3 = string.split(":", data)
 	if type == "item" then
@@ -13,7 +12,13 @@ local function GetLinkColor(data)
 			local _, _, _, color = C_Item.GetItemQualityColor(quality)
 			return "|c"..color
 		else
-			return nil, true
+			-- Not cached yet: leave this link uncolored and ask for the data so the next link is colored.
+			-- (Replaying the event later ran Blizzard's chat handler from addon code and dropped arguments.)
+			local itemID = tonumber(arg1)
+			if itemID then
+				C_Item.RequestLoadItemDataByID(itemID)
+			end
+			return nil
 		end
 	elseif type == "quest" then
 		if arg2 then
@@ -25,7 +30,7 @@ local function GetLinkColor(data)
 	elseif type == "currency" then
 		local link = C_CurrencyInfo.GetCurrencyLink(arg1)
 		if link then
-			return gsub(link, 0, 10)
+			return strsub(link, 1, 10) -- "|cffRRGGBB"
 		else
 			return "|cffffffff"
 		end
@@ -58,46 +63,18 @@ local function GetLinkColor(data)
 	end
 end
 
-local function MessageFilter(self, event, message, ...)
+local function MessageFilter(_, _, message, ...)
 	for link, data in gmatch(message, "(|H(.-)|h.-|h)") do
-		local color, queue = GetLinkColor(data)
-		if queue then
-			table.insert(queuedMessages, {self, event, message, ...})
-			return true
-		elseif color then
-			local matchLink = "|H"..data.."|h.-|h"
-			message = gsub(message, matchLink, color..link.."|r", 1)
+		local color = GetLinkColor(data)
+		if color then
+			-- Escape the link data, it is used as a pattern (item links can hold "-" and other magic characters)
+			local matchLink = "|H"..data:gsub("[%^%$%(%)%%%.%[%]%*%+%-%?]", "%%%0").."|h.-|h"
+			message = gsub(message, matchLink, (color..link.."|r"):gsub("%%", "%%%%"), 1)
 		end
 	end
 
 	return false, message, ...
 end
-
-local Handler = CreateFrame("Frame")
-Handler:RegisterEvent("GET_ITEM_INFO_RECEIVED")
-Handler:SetScript("OnEvent", function()
-	if #queuedMessages > 0 then
-		for i = 1, #queuedMessages do
-			local data = queuedMessages[i]
-			if data and type(data) == "table" then
-				local frame = data[1]
-				if frame and frame.GetScript then
-					local onEvent = frame:GetScript("OnEvent")
-					if type(onEvent) == "function" then
-						onEvent(unpack(data))
-					end
-				end
-				queuedMessages[i] = nil
-			end
-		end
-
-		for i = #queuedMessages, 1, -1 do
-			if queuedMessages[i] == nil then
-				table.remove(queuedMessages, i)
-			end
-		end
-	end
-end)
 
 ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER", MessageFilter)
 ChatFrameUtil.AddMessageEventFilter("CHAT_MSG_BN_WHISPER_INFORM", MessageFilter)
