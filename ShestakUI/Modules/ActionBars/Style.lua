@@ -341,6 +341,19 @@ end
 SpellFlyout:HookScript("OnShow", StyleFlyoutButton)
 SpellFlyout.Background:Hide()
 
+-- Totem bar
+MultiCastFlyoutFrame:StripTextures()
+hooksecurefunc("MultiCastFlyoutFrame_ToggleFlyout", function()
+	for _, button in pairs(MultiCastFlyoutFrame.buttons) do
+		if not button.IsSkinned then
+			button:SetNormalTexture(0)
+			button:StyleButton()
+
+			button.IsSkinned = true
+		end
+	end
+end)
+
 if C.actionbar.hotkey == true then
 	local gsub = string.gsub
 	local function UpdateHotkey(self, pass)
