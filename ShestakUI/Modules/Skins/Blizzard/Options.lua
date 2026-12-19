@@ -50,6 +50,12 @@ local function LoadSkin()
 				if toggle then
 					T.SkinExpandOrCollapse(toggle)
 					toggle:GetPushedTexture():SetAlpha(0)
+
+					-- New rows got Blizzard's texture before the hook existed, set it again to hide it and show the right sign
+					local element = child.GetElementData and child:GetElementData()
+					if element then
+						toggle:SetNormalTexture(element.data.category:IsExpanded() and "common-button-dropdown-open" or "common-button-dropdown-closed")
+					end
 				end
 
 				child.isSkinned = true
