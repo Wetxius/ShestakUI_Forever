@@ -15,6 +15,7 @@ local function SpellName(id)
 	end
 end
 
+-- Raid buffs are checked by name, so one rank of each spell is enough
 if C.reminder.raid_buffs_enable == true or C.announcements.flask_food == true then
 	T.ReminderBuffs = {
 		Flask = {
@@ -22,6 +23,10 @@ if C.reminder.raid_buffs_enable == true or C.announcements.flask_food == true th
 			SpellName(17627),		-- Flask of Distilled Wisdom (+2000 Mana)
 			SpellName(17629),		-- Flask of Chromatic Resistance (+25 Magic Resistance)
 			SpellName(17626),		-- Flask of the Titans (+400 Health)
+			SpellName(1293740),		-- Flask of Natural Accuracy [WoW Forever]
+			SpellName(1293741),		-- Flask of Natural Aggression [WoW Forever]
+			SpellName(1293742),		-- Flask of Natural Precision [WoW Forever]
+			SpellName(1293743),		-- Flask of Natural Swiftness [WoW Forever]
 		},
 		BattleElixir = {
 			-- SpellName(spellID),	-- Spell name
@@ -214,34 +219,54 @@ end
 
 	For every group created a new frame is created, it's a lot easier this way.
 ]]--------------------------------------------------------------------------------------
+-- Self buffs are checked by spell ID, so every rank must be listed
 if C.reminder.solo_buffs_enable == true then
 	T.ReminderSelfBuffs = {
 		DRUID = {
 			[1] = {	-- Mark of the Wild group
 				["spells"] = {
-					SpellName(1126),	-- Mark of the Wild
-					SpellName(21849),	-- Gift of the Wild
+					SpellName(1126),	-- Mark of the Wild (Rank 1)
+					SpellName(5232),	-- Mark of the Wild (Rank 2)
+					SpellName(6756),	-- Mark of the Wild (Rank 3)
+					SpellName(5234),	-- Mark of the Wild (Rank 4)
+					SpellName(8907),	-- Mark of the Wild (Rank 5)
+					SpellName(9884),	-- Mark of the Wild (Rank 6)
+					SpellName(9885),	-- Mark of the Wild (Rank 7)
+					SpellName(21849),	-- Gift of the Wild (Rank 1)
+					SpellName(21850),	-- Gift of the Wild (Rank 2)
 				},
 				["combat"] = true,
 				["instance"] = true,
 			},
-			[2] = {	-- Omen of Clarity group
+			--[[
+			[2] = {	-- Omen of Clarity group (passive in WoW Forever, so it can't be missing)
 				["spells"] = {
 					SpellName(16864),	-- Omen of Clarity
 				},
 				["combat"] = true,
 				["instance"] = true,
 			},
+			--]]
 		},
 		HUNTER = {
 			[1] = {	-- Aspects group
 				["spells"] = {
-					SpellName(13165),	-- Aspect of the Hawk
+					SpellName(13165),	-- Aspect of the Hawk (Rank 1)
+					SpellName(14318),	-- Aspect of the Hawk (Rank 2)
+					SpellName(14319),	-- Aspect of the Hawk (Rank 3)
+					SpellName(14320),	-- Aspect of the Hawk (Rank 4)
+					SpellName(14321),	-- Aspect of the Hawk (Rank 5)
+					SpellName(14322),	-- Aspect of the Hawk (Rank 6)
+					SpellName(25296),	-- Aspect of the Hawk (Rank 7)
 					SpellName(13161),	-- Aspect of the Beast
+					SpellName(1299445),	-- Aspect of the Beast [WoW Forever] (Rank 1)
+					SpellName(1299446),	-- Aspect of the Beast [WoW Forever] (Rank 2)
+					SpellName(1299447),	-- Aspect of the Beast [WoW Forever] (Rank 3)
 					SpellName(5118),	-- Aspect of the Cheetah
 					SpellName(13163),	-- Aspect of the Monkey
 					SpellName(13159),	-- Aspect of the Pack
-					SpellName(20043),	-- Aspect of the Wild
+					SpellName(20043),	-- Aspect of the Wild (Rank 1)
+					SpellName(20190),	-- Aspect of the Wild (Rank 2)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -250,7 +275,11 @@ if C.reminder.solo_buffs_enable == true then
 			},
 			[2] = {	-- Trueshot group
 				["spells"] = {
-					SpellName(19506),	-- Trueshot Aura
+					SpellName(1299346),	-- Trueshot Aura [WoW Forever] (Rank 1)
+					SpellName(1299348),	-- Trueshot Aura [WoW Forever] (Rank 2)
+					SpellName(19506),	-- Trueshot Aura (Rank 3)
+					SpellName(20905),	-- Trueshot Aura (Rank 4)
+					SpellName(20906),	-- Trueshot Aura (Rank 5)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -260,9 +289,16 @@ if C.reminder.solo_buffs_enable == true then
 		MAGE = {
 			[1] = {	-- Armors group
 				["spells"] = {
-					SpellName(168),		-- Frost Armor
-					SpellName(6117),	-- Mage Armor
-					SpellName(7302),	-- Ice Armor
+					SpellName(168),		-- Frost Armor (Rank 1)
+					SpellName(7300),	-- Frost Armor (Rank 2)
+					SpellName(7301),	-- Frost Armor (Rank 3)
+					SpellName(6117),	-- Mage Armor (Rank 1)
+					SpellName(22782),	-- Mage Armor (Rank 2)
+					SpellName(22783),	-- Mage Armor (Rank 3)
+					SpellName(7302),	-- Ice Armor (Rank 1)
+					SpellName(7320),	-- Ice Armor (Rank 2)
+					SpellName(10219),	-- Ice Armor (Rank 3)
+					SpellName(10220),	-- Ice Armor (Rank 4)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -270,7 +306,11 @@ if C.reminder.solo_buffs_enable == true then
 			},
 			[2] = {	-- Intellect group
 				["spells"] = {
-					SpellName(1459),	-- Arcane Intellect
+					SpellName(1459),	-- Arcane Intellect (Rank 1)
+					SpellName(1460),	-- Arcane Intellect (Rank 2)
+					SpellName(1461),	-- Arcane Intellect (Rank 3)
+					SpellName(10156),	-- Arcane Intellect (Rank 4)
+					SpellName(10157),	-- Arcane Intellect (Rank 5)
 					SpellName(23028),	-- Arcane Brilliance
 				},
 				["combat"] = true,
@@ -290,13 +330,29 @@ if C.reminder.solo_buffs_enable == true then
 			},
 			[2] = {	-- Auras group
 				["spells"] = {
-					SpellName(465),		-- Devotion Aura
-					SpellName(7294),	-- Retribution Aura
+					SpellName(465),		-- Devotion Aura (Rank 1)
+					SpellName(10290),	-- Devotion Aura (Rank 2)
+					SpellName(643),		-- Devotion Aura (Rank 3)
+					SpellName(10291),	-- Devotion Aura (Rank 4)
+					SpellName(1032),	-- Devotion Aura (Rank 5)
+					SpellName(10292),	-- Devotion Aura (Rank 6)
+					SpellName(10293),	-- Devotion Aura (Rank 7)
+					SpellName(7294),	-- Retribution Aura (Rank 1)
+					SpellName(10298),	-- Retribution Aura (Rank 2)
+					SpellName(10299),	-- Retribution Aura (Rank 3)
+					SpellName(10300),	-- Retribution Aura (Rank 4)
+					SpellName(10301),	-- Retribution Aura (Rank 5)
 					SpellName(20218),	-- Sanctity Aura
 					SpellName(19746),	-- Concentration Aura
-					SpellName(19891),	-- Fire Resistance Aura
-					SpellName(19888),	-- Frost Resistance Aura
-					SpellName(19876),	-- Shadow Resistance Aura
+					SpellName(19891),	-- Fire Resistance Aura (Rank 1)
+					SpellName(19899),	-- Fire Resistance Aura (Rank 2)
+					SpellName(19900),	-- Fire Resistance Aura (Rank 3)
+					SpellName(19888),	-- Frost Resistance Aura (Rank 1)
+					SpellName(19897),	-- Frost Resistance Aura (Rank 2)
+					SpellName(19898),	-- Frost Resistance Aura (Rank 3)
+					SpellName(19876),	-- Shadow Resistance Aura (Rank 1)
+					SpellName(19895),	-- Shadow Resistance Aura (Rank 2)
+					SpellName(19896),	-- Shadow Resistance Aura (Rank 3)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -306,18 +362,34 @@ if C.reminder.solo_buffs_enable == true then
 					SpellName(1044),	-- Blessing of Freedom
 					SpellName(20217),	-- Blessing of Kings
 					SpellName(19977),	-- Blessing of Light
-					SpellName(19740),	-- Blessing of Might
-					SpellName(1022),	-- Blessing of Protection
-					SpellName(6940),	-- Blessing of Sacrifice
+					SpellName(19740),	-- Blessing of Might (Rank 1)
+					SpellName(19834),	-- Blessing of Might (Rank 2)
+					SpellName(19835),	-- Blessing of Might (Rank 3)
+					SpellName(19836),	-- Blessing of Might (Rank 4)
+					SpellName(19837),	-- Blessing of Might (Rank 5)
+					SpellName(19838),	-- Blessing of Might (Rank 6)
+					SpellName(25291),	-- Blessing of Might (Rank 7)
+					SpellName(1022),	-- Blessing of Protection (Rank 1)
+					SpellName(5599),	-- Blessing of Protection (Rank 2)
+					SpellName(10278),	-- Blessing of Protection (Rank 3)
+					SpellName(6940),	-- Blessing of Sacrifice (Rank 1)
+					SpellName(20729),	-- Blessing of Sacrifice (Rank 2)
 					SpellName(1038),	-- Blessing of Salvation
 					SpellName(20911),	-- Blessing of Sanctuary
-					SpellName(19742),	-- Blessing of Wisdom
+					SpellName(19742),	-- Blessing of Wisdom (Rank 1)
+					SpellName(19850),	-- Blessing of Wisdom (Rank 2)
+					SpellName(19852),	-- Blessing of Wisdom (Rank 3)
+					SpellName(19853),	-- Blessing of Wisdom (Rank 4)
+					SpellName(19854),	-- Blessing of Wisdom (Rank 5)
+					SpellName(25290),	-- Blessing of Wisdom (Rank 6)
 					SpellName(25898),	-- Greater Blessing of Kings
 					SpellName(25890),	-- Greater Blessing of Light
-					SpellName(25782),	-- Greater Blessing of Might
+					SpellName(25782),	-- Greater Blessing of Might (Rank 1)
+					SpellName(25916),	-- Greater Blessing of Might (Rank 2)
 					SpellName(25895),	-- Greater Blessing of Salvation
 					SpellName(25899),	-- Greater Blessing of Sanctuary
-					SpellName(25894),	-- Greater Blessing of Wisdom
+					SpellName(25894),	-- Greater Blessing of Wisdom (Rank 1)
+					SpellName(25918),	-- Greater Blessing of Wisdom (Rank 2)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -346,7 +418,12 @@ if C.reminder.solo_buffs_enable == true then
 		PRIEST = {
 			[1] = {	-- Inner Fire/Will group
 				["spells"] = {
-					SpellName(588),		-- Inner Fire
+					SpellName(588),		-- Inner Fire (Rank 1)
+					SpellName(7128),	-- Inner Fire (Rank 2)
+					SpellName(602),		-- Inner Fire (Rank 3)
+					SpellName(1006),	-- Inner Fire (Rank 4)
+					SpellName(10951),	-- Inner Fire (Rank 5)
+					SpellName(10952),	-- Inner Fire (Rank 6)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -355,15 +432,24 @@ if C.reminder.solo_buffs_enable == true then
 			},
 			[2] = {	-- Stamina Group
 				["spells"] = {
-					SpellName(1243),	-- Power Word: Fortitude
-					SpellName(21562),	-- Prayer of Fortitude
+					SpellName(1243),	-- Power Word: Fortitude (Rank 1)
+					SpellName(1244),	-- Power Word: Fortitude (Rank 2)
+					SpellName(1245),	-- Power Word: Fortitude (Rank 3)
+					SpellName(2791),	-- Power Word: Fortitude (Rank 4)
+					SpellName(10937),	-- Power Word: Fortitude (Rank 5)
+					SpellName(10938),	-- Power Word: Fortitude (Rank 6)
+					SpellName(21562),	-- Prayer of Fortitude (Rank 1)
+					SpellName(21564),	-- Prayer of Fortitude (Rank 2)
 				},
 				["combat"] = true,
 				["instance"] = true,
 			},
 			[3] = {	-- Spirit
 				["spells"] = {
-					SpellName(14752),	-- Divine Spirit
+					SpellName(14752),	-- Divine Spirit (Rank 1)
+					SpellName(14818),	-- Divine Spirit (Rank 2)
+					SpellName(14819),	-- Divine Spirit (Rank 3)
+					SpellName(27841),	-- Divine Spirit (Rank 4)
 					SpellName(27681),	-- Prayer of Spirit
 				},
 				["combat"] = true,
@@ -372,7 +458,9 @@ if C.reminder.solo_buffs_enable == true then
 			},
 			[4] = {	-- Shadow Resistance group
 				["spells"] = {
-					SpellName(976),		-- Shadow Protection
+					SpellName(976),		-- Shadow Protection (Rank 1)
+					SpellName(10957),	-- Shadow Protection (Rank 2)
+					SpellName(10958),	-- Shadow Protection (Rank 3)
 					SpellName(27683),	-- Prayer of Shadow Protection
 				},
 				["combat"] = true,
@@ -441,7 +529,14 @@ if C.reminder.solo_buffs_enable == true then
 		SHAMAN = {
 			[1] = {	-- Shields group
 				["spells"] = {
-					SpellName(324),		-- Lightning Shield
+					SpellName(324),		-- Lightning Shield (Rank 1)
+					SpellName(325),		-- Lightning Shield (Rank 2)
+					SpellName(905),		-- Lightning Shield (Rank 3)
+					SpellName(945),		-- Lightning Shield (Rank 4)
+					SpellName(8134),	-- Lightning Shield (Rank 5)
+					SpellName(10431),	-- Lightning Shield (Rank 6)
+					SpellName(10432),	-- Lightning Shield (Rank 7)
+					SpellName(408510),	-- Water Shield [WoW Forever]
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -465,7 +560,8 @@ if C.reminder.solo_buffs_enable == true then
 				["instance"] = true,
 				["pvp"] = true,
 			},
-			[3] = {	-- Off-Hand Weapon Enchant group
+			--[[
+			[3] = {	-- Off-Hand Weapon Enchant group (no Dual Wield in WoW Forever, it only showed up with a shield)
 				["spells"] = {
 					SpellName(8232),	-- Windfury Weapon
 					SpellName(8017),	-- Rockbiter Weapon
@@ -477,12 +573,18 @@ if C.reminder.solo_buffs_enable == true then
 				["instance"] = true,
 				["pvp"] = true,
 			},
+			--]]
 		},
 		WARLOCK = {
 			[1] = {	-- Armors group
 				["spells"] = {
-					SpellName(706),		-- Demon Armor
-					SpellName(687),		-- Demon Skin
+					SpellName(706),		-- Demon Armor (Rank 1)
+					SpellName(1086),	-- Demon Armor (Rank 2)
+					SpellName(11733),	-- Demon Armor (Rank 3)
+					SpellName(11734),	-- Demon Armor (Rank 4)
+					SpellName(11735),	-- Demon Armor (Rank 5)
+					SpellName(687),		-- Demon Skin (Rank 1)
+					SpellName(696),		-- Demon Skin (Rank 2)
 				},
 				["combat"] = true,
 				["instance"] = true,
@@ -500,7 +602,13 @@ if C.reminder.solo_buffs_enable == true then
 		WARRIOR = {
 			[1] = {	-- Battle Shout group
 				["spells"] = {
-					SpellName(6673),	-- Battle Shout
+					SpellName(6673),	-- Battle Shout (Rank 1)
+					SpellName(5242),	-- Battle Shout (Rank 2)
+					SpellName(6192),	-- Battle Shout (Rank 3)
+					SpellName(11549),	-- Battle Shout (Rank 4)
+					SpellName(11550),	-- Battle Shout (Rank 5)
+					SpellName(11551),	-- Battle Shout (Rank 6)
+					SpellName(25289),	-- Battle Shout (Rank 7)
 				},
 				["combat"] = true,
 				["instance"] = true,
