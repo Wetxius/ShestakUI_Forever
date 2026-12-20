@@ -31,6 +31,10 @@ local function LoadSkin()
 		buttons[i]:SkinButton()
 	end
 
+	-- Move down, Blizzard's position overlaps the bottom of the list
+	LFGBrowseFrame.SendMessageButton:SetMovePoint(nil, -9)
+	LFGBrowseFrame.GroupInviteButton:SetMovePoint(nil, -9)
+
 	local checkButtons = {
 		LFGListingFrameSoloRoleButtonsRoleButtonTank,
 		LFGListingFrameSoloRoleButtonsRoleButtonHealer,
