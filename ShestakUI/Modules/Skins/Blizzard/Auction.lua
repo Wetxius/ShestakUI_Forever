@@ -214,10 +214,12 @@ local function LoadSkin()
 
 		SkinMoneyBox(frame.PriceInput.MoneyInputFrame.GoldBox)
 		SkinMoneyBox(frame.PriceInput.MoneyInputFrame.SilverBox)
+		SkinMoneyBox(frame.PriceInput.MoneyInputFrame.CopperBox)
 		SkinMoneyBox(frame.QuantityInput.InputBox)
 		if frame.SecondaryPriceInput then
 			SkinMoneyBox(frame.SecondaryPriceInput.MoneyInputFrame.GoldBox)
 			SkinMoneyBox(frame.SecondaryPriceInput.MoneyInputFrame.SilverBox)
+			SkinMoneyBox(frame.SecondaryPriceInput.MoneyInputFrame.CopperBox)
 		end
 
 		T.SkinDropDownBox(frame.Duration.Dropdown)
@@ -234,10 +236,17 @@ local function LoadSkin()
 	AuctionHouseFrame.BuyDialog:StripTextures()
 	AuctionHouseFrame.BuyDialog:SetTemplate("Transparent")
 
-	T.SkinEditBox(BidAmountGold)	-- FIXME: There are another frames with the same name on bids page and are unskinned
-	BidAmountGold.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
-	T.SkinEditBox(BidAmountSilver)
-	BidAmountSilver.backdrop:SetPoint("BOTTOMRIGHT", -10, 0)
+	-- Buy page and Bids page have frames with the same global name, so use parent keys
+	for _, frame in pairs({AuctionHouseFrame.ItemBuyFrame, AuctionHouseFrameAuctionsFrame}) do
+		local money = frame.BidFrame.BidAmount
+		T.SkinEditBox(money.gold)
+		T.SkinEditBox(money.silver)
+		T.SkinEditBox(money.copper)
+
+		-- By default copper box goes under the Bid button
+		money.silver:SetPoint("LEFT", money.gold, "RIGHT", 4, 0)
+		money.copper:SetPoint("LEFT", money.silver, "RIGHT", 4, 0)
+	end
 
 	-- WoW Token
 	AuctionHouseFrame.WoWTokenResults:StripTextures()
