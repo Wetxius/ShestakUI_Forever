@@ -29,29 +29,8 @@ local function OnEvent(self, event, arg1)
 		end
 	end
 
-	if event == "PLAYER_LOGIN" then
-		if not self.icon:GetTexture() then
-			self:UnregisterAllEvents()
-			self:RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE")
-		end
-		return
-	end
-
-	if event == "LEARNED_SPELL_IN_SKILL_LINE" and self.icon:GetTexture() then
-		self:UnregisterAllEvents()
-		self:RegisterUnitEvent("UNIT_AURA", "player")
-		self:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
-		self:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
-
-		if group.combat then
-			self:RegisterEvent("PLAYER_REGEN_ENABLED")
-			self:RegisterEvent("PLAYER_REGEN_DISABLED")
-		end
-
-		if group.instance or group.pvp then
-			self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-		end
-	end
+	-- The spell isn't learned or can't be cast now
+	if not self.icon:GetTexture() then return end
 
 	if group.mainhand or group.offhand then
 		self:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
@@ -79,7 +58,7 @@ local function OnEvent(self, event, arg1)
 	-- Check event to play sound
 	if (event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_REGEN_DISABLED") and C.reminder.solo_buffs_sound == true then canplaysound = true end
 
-	if ((group.combat and UnitAffectingCombat("player")) or (group.instance and difficultyID ~= 0 and not C_Garrison.IsOnGarrisonMap()) or (group.pvp and (instanceType == "arena" or instanceType == "pvp"))) and
+	if ((group.combat and UnitAffectingCombat("player")) or (group.instance and difficultyID ~= 0) or (group.pvp and (instanceType == "arena" or instanceType == "pvp"))) and
 	specpass == true and rolepass == true and not UnitInVehicle("player") then
 		if group.mainhand then
 			local hasMainHandEnchant = C_PaperDollInfo.GetTemporaryEnchantmentInfo(INVSLOT_MAINHAND)
@@ -133,7 +112,7 @@ local function OnEvent(self, event, arg1)
 		else
 			if secret then
 				self.slot.icon:SetTexture(self.icon:GetTexture())
-				self.slot:SetShown(self.icon:GetTexture() ~= nil)
+				self.slot:Show()
 				return
 			end
 
