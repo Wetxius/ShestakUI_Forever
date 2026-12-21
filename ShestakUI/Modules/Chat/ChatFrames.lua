@@ -302,6 +302,14 @@ local function SetupChatPosAndFont()
 			self.IsSkinned = true
 		end
 	end)
+
+	-- Reposition World refresh popup (Blizzard anchors it to the hidden chat button frame, which puts its minimize button off screen)
+	if ShardTransferImminentFrame and ShardTransferImminentMinimizeButton then
+		ShardTransferImminentFrame:ClearAllPoints()
+		ShardTransferImminentFrame:SetPoint(unpack(C.position.world_refresh))
+		ShardTransferImminentMinimizeButton:ClearAllPoints()
+		ShardTransferImminentMinimizeButton:SetPoint("TOPRIGHT", ShardTransferImminentFrame, "TOPLEFT", -3, 0)
+	end
 end
 
 -- Reposition 3 chat frame tab if it don't fit to 1
