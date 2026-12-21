@@ -16,6 +16,7 @@ local function OnEvent(self, event, arg1)
 	if group.level and T.level < group.level then return end
 
 	self:Hide()
+	if self.slot then self.slot:Hide() end
 
 	for i = 1, #group.spells do
 		local name, icon = unpack(group.spells[i])
@@ -28,29 +29,8 @@ local function OnEvent(self, event, arg1)
 		end
 	end
 
-	if event == "PLAYER_LOGIN" then
-		if not self.icon:GetTexture() then
-			self:UnregisterAllEvents()
-			self:RegisterEvent("LEARNED_SPELL_IN_SKILL_LINE")
-		end
-		return
-	end
-
-	if event == "LEARNED_SPELL_IN_SKILL_LINE" and self.icon:GetTexture() then
-		self:UnregisterAllEvents()
-		self:RegisterUnitEvent("UNIT_AURA", "player")
-		self:RegisterUnitEvent("UNIT_ENTERED_VEHICLE", "player")
-		self:RegisterUnitEvent("UNIT_EXITED_VEHICLE", "player")
-
-		if group.combat then
-			self:RegisterEvent("PLAYER_REGEN_ENABLED")
-			self:RegisterEvent("PLAYER_REGEN_DISABLED")
-		end
-
-		if group.instance or group.pvp then
-			self:RegisterEvent("ZONE_CHANGED_NEW_AREA")
-		end
-	end
+	-- The spell isn't learned or can't be cast now
+	if not self.icon:GetTexture() then return end
 
 	if group.mainhand or group.offhand then
 		self:RegisterUnitEvent("UNIT_INVENTORY_CHANGED", "player")
@@ -78,7 +58,7 @@ local function OnEvent(self, event, arg1)
 	-- Check event to play sound
 	if (event == "ZONE_CHANGED_NEW_AREA" or event == "PLAYER_REGEN_DISABLED") and C.reminder.solo_buffs_sound == true then canplaysound = true end
 
-	if ((group.combat and UnitAffectingCombat("player")) or (group.instance and difficultyID ~= 0 and not C_Garrison.IsOnGarrisonMap()) or (group.pvp and (instanceType == "arena" or instanceType == "pvp"))) and
+	if ((group.combat and UnitAffectingCombat("player")) or (group.instance and difficultyID ~= 0) or (group.pvp and (instanceType == "arena" or instanceType == "pvp"))) and
 	specpass == true and rolepass == true and not UnitInVehicle("player") then
 		if group.mainhand then
 			local hasMainHandEnchant = C_PaperDollInfo.GetTemporaryEnchantmentInfo(INVSLOT_MAINHAND)
@@ -130,9 +110,15 @@ local function OnEvent(self, event, arg1)
 				end
 			end
 		else
+			if secret then
+				self.slot.icon:SetTexture(self.icon:GetTexture())
+				self.slot:Show()
+				return
+			end
+
 			for i = 1, #group.spells do
 				local name = group.spells[i][3]
-				if (name and C_UnitAuras.GetPlayerAuraBySpellID(name)) or secret then
+				if name and C_UnitAuras.GetPlayerAuraBySpellID(name) then
 					self:Hide()
 					return
 				end
@@ -141,6 +127,54 @@ local function OnEvent(self, event, arg1)
 			if canplaysound == true then PlaySoundFile(C.media.warning_sound, "Master") end
 		end
 	end
+end
+
+-- Auras can't be read in combat, so Blizzard's aura container checks the buff there.
+-- The slot ends at the left edge of the container. Without the buff the container is 1px wide and
+-- the icon is visible, with the buff it's as wide as the slot and the icon is clipped.
+local function InitializeButton(button)
+	button:EnableMouse(false)
+end
+
+local function CreateSlot(frame, spells)
+	local size = C.reminder.solo_buffs_size
+	local spellIDs = {}
+	for i = 1, #spells do
+		local spellID = spells[i][3]
+		if spellID then
+			spellIDs[spellID] = true
+		end
+	end
+
+	local container = CreateFrame("AuraContainer", nil, UIParent, "CustomAuraContainerTemplate, DisableUntrustedLayoutScriptsTemplate")
+	container:SetSize(1, 1)
+	container:SetPoint("TOPRIGHT", frame, "TOPLEFT", size + 3, 2)
+	container:SetEditModePreviewEnabled(false)
+	container:SetUnit("player")
+	container:AddAuraGroup("reminder", "HELPFUL", {
+		candidateFilters = {includeSpellIDs = spellIDs},
+		initializeFrame = InitializeButton,
+		layout = {elementWidth = size + 5, elementHeight = size + 5},
+		maxFrameCount = 1
+	})
+
+	local slot = CreateFrame("Frame", nil, UIParent, "DisableUntrustedLayoutScriptsTemplate")
+	slot:SetFrameStrata("BACKGROUND")
+	slot:SetClipsChildren(true)
+	slot:SetHeight(size + 4)
+	slot:SetPoint("TOPLEFT", frame, "TOPLEFT", -2, 2)
+	slot:SetPoint("TOPRIGHT", container, "TOPLEFT")
+	slot:Hide()
+
+	local panel = CreateFrame("Frame", nil, slot, "DisableUntrustedLayoutScriptsTemplate")
+	panel:CreatePanel("Default", size, size, "TOPLEFT", frame, "TOPLEFT", 0, 0)
+	panel:SetFrameLevel(6)
+
+	slot.icon = panel:CreateTexture(nil, "OVERLAY")
+	slot.icon:CropIcon()
+	slot.icon:SetSize(size, size)
+
+	return slot
 end
 
 for i = 1, #tab do
@@ -152,6 +186,10 @@ for i = 1, #tab do
 	frame.icon = frame:CreateTexture(nil, "OVERLAY")
 	frame.icon:CropIcon()
 	frame.icon:SetSize(C.reminder.solo_buffs_size, C.reminder.solo_buffs_size)
+
+	if not (tab[i].mainhand or tab[i].offhand) then
+		frame.slot = CreateSlot(frame, tab[i].spells)
+	end
 
 	frame:Hide()
 
