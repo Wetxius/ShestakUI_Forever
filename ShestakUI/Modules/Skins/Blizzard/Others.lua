@@ -305,21 +305,37 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 				end
 			end
 
-			local function CreateMenuCheckboxTexture(frame, anchor, size, color, drawLayer, drawLevel)
-				local texture = frame:AttachTexture()
+			-- Own textures: frame:AttachTexture() would put tainted regions in Blizzard's menu layout and shared pool
+			local checkboxHolder = CreateFrame("Frame")
+			local checkboxTextures, checkboxUsed = {}, {}
+			local function CreateMenuCheckboxTexture(frame, index, anchor, size, color, drawLayer, drawLevel)
+				local textures = checkboxTextures[frame]
+				if not textures then
+					textures = {}
+					checkboxTextures[frame] = textures
+				end
+				local texture = textures[index]
+				if not texture then
+					texture = checkboxHolder:CreateTexture()
+					textures[index] = texture
+				end
+				texture:SetParent(frame)
+				texture:ClearAllPoints()
 				texture:SetDrawLayer(drawLayer, drawLevel)
 				texture:SetColorTexture(unpack(color))
 				texture:SetPoint("CENTER", anchor, "CENTER")
 				texture:SetSize(size, size)
+				texture:Show()
 			end
 
 			local function skinCheckbox(frame, isRadio)
 				local size = isRadio and 6 or 9
+				checkboxUsed[frame] = true
 				frame.leftTexture1:SetVertexColor(0, 0, 0, 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 6, C.media.backdrop_color, "BACKGROUND", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 4, C.media.border_color, "BORDER", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size + 2, C.media.backdrop_color, "ARTWORK", 0)
-				CreateMenuCheckboxTexture(frame, frame.leftTexture1, size, C.media.overlay_color, "ARTWORK", 1)
+				CreateMenuCheckboxTexture(frame, 1, frame.leftTexture1, size + 6, C.media.backdrop_color, "BACKGROUND", 0)
+				CreateMenuCheckboxTexture(frame, 2, frame.leftTexture1, size + 4, C.media.border_color, "BORDER", 0)
+				CreateMenuCheckboxTexture(frame, 3, frame.leftTexture1, size + 2, C.media.backdrop_color, "ARTWORK", 0)
+				CreateMenuCheckboxTexture(frame, 4, frame.leftTexture1, size, C.media.overlay_color, "ARTWORK", 1)
 
 				local color = isRadio and {1, 0.82, 1, 0.8} or {1, 0.82, 0, 0.8}
 				if frame.leftTexture2 then
@@ -351,18 +367,21 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 				end
 			end)
 
-			local hookedIcons = setmetatable({}, {__mode = "k"})
+			-- Don't hook the font strings: Blizzard reuses them in other menus, so the hook would taint unit menus
 			hooksecurefunc(MenuMixin, "SetMenuDescription", function(self)
 				local menuFrame = self:ToProxy()
 				for i = 1, menuFrame:GetNumChildren() do
 					local element = select(i, menuFrame:GetChildren())
+					-- Menu buttons are reused too, hide the box if this one isn't a checkbox anymore
+					if checkboxTextures[element] and not checkboxUsed[element] then
+						for _, texture in next, checkboxTextures[element] do
+							texture:Hide()
+						end
+					end
+					checkboxUsed[element] = nil
 					for _, region in next, {element:GetRegions()} do
 						if region:IsObjectType("FontString") then
 							T.ReplaceIconString(region)
-							if not hookedIcons[region] then
-								hooksecurefunc(region, "SetText", T.ReplaceIconString)
-								hookedIcons[region] = true
-							end
 						end
 					end
 				end
