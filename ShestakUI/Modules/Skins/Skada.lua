@@ -69,9 +69,12 @@ local function StyleWindow(win)
 	local frame = win and win.bargroup
 	if not frame then return end
 
-	-- Window: bars get their own backdrops, so drop Skada's background and border
-	frame:SetBackdrop(nil)
-	if frame.borderFrame then frame.borderFrame:SetBackdrop(nil) end
+	-- Window: bars get their own backdrops, so hide Skada's background and border.
+	-- Hide them with colors, don't clear them: Skada lays the window out again from its
+	-- OnSizeChanged handler while its own SetBackdrop is still running, and a backdrop
+	-- cleared there breaks Blizzard's backdrop code (backdropInfo is nil).
+	frame:SetBackdropColor(0, 0, 0, 0)
+	if frame.borderFrame then frame.borderFrame:SetBackdropBorderColor(0, 0, 0, 0) end
 
 	-- Bars: Skada reads these values when it creates, places and updates rows
 	frame.rowHeight = BAR_HEIGHT
@@ -90,7 +93,7 @@ local function StyleWindow(win)
 
 	button:SetHeight(TITLE_HEIGHT)
 	if button.skadaBackground then button.skadaBackground:Hide() end
-	if button.borderFrame then button.borderFrame:SetBackdrop(nil) end
+	if button.borderFrame then button.borderFrame:SetBackdropBorderColor(0, 0, 0, 0) end
 
 	if not button.backdrop then
 		button:CreateBackdrop("Transparent")
