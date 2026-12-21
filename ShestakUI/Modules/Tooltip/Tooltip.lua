@@ -310,12 +310,25 @@ local function GetUnitToken(tt)
 	end
 end
 
-local OnTooltipSetUnit = function(self)
+local OnTooltipSetUnit = function(self, data)
 	if self ~= GameTooltip or self:IsForbidden() then return end
 	local lines = self:NumLines()
 
 	local unit = GetUnitToken(self)
-	if not unit then return end
+	if not unit then
+		-- The game can build the tooltip of a player under the cursor before that player has a unit token
+		-- (no nameplate, "mouseover" not set yet). Color the name by class from the GUID, so it doesn't show
+		-- in Blizzard's default gold until the tooltip refreshes
+		local guid = data and data.guid
+		if T.NotSecretValue(guid) and guid then
+			local _, class = GetPlayerInfoByGUID(guid)
+			local color = canaccessvalue(class) and (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
+			if color then
+				_G["GameTooltipTextLeft1"]:SetTextColor(color.r, color.g, color.b)
+			end
+		end
+		return
+	end
 
 	if not canaccessvalue(unit) then return end -- need?
 
