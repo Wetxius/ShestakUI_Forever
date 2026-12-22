@@ -310,15 +310,22 @@ local function GetUnitToken(tt)
 	end
 end
 
+local tokenWatcher = CreateFrame("Frame")
+tokenWatcher:Hide()
+
 local OnTooltipSetUnit = function(self, data)
 	if self ~= GameTooltip or self:IsForbidden() then return end
 	local lines = self:NumLines()
 
 	local unit = GetUnitToken(self)
 	if not unit then
-		-- The game can build the tooltip of a player under the cursor before that player has a unit token
-		-- (no nameplate, "mouseover" not set yet). Color the name by class from the GUID, so it doesn't show
-		-- in Blizzard's default gold until the tooltip refreshes
+		-- The game can build the tooltip of a unit under the cursor before that unit has a unit token
+		-- (no nameplate, "mouseover" not set yet). Blizzard's default gold would stay until the tooltip
+		-- refreshes, so wait for the token and style the tooltip as soon as it exists
+		tokenWatcher.data = data
+		tokenWatcher:Show()
+
+		-- Class is known without a token, reaction isn't
 		local guid = data and data.guid
 		if T.NotSecretValue(guid) and guid then
 			local _, class = GetPlayerInfoByGUID(guid)
@@ -457,6 +464,24 @@ local OnTooltipSetUnit = function(self, data)
 end
 
 TooltipDataProcessor.AddTooltipPostCall(Enum.TooltipDataType.Unit, OnTooltipSetUnit)
+
+local function CheckToken(self)
+	if not self:IsShown() then return end
+
+	-- Stop if the tooltip was hidden, cleared or rebuilt meanwhile
+	local isSame = self.data and GameTooltip:IsShown() and GameTooltip:GetPrimaryTooltipData() == self.data
+	if isSame and not GetUnitToken(GameTooltip) then return end
+
+	self:Hide()
+	if isSame then
+		OnTooltipSetUnit(GameTooltip, self.data)
+		GameTooltip:Show()
+	end
+	self.data = nil
+end
+tokenWatcher:RegisterEvent("UPDATE_MOUSEOVER_UNIT")
+tokenWatcher:SetScript("OnEvent", CheckToken)
+tokenWatcher:SetScript("OnUpdate", CheckToken)
 
 ----------------------------------------------------------------------------------------
 --	Hide tooltips in combat for action bars, pet bar and stance bar
