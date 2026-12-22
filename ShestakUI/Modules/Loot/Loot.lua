@@ -141,14 +141,19 @@ function Butsu:LOOT_CLOSED()
 	self:Hide()
 	lb:Hide()
 
+	-- FasterLoot calls LootSlot() without a click, don't open the master loot menu for an old slot
+	LootFrame.selectedLootButton = nil
+
 	for _, v in pairs(_NS.slots) do
 		v:Hide()
 	end
 end
 Butsu:RegisterEvent("LOOT_CLOSED")
 
--- Master loot: Blizzard's own menu (GroupLootFrame, OPEN_MASTER_LOOT_LIST) opens the Assign Loot window.
--- GroupLootDropDown does not exist on this client and the ShestakUI dropdown is disabled (MasterLoot.lua FIXME).
+function Butsu:OPEN_MASTER_LOOT_LIST()
+	T.OpenMasterLootMenu()
+end
+Butsu:RegisterEvent("OPEN_MASTER_LOOT_LIST")
 
 do
 	local title = Butsu:CreateFontString(nil, "OVERLAY")
@@ -426,8 +431,11 @@ do
 	end
 end
 
--- Kill the default loot frame
+-- Kill the default loot frame and its master loot menu
 LootFrame:UnregisterAllEvents()
+for i = 1, 4 do
+	EventRegistry:UnregisterFrameEventAndCallback("OPEN_MASTER_LOOT_LIST", _G["GroupLootFrame"..i])
+end
 
 -- Escape the dungeon
 table.insert(UISpecialFrames, "Butsu")
