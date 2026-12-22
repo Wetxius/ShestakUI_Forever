@@ -327,11 +327,20 @@ local OnTooltipSetUnit = function(self, data)
 
 		-- Class is known without a token, reaction isn't
 		local guid = data and data.guid
-		if T.NotSecretValue(guid) and guid then
+		if guid then
+			local line = _G["GameTooltipTextLeft1"]
 			local _, class = GetPlayerInfoByGUID(guid)
-			local color = canaccessvalue(class) and (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
-			if color then
-				_G["GameTooltipTextLeft1"]:SetTextColor(color.r, color.g, color.b)
+			if canaccessvalue(class) then
+				local color = (CUSTOM_CLASS_COLORS or RAID_CLASS_COLORS)[class]
+				if color then
+					line:SetTextColor(color.r, color.g, color.b)
+				end
+			else
+				-- class token is secret (enemy players in battlegrounds), but C_ClassColor still provides the color
+				local color = C_ClassColor.GetClassColor(class)
+				if color then
+					line:SetText(color:WrapTextInColorCode(line:GetText()))
+				end
 			end
 		end
 		return
