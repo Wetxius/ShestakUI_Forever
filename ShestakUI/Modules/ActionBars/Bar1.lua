@@ -6,9 +6,7 @@ if C.actionbar.enable ~= true then return end
 ----------------------------------------------------------------------------------------
 local bar = CreateFrame("Frame", "Bar1Holder", ActionBarAnchor, "SecureHandlerStateTemplate")
 if C.actionbar.editor then
-	local NumRow = ceil(C.actionbar.bar1_num / C.actionbar.bar1_row)
-	bar:SetWidth((C.actionbar.bar1_size * C.actionbar.bar1_row) + (C.actionbar.button_space * (C.actionbar.bar1_row - 1)))
-	bar:SetHeight((C.actionbar.bar1_size * NumRow) + (C.actionbar.button_space * (NumRow - 1)))
+	T.SetBarSize(bar, C.actionbar.bar1_num, C.actionbar.bar1_row, C.actionbar.bar1_size)
 	bar:SetPoint("BOTTOMLEFT", ActionBarAnchor, 0, 0)
 else
 	bar:SetAllPoints(ActionBarAnchor)
@@ -39,28 +37,15 @@ bar:RegisterEvent("UPDATE_VEHICLE_ACTIONBAR")
 bar:RegisterEvent("UPDATE_OVERRIDE_ACTIONBAR")
 bar:SetScript("OnEvent", function(self, event)
 	if event == "PLAYER_LOGIN" then
-		local NumPerRows = C.actionbar.bar1_row
-		local NextRowButtonAnchor = _G["ActionButton1"]
+		if C.actionbar.editor then
+			T.SetBarButtons(bar, "ActionButton", C.actionbar.bar1_num, C.actionbar.bar1_row)
+		end
+
 		for i = 1, 12 do
 			local b = _G["ActionButton"..i]
 			b:SetSize(C.actionbar.button_size, C.actionbar.button_size)
-			b:ClearAllPoints()
-			if C.actionbar.editor then
-				if i <= C.actionbar.bar1_num then
-					if i == 1 then
-						b:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
-					elseif i == NumPerRows + 1 then
-						b:SetPoint("TOPLEFT", NextRowButtonAnchor, "BOTTOMLEFT", 0, -C.actionbar.button_space)
-
-						NumPerRows = NumPerRows + C.actionbar.bar1_row
-						NextRowButtonAnchor = _G["ActionButton"..i]
-					else
-						b:SetPoint("LEFT", _G["ActionButton"..i-1], "RIGHT", T.Scale(C.actionbar.button_space), 0)
-					end
-				else
-					b:SetPoint("TOP", UIParent, "TOP", 0, 200)
-				end
-			else
+			if not C.actionbar.editor then
+				b:ClearAllPoints()
 				if i == 1 then
 					b:SetPoint("BOTTOMLEFT", Bar1Holder, 0, 0)
 				else

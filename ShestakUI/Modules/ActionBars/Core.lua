@@ -58,6 +58,31 @@ frame:SetScript("OnEvent", function()
 end)
 
 ----------------------------------------------------------------------------------------
+--	Bars editor
+----------------------------------------------------------------------------------------
+T.SetBarSize = function(bar, num, perRow, size)
+	local rows = ceil(num / perRow)
+	bar:SetWidth((size * perRow) + (C.actionbar.button_space * (perRow - 1)))
+	bar:SetHeight((size * rows) + (C.actionbar.button_space * (rows - 1)))
+end
+
+T.SetBarButtons = function(bar, name, num, perRow)
+	for i = 1, 12 do
+		local b = _G[name..i]
+		b:ClearAllPoints()
+		if i > num then
+			b:SetPoint("TOP", UIParent, "TOP", 0, 200)
+		elseif i == 1 then
+			b:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
+		elseif (i - 1) % perRow == 0 then
+			b:SetPoint("TOPLEFT", _G[name..i-perRow], "BOTTOMLEFT", 0, -C.actionbar.button_space)
+		else
+			b:SetPoint("LEFT", _G[name..i-1], "RIGHT", T.Scale(C.actionbar.button_space), 0)
+		end
+	end
+end
+
+----------------------------------------------------------------------------------------
 --	Enable all bars in option
 ----------------------------------------------------------------------------------------
 T:RegisterEvent("PLAYER_LOGOUT", function()	-- this event will prevent taint with editmode

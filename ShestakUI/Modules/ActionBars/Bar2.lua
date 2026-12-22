@@ -6,9 +6,7 @@ if C.actionbar.enable ~= true then return end
 ----------------------------------------------------------------------------------------
 local bar = CreateFrame("Frame", "Bar2Holder", ActionBarAnchor)
 if C.actionbar.editor then
-	local NumRow = ceil(C.actionbar.bar2_num / C.actionbar.bar2_row)
-	bar:SetWidth((C.actionbar.bar2_size * C.actionbar.bar2_row) + (C.actionbar.button_space * (C.actionbar.bar2_row - 1)))
-	bar:SetHeight((C.actionbar.bar2_size * NumRow) + (C.actionbar.button_space * (NumRow - 1)))
+	T.SetBarSize(bar, C.actionbar.bar2_num, C.actionbar.bar2_row, C.actionbar.bar2_size)
 	bar:SetPoint("BOTTOMLEFT", Bar1Holder, "TOPLEFT", 0, C.actionbar.button_space)
 else
 	bar:SetAllPoints(ActionBarAnchor)
@@ -17,33 +15,19 @@ MultiBarBottomLeft:SetParent(bar)
 
 bar:RegisterEvent("PLAYER_ENTERING_WORLD")
 bar:SetScript("OnEvent", function()
-	local NumPerRows = C.actionbar.bar2_row
-	local NextRowButtonAnchor = _G["MultiBarBottomLeftButton1"]
+	if C.actionbar.editor then
+		T.SetBarButtons(bar, "MultiBarBottomLeftButton", C.actionbar.bar2_num, C.actionbar.bar2_row)
+		return
+	end
+
 	for i = 1, 12 do
 		local b = _G["MultiBarBottomLeftButton"..i]
 		local b2 = _G["MultiBarBottomLeftButton"..i-1]
 		b:ClearAllPoints()
-		if C.actionbar.editor then
-			if i <= C.actionbar.bar2_num then
-				if i == 1 then
-					b:SetPoint("TOPLEFT", bar, "TOPLEFT", 0, 0)
-				elseif i == NumPerRows + 1 then
-					b:SetPoint("TOPLEFT", NextRowButtonAnchor, "BOTTOMLEFT", 0, -C.actionbar.button_space)
-
-					NumPerRows = NumPerRows + C.actionbar.bar2_row
-					NextRowButtonAnchor = _G["MultiBarBottomLeftButton"..i]
-				else
-					b:SetPoint("LEFT", b2, "RIGHT", T.Scale(C.actionbar.button_space), 0)
-				end
-			else
-				b:SetPoint("TOP", UIParent, "TOP", 0, 200)
-			end
+		if i == 1 then
+			b:SetPoint("BOTTOM", ActionButton1, "TOP", 0, C.actionbar.button_space)
 		else
-			if i == 1 then
-				b:SetPoint("BOTTOM", ActionButton1, "TOP", 0, C.actionbar.button_space)
-			else
-				b:SetPoint("LEFT", b2, "RIGHT", T.Scale(C.actionbar.button_space), 0)
-			end
+			b:SetPoint("LEFT", b2, "RIGHT", T.Scale(C.actionbar.button_space), 0)
 		end
 	end
 end)
