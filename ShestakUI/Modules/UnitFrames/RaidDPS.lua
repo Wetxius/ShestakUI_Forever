@@ -463,76 +463,33 @@ end
 --	Auto change raid frame layout
 ----------------------------------------------------------------------------------------
 if C.raidframe.layout == "AUTO" then
-	local function CheckSpec(self)
-		if T.IsHealerSpec() then
-			-- Disable DPS
-			for _, party in pairs({oUF_PartyDPS, oUF_PartyTargetDPS, oUF_PartyPetDPS}) do
-				party:SetAttribute("showSolo", false)
-				party:SetAttribute("showParty", false)
-				party:SetAttribute("showRaid", false)
-			end
-
-			for i = 1, C.raidframe.raid_groups do
-				if _G["oUF_RaidDPS"..i] then
-					_G["oUF_RaidDPS"..i]:SetAttribute("showRaid", false)
-				end
-			end
-
-			if oUF_MainTankDPS then
-				oUF_MainTankDPS:SetAttribute("showRaid", false)
-			end
-
-			-- Enable Heal
-			for _, party in pairs({oUF_Party, oUF_PartyTarget, oUF_PartyPet}) do
-				party:SetAttribute("showSolo", C.raidframe.solo_mode)
-				party:SetAttribute("showParty", true)
-				party:SetAttribute("showRaid", true)
-			end
-
-			for i = 1, C.raidframe.raid_groups do
-				if _G["oUF_RaidHeal"..i] then
-					_G["oUF_RaidHeal"..i]:SetAttribute("showRaid", true)
-				end
-			end
-
-			if oUF_MainTank then
-				oUF_MainTank:SetAttribute("showRaid", true)
-			end
-		else
-			-- Enable DPS
-			for _, party in pairs({oUF_PartyDPS, oUF_PartyTargetDPS, oUF_PartyPetDPS}) do
-				party:SetAttribute("showSolo", C.raidframe.solo_mode)
-				party:SetAttribute("showParty", true)
-				party:SetAttribute("showRaid", true)
-			end
-
-			for i = 1, C.raidframe.raid_groups do
-				if _G["oUF_RaidDPS"..i] then
-					_G["oUF_RaidDPS"..i]:SetAttribute("showRaid", true)
-				end
-			end
-
-			if oUF_MainTankDPS then
-				oUF_MainTankDPS:SetAttribute("showRaid", true)
-			end
-
-			-- Disable Heal
-			for _, party in pairs({oUF_Party, oUF_PartyTarget, oUF_PartyPet}) do
-				party:SetAttribute("showSolo", false)
-				party:SetAttribute("showParty", false)
-				party:SetAttribute("showRaid", false)
-			end
-
-			for i = 1, C.raidframe.raid_groups do
-				if _G["oUF_RaidHeal"..i] then
-					_G["oUF_RaidHeal"..i]:SetAttribute("showRaid", false)
-				end
-			end
-
-			if oUF_MainTank then
-				oUF_MainTank:SetAttribute("showRaid", false)
+	local function ToggleLayout(suffix, raid, enable)
+		for _, name in ipairs({"oUF_Party", "oUF_PartyTarget", "oUF_PartyPet"}) do
+			local party = _G[name..suffix]
+			if party then
+				party:SetAttribute("showSolo", enable and C.raidframe.solo_mode)
+				party:SetAttribute("showParty", enable)
+				party:SetAttribute("showRaid", enable)
 			end
 		end
+
+		for i = 1, C.raidframe.raid_groups do
+			local group = _G[raid..i]
+			if group then
+				group:SetAttribute("showRaid", enable)
+			end
+		end
+
+		local tank = _G["oUF_MainTank"..suffix]
+		if tank then
+			tank:SetAttribute("showRaid", enable)
+		end
+	end
+
+	local function CheckSpec(self)
+		local isHealer = T.IsHealerSpec()
+		ToggleLayout("DPS", "oUF_RaidDPS", not isHealer)
+		ToggleLayout("", "oUF_RaidHeal", isHealer)
 		self:UnregisterEvent("PLAYER_ENTERING_WORLD")
 	end
 
