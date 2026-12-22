@@ -431,6 +431,7 @@ end
 
 local function onColourSwatchClicked(self, button)
 	if button == "RightButton" then
+		if not C.options[self.group] then return end -- nothing to reset
 		C.options[self.group][self.option] = nil
 		setReloadNeeded(true)
 		return
