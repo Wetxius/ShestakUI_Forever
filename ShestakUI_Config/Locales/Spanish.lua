@@ -199,6 +199,7 @@ L_GUI_UF_RANGE_ALPHA_DESC = "Opacidad de los marcos de unidades cuando están fu
 L_GUI_UF_SUBHEADER_RAIDFRAMES = "Marcos"
 L_GUI_UF_SOLO_MODE = "Mostrar marco del jugador siempre"
 L_GUI_UF_PLAYER_PARTY = "Mostrar marco del jugador en grupo"
+L_GUI_UF_RAID_PETS = "Mostrar mascotas en banda (solo para diseño de sanador)"
 L_GUI_UF_SHOW_TANK = "Mostrar tanques de la banda"
 L_GUI_UF_SHOW_TANK_TT = "Mostrar el objetivo del objetivo de los tanques de la banda"
 L_GUI_UF_RAID_GROUP = "Número de grupos en la banda"

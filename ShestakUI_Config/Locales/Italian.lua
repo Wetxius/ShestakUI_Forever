@@ -199,6 +199,7 @@ L_GUI_UF_RANGE_ALPHA_DESC = "Trasparenza dei riquadri delle unità quando un'uni
 L_GUI_UF_SUBHEADER_RAIDFRAMES = "Riquadri"
 L_GUI_UF_SOLO_MODE = "Mostra sempre il riquadro del giocatore"
 L_GUI_UF_PLAYER_PARTY = "Mostra il riquadro del giocatore in gruppo"
+L_GUI_UF_RAID_PETS = "Mostra i famigli in incursione (solo per layout curatore)"
 L_GUI_UF_SHOW_TANK = "Mostra i difensori dell'incursione"
 L_GUI_UF_SHOW_TANK_TT = "Mostra il bersaglio del bersaglio dei difensori dell'incursione"
 L_GUI_UF_RAID_GROUP = "Numero dei gruppi nell'incursione"

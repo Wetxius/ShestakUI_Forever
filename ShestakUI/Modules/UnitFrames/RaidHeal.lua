@@ -456,6 +456,52 @@ oUF:Factory(function(self)
 			raid[i] = raidgroup
 		end
 
+		-- Raid pets
+		if C.raidframe.raid_pets == true then
+			local raidpet = {}
+			for i = 1, C.raidframe.raid_groups do
+				local petgroup = self:SpawnHeader("oUF_RaidPet"..i, nil,
+					"oUF-initialConfigFunction", [[
+						local header = self:GetParent()
+						self:SetWidth(header:GetAttribute("initial-width"))
+						self:SetHeight(header:GetAttribute("initial-height"))
+						self:SetAttribute("useOwnerUnit", "true")
+						self:SetAttribute("unitsuffix", "pet")
+					]],
+					"initial-width", C.raidframe.party_vertical and T.Scale(raid_height) or raid_width,
+					"initial-height", C.raidframe.party_vertical and T.Scale(raid_height) or T.Scale(raid_height / 2),
+					"showRaid", true,
+					"groupFilter", tostring(i),
+					"groupBy", "CLASS",
+					"groupingOrder", "DEATHKNIGHT,HUNTER,MAGE,WARLOCK",
+					"maxColumns", 5,
+					"unitsPerColumn", 1,
+					"columnSpacing", T.Scale(7),
+					"yOffset", C.raidframe.raid_groups_vertical and T.Scale(-5),
+					"point", C.raidframe.raid_groups_vertical and "TOPLEFT" or "LEFT",
+					"columnAnchorPoint", C.raidframe.raid_groups_vertical and "TOP" or "LEFT"
+				)
+				petgroup:SetVisibility("custom [@raid6,exists] show;hide")
+				petgroup:SetPoint("TOPLEFT", _G["RaidPetAnchor"..i])
+				if C.raidframe.raid_groups_vertical then
+					_G["RaidPetAnchor"..i]:SetSize(raid_width, T.Scale(raid_height) * 5 + T.Scale(7) * 4)
+					if i == 1 then
+						_G["RaidPetAnchor"..i]:SetPoint(unpack(C.position.unitframes.raid_pets))
+					else
+						_G["RaidPetAnchor"..i]:SetPoint("TOPLEFT", _G["RaidPetAnchor"..i-1], "TOPRIGHT", 7, 0)
+					end
+				else
+					_G["RaidPetAnchor"..i]:SetSize(raid_width * 5 + T.Scale(7) * 4, T.Scale(raid_height / 2))
+					if i == 1 then
+						_G["RaidPetAnchor"..i]:SetPoint(unpack(C.position.unitframes.raid_pets))
+					else
+						_G["RaidPetAnchor"..i]:SetPoint("TOPLEFT", _G["RaidPetAnchor"..i-1], "BOTTOMLEFT", 0, -7)
+					end
+				end
+				raidpet[i] = petgroup
+			end
+		end
+
 		if C.raidframe.raid_tanks == true then
 			-- Tanks
 			local raidtank = self:SpawnHeader("oUF_MainTank", nil,
@@ -478,6 +524,7 @@ end)
 -- Create anchors
 for i = 1, C.raidframe.raid_groups do
 	CreateFrame("Frame", "RaidAnchor"..i, UIParent)
+	CreateFrame("Frame", "RaidPetAnchor"..i, UIParent)
 end
 
 local party = CreateFrame("Frame", "PartyAnchor", UIParent)
