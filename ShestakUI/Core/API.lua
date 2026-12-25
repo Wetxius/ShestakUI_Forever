@@ -1458,6 +1458,37 @@ function T.SkinCooldown(cooldown, name)
 	cooldown.styled = true
 end
 
+----------------------------------------------------------------------------------------
+--	Font object
+----------------------------------------------------------------------------------------
+do
+	local font, size, flags = C.font.nameplates_font, C.font.nameplates_font_size, C.font.nameplates_font_style
+	local asianFlags = flags == "MONOCHROMEOUTLINE" and "OUTLINE" or flags
+	local font = CreateFontFamily("ShestakUI_NameplateFont", {
+		{alphabet = "roman", file = font, height = size, flags = flags},
+		{alphabet = "russian", file = font, height = size, flags = flags},
+		{alphabet = "korean", file = "Fonts\\2002.ttf", height = size, flags = asianFlags},
+		{alphabet = "simplifiedchinese", file = "Fonts\\ARKai_T.ttf", height = size, flags = asianFlags},
+		{alphabet = "traditionalchinese", file = "Fonts\\bLEI00D.ttf", height = size, flags = asianFlags},
+	})
+
+	font:SetShadowOffset(C.font.nameplates_font_shadow and 1 or 0, C.font.nameplates_font_shadow and -1 or 0)
+end
+
+do
+	local font, size, flags = C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style
+	local asianFlags = flags == "MONOCHROMEOUTLINE" and "OUTLINE" or flags
+	local font = CreateFontFamily("ShestakUI_UnitFrameFont", {
+		{alphabet = "roman", file = font, height = size, flags = flags},
+		{alphabet = "russian", file = font, height = size, flags = flags},
+		{alphabet = "korean", file = "Fonts\\2002.ttf", height = size, flags = asianFlags},
+		{alphabet = "simplifiedchinese", file = "Fonts\\ARKai_T.ttf", height = size, flags = asianFlags},
+		{alphabet = "traditionalchinese", file = "Fonts\\bLEI00D.ttf", height = size, flags = asianFlags},
+	})
+
+	font:SetShadowOffset(C.font.unit_frames_font_shadow and 1 or 0, C.font.unit_frames_font_shadow and -1 or 0)
+end
+
 local LoadBlizzardSkin = CreateFrame("Frame")
 LoadBlizzardSkin:RegisterEvent("ADDON_LOADED")
 LoadBlizzardSkin:SetScript("OnEvent", function(self, _, addonName)
