@@ -201,6 +201,7 @@
 	<Script file="Modules\Skins\FlyoutButtonCustom.lua"/>
 	<Script file="Modules\Skins\MacroToolkit.lua"/>
 	<Script file="Modules\Skins\MyRolePlay.lua"/>
+	<Script file="Modules\Skins\NaowhForever.lua"/>
 	<Script file="Modules\Skins\OPie.lua"/>
 	<Script file="Modules\Skins\Plater.lua"/>
 	<Script file="Modules\Skins\Postal.lua"/>
