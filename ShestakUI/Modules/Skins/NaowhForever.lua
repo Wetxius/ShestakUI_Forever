@@ -141,3 +141,35 @@ UI.BuildSliderCore = function(...)
 
 	return slider, value, Paint
 end
+
+-- Side tabs are square, so hide Blizzard's rounded tab art that NaowhForever colors or adds
+local function HideOutline(tab)
+	for _, region in next, {tab:GetRegions()} do
+		if region ~= tab.HighlightTexture and region:IsObjectType("Texture") and region:GetAtlas() == "common-sidetab-hover" then
+			region:SetAlpha(0)
+		end
+	end
+end
+
+hooksecurefunc(T, "SkinSideTabs", function(tab)
+	if tab.Background then
+		tab.Background:Hide()
+	end
+	hooksecurefunc(tab, "SetParent", HideOutline)
+end)
+
+-- NaowhForever puts Blizzard's professions on its own cards, there our boxes would cover the skill bars
+if T.SkinFuncs["Blizzard_Professions"] then
+	hooksecurefunc(T.SkinFuncs, "Blizzard_Professions", function()
+		if not Naowh.Professions then return end
+
+		local content = ProfessionsFrame.BookPage.ProfessionsContentFrame
+		local function UpdateBackdrop(frame, parent)
+			frame.backdrop:SetShown(parent == content)
+		end
+
+		for _, name in next, Naowh.Professions.Book.ORDER do
+			hooksecurefunc(content[name], "SetParent", UpdateBackdrop)
+		end
+	end)
+end
