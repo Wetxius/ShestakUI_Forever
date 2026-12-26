@@ -1760,11 +1760,8 @@ do
 	local by_role = ns.CreateCheckBox(parent, "by_role", L_GUI_UF_BY_ROLE)
 	by_role:SetPoint("TOPLEFT", vertical_health, "BOTTOMLEFT", 0, 0)
 
-	local aggro_border = ns.CreateCheckBox(parent, "aggro_border", L_GUI_UF_AGGRO_BORDER)
-	aggro_border:SetPoint("TOPLEFT", by_role, "BOTTOMLEFT", 0, 0)
-
 	local deficit_health = ns.CreateCheckBox(parent, "deficit_health", L_GUI_UF_DEFICIT_HEALTH)
-	deficit_health:SetPoint("TOPLEFT", aggro_border, "BOTTOMLEFT", 0, 0)
+	deficit_health:SetPoint("TOPLEFT", by_role, "BOTTOMLEFT", 0, 0)
 
 	local hide_health_value = ns.CreateCheckBox(parent, "hide_health_value")
 	hide_health_value:SetPoint("TOPLEFT", deficit_health, "BOTTOMLEFT", 0, 0)
@@ -1803,8 +1800,11 @@ do
 	-- Panel 2
 	local parent = ShestakUIOptionsPanel.raidframe2
 
+	local aggro_border = ns.CreateCheckBox(parent, "aggro_border", L_GUI_UF_AGGRO_BORDER)
+	aggro_border:SetPoint("TOPLEFT", parent.subText, "BOTTOMLEFT", 0, 0)
+
 	local plugins_debuffhighlight = ns.CreateCheckBox(parent, "plugins_debuffhighlight")
-	plugins_debuffhighlight:SetPoint("TOPLEFT", parent.subText, "BOTTOMLEFT", 0, 0)
+	plugins_debuffhighlight:SetPoint("TOPLEFT", aggro_border, "BOTTOMLEFT", 0, 0)
 
 	local plugins_debuffs = ns.CreateCheckBox(parent, "plugins_debuffs")
 	plugins_debuffs:SetPoint("TOPLEFT", plugins_debuffhighlight, "BOTTOMLEFT", 0, 0)
