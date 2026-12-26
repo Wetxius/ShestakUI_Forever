@@ -15,14 +15,18 @@ local frames = {
 	"StaticPopup2", "ScrollOfResurrectionSelectionFrame", "CommunitiesFrame", "ShestakUIOptionsPanel"
 }
 
+local function MakeMovable(frame)
+	frame:EnableMouse(true)
+	frame:SetMovable(true)
+	frame:SetClampedToScreen(true)
+	frame:RegisterForDrag("LeftButton")
+	frame:SetScript("OnDragStart", function(self) self:StartMoving() end)
+	frame:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+end
+
 for _, v in pairs(frames) do
 	if _G[v] then
-		_G[v]:EnableMouse(true)
-		_G[v]:SetMovable(true)
-		_G[v]:SetClampedToScreen(true)
-		_G[v]:RegisterForDrag("LeftButton")
-		_G[v]:SetScript("OnDragStart", function(self) self:StartMoving() end)
-		_G[v]:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
+		MakeMovable(_G[v])
 	end
 end
 
@@ -81,15 +85,9 @@ frame:SetScript("OnEvent", function(_, _, addon)
 	end
 	if AddOnFrames[addon] then
 		for _, v in pairs(AddOnFrames[addon]) do
-			if _G[v] then
-				if (v == "PlayerSpellsFrame" or v == "ProfessionsBookFrame") and not InCombatLockdown() then -- prevent error when open in combat
-					_G[v]:EnableMouse(true)
-					_G[v]:SetMovable(true)
-					_G[v]:SetClampedToScreen(true)
-					_G[v]:RegisterForDrag("LeftButton")
-					_G[v]:SetScript("OnDragStart", function(self) self:StartMoving() end)
-					_G[v]:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
-				end
+			local addonFrame = _G[v]
+			if addonFrame and not (InCombatLockdown() and addonFrame:IsProtected()) then -- prevent error when open in combat
+				MakeMovable(addonFrame)
 			end
 		end
 	end
