@@ -25,6 +25,7 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 		local bgskins = {
 			"GameMenuFrame",
 			"BNToastFrame",
+			"ShardTransferImminentFrame",
 			"ReadyCheckFrame",
 			"ColorPickerFrame",
 			-- "LFDRoleCheckPopup",
@@ -50,6 +51,31 @@ SkinBlizzUI:SetScript("OnEvent", function(_, _, addon)
 			if frame then
 				frame:SetTemplate("Transparent")
 			end
+		end
+
+		-- World refresh popup minimize button: "-" while the popup is shown, "+" while it's minimized
+		local refreshButton = ShardTransferImminentMinimizeButton
+		if refreshButton and ShardTransferImminentFrame then
+			refreshButton:SetNormalTexture(0)
+			refreshButton:SetTemplate("Overlay")
+			refreshButton:SetSize(18, 18)
+
+			refreshButton.minus = refreshButton:CreateTexture(nil, "OVERLAY")
+			refreshButton.minus:SetSize(7, 1)
+			refreshButton.minus:SetPoint("CENTER")
+			refreshButton.minus:SetTexture(C.media.blank)
+
+			refreshButton.plus = refreshButton:CreateTexture(nil, "OVERLAY")
+			refreshButton.plus:SetSize(1, 7)
+			refreshButton.plus:SetPoint("CENTER")
+			refreshButton.plus:SetTexture(C.media.blank)
+			refreshButton.plus:SetShown(not ShardTransferImminentFrame:IsShown())
+
+			ShardTransferImminentFrame:HookScript("OnShow", function() refreshButton.plus:Hide() end)
+			ShardTransferImminentFrame:HookScript("OnHide", function() refreshButton.plus:Show() end)
+
+			refreshButton:HookScript("OnEnter", T.SetModifiedBackdrop)
+			refreshButton:HookScript("OnLeave", T.SetOriginalBackdrop)
 		end
 
 		local function SetModifiedBackdrop(self)

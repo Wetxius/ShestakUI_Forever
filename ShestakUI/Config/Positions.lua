@@ -61,6 +61,7 @@ C["position"] = {
 	["chat"] = {"BOTTOMLEFT", UIParent, "BOTTOMLEFT", 24, 23},						-- Chat
 	["chat_right"] = {"BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -25, 23},				-- Chat on right side
 	["bn_popup"] = {"BOTTOMLEFT", ChatFrame1, "TOPLEFT", -3, 27},					-- Battle.net popup
+	["world_refresh"] = {"BOTTOMLEFT", ChatFrame1, "TOPLEFT", 18, 92},				-- World refresh popup
 	["map"] = {"BOTTOM", UIParent, "BOTTOM", 0, 320},								-- Map
 	["quest"] = {"TOPLEFT", UIParent, "TOPLEFT", 21, -2},							-- Quest log
 	["loot"] = {"TOPLEFT", UIParent, "TOPLEFT", 245, -220},							-- Loot
