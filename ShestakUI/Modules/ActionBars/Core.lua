@@ -335,17 +335,32 @@ if not C.actionbar.show_grid then
 		return cursorType and cursorType ~= "money" and cursorType ~= "merchant"
 	end
 
+	local hidden = {}
+	local function UpdateButton(button)
+		if button:HasAction() then
+			if hidden[button] then
+				hidden[button] = nil
+				button:SetAlpha(1)
+			end
+		elseif not CursorHasAction() then
+			hidden[button] = true
+			button:SetAlpha(0)
+		end
+	end
+
 	local function UpdateGrid(show)
-		local dragging = CursorHasAction()
 		for i = 1, #allButtons do
 			local button = allButtons[i]
 			if show then
 				button:SetAlpha(1)
 			end
-			if not dragging and not button:HasAction() then
-				button:SetAlpha(0)
-			end
+			UpdateButton(button)
 		end
+	end
+
+	-- Called when the page of the bar or the action in the slot has changed
+	for i = 1, #allButtons do
+		hooksecurefunc(allButtons[i], "Update", UpdateButton)
 	end
 
 	local frame = CreateFrame("Frame")
