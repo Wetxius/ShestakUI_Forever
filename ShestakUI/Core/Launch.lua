@@ -212,6 +212,6 @@ OnLogon:SetScript("OnEvent", function(self)
 		C_Timer.After(0.1, function()
 			print("|cffffff00"..L_WELCOME_LINE_1..T.version.." "..T.client..", "..T.name..".|r")
 			print("|cffffff00"..L_WELCOME_LINE_2_1.." |cffffff00"..L_WELCOME_LINE_2_2.."|r")
-		end
+		end)
 	end
 end)
