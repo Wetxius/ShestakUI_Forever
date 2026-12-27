@@ -1740,8 +1740,11 @@ do
 	local player_in_party = ns.CreateCheckBox(parent, "player_in_party", L_GUI_UF_PLAYER_PARTY)
 	player_in_party:SetPoint("LEFT", solo_mode, "RIGHT", 248, 0)
 
+	local raid_pets = ns.CreateCheckBox(parent, "raid_pets", L_GUI_UF_RAID_PETS)
+	raid_pets:SetPoint("TOPLEFT", solo_mode, "BOTTOMLEFT", 0, 0)
+
 	local raid_groups = ns.CreateNumberSlider(parent, "raid_groups", nil, nil, 1, 8, 1, true, L_GUI_UF_RAID_GROUP)
-	raid_groups:SetPoint("TOPLEFT", solo_mode, "BOTTOMLEFT", 0, -20)
+	raid_groups:SetPoint("TOPLEFT", raid_pets, "BOTTOMLEFT", 0, -20)
 
 	local auto_position = ns.CreateDropDown(parent, "auto_position", true, L.raidframe_auto_position, {"DYNAMIC", "STATIC", "NONE"})
 	auto_position:SetPoint("TOPLEFT", raid_groups, "BOTTOMLEFT", -16, -10)
@@ -1758,11 +1761,8 @@ do
 	local by_role = ns.CreateCheckBox(parent, "by_role", L_GUI_UF_BY_ROLE)
 	by_role:SetPoint("TOPLEFT", vertical_health, "BOTTOMLEFT", 0, 0)
 
-	local aggro_border = ns.CreateCheckBox(parent, "aggro_border", L_GUI_UF_AGGRO_BORDER)
-	aggro_border:SetPoint("TOPLEFT", by_role, "BOTTOMLEFT", 0, 0)
-
 	local deficit_health = ns.CreateCheckBox(parent, "deficit_health", L_GUI_UF_DEFICIT_HEALTH)
-	deficit_health:SetPoint("TOPLEFT", aggro_border, "BOTTOMLEFT", 0, 0)
+	deficit_health:SetPoint("TOPLEFT", by_role, "BOTTOMLEFT", 0, 0)
 
 	local hide_health_value = ns.CreateCheckBox(parent, "hide_health_value")
 	hide_health_value:SetPoint("TOPLEFT", deficit_health, "BOTTOMLEFT", 0, 0)
@@ -1801,8 +1801,11 @@ do
 	-- Panel 2
 	local parent = ShestakUIOptionsPanel.raidframe2
 
+	local aggro_border = ns.CreateCheckBox(parent, "aggro_border", L_GUI_UF_AGGRO_BORDER)
+	aggro_border:SetPoint("TOPLEFT", parent.subText, "BOTTOMLEFT", 0, 0)
+
 	local plugins_debuffhighlight = ns.CreateCheckBox(parent, "plugins_debuffhighlight")
-	plugins_debuffhighlight:SetPoint("TOPLEFT", parent.subText, "BOTTOMLEFT", 0, 0)
+	plugins_debuffhighlight:SetPoint("TOPLEFT", aggro_border, "BOTTOMLEFT", 0, 0)
 
 	local plugins_debuffs = ns.CreateCheckBox(parent, "plugins_debuffs")
 	plugins_debuffs:SetPoint("TOPLEFT", plugins_debuffhighlight, "BOTTOMLEFT", 0, 0)

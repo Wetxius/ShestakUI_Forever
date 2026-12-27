@@ -238,7 +238,9 @@ local function Shared(self, unit)
 
 	-- Names and level
 	if unit ~= "player" then
-		self.Info = T.SetFontString(self.Health, C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
+		-- self.Info = T.SetFontString(self.Health, C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
+		self.Info = self.Health:CreateFontString(nil, "ARTWORK")
+		self.Info:SetFontObject("ShestakUI_UnitFrameFont")
 		self.Info:SetWordWrap(false)
 		if unit ~= "arenatarget" then
 			self.Level = T.SetFontString(self.Power, C.font.unit_frames_font, C.font.unit_frames_font_size, C.font.unit_frames_font_style)
