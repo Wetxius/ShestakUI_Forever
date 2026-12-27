@@ -20,156 +20,106 @@ if CUSTOM_CLASS_COLORS then
 	update()
 end
 
-local classesInRaid = {}
-local players, player_indices = {}, {}
-local randoms = {}
-local wipe = table.wipe
-
-local function MasterLoot_RequestRoll(frame)
-	DoMasterLootRoll(frame.value)
+local function MasterLoot_RequestRoll(slot)
+	DoMasterLootRoll(slot)
 end
 
-local function MasterLoot_GiveLoot(frame)
-	MasterLooterFrame.slot = LootFrame.selectedSlot
-	MasterLooterFrame.candidateId = frame.value
+local function MasterLoot_GiveLoot(slot, candidateId, candidateName)
+	MasterLooterFrame.slot = slot
+	MasterLooterFrame.candidateId = candidateId
 	if LootFrame.selectedQuality >= Constants.LootConsts.MasterLootQualityThreshold then
-		StaticPopup_Show("CONFIRM_LOOT_DISTRIBUTION", ITEM_QUALITY_COLORS[LootFrame.selectedQuality].hex..LootFrame.selectedItemName..FONT_COLOR_CODE_CLOSE, frame:GetText() or UNKNOWN, "LootWindow")
+		StaticPopup_Show("CONFIRM_LOOT_DISTRIBUTION", ITEM_QUALITY_COLORS[LootFrame.selectedQuality].hex..LootFrame.selectedItemName..FONT_COLOR_CODE_CLOSE, candidateName or UNKNOWN, "LootWindow")
 	else
-		GiveMasterLoot(LootFrame.selectedSlot, frame.value)
+		GiveMasterLoot(slot, candidateId)
 	end
-	CloseDropDownMenus()
 end
 
-local function init()
-	local candidate, lclass, className
+function T.OpenMasterLootMenu()
+	local owner = LootFrame.selectedLootButton
+	if not owner then return end
+	LootFrame.selectedLootButton = nil -- open it only once per click
+
 	local slot = LootFrame.selectedSlot or 0
-	local info = UIDropDownMenu_CreateInfo()
+	MenuUtil.CreateContextMenu(owner, function(_, rootDescription)
+		rootDescription:SetTag("MENU_GROUP_LOOT")
+		rootDescription:CreateTitle(GIVE_LOOT)
 
-	if UIDROPDOWNMENU_MENU_LEVEL == 2 then
-		-- Raid class menu
-		wipe(players)
-		wipe(player_indices)
-		local this_class = UIDROPDOWNMENU_MENU_VALUE
+		local classes = {}
 		for i = 1, MAX_RAID_MEMBERS do
-			candidate, lclass, className = GetMasterLootCandidate(slot, i)
-			if candidate and this_class == className then
-				table.insert(players, candidate)
-				player_indices[candidate] = i
+			local candidate, className, classToken = GetMasterLootCandidate(slot, i)
+			if candidate and IsInRaid() then
+				classes[classToken] = className
 			end
 		end
-		if #players > 0 then
-			table.sort(players)
-			for _, cand in ipairs(players) do
-				-- Add candidate button
-				info.text = cand
-				info.colorCode = hexColors[this_class] or hexColors["UNKNOWN"]
-				info.textHeight = 12
-				info.value = player_indices[cand]
-				info.notCheckable = 1
-				info.disabled = nil
-				info.func = MasterLoot_GiveLoot
-				UIDropDownMenu_AddButton(info, UIDROPDOWNMENU_MENU_LEVEL)
+
+		if IsInRaid() then
+			for _, classToken in ipairs(CLASS_SORT_ORDER) do
+				local className = classes[classToken]
+				if className then
+					local classMenu = rootDescription:CreateButton((hexColors[classToken] or hexColors.UNKNOWN)..className.."|r")
+					local candidates = {}
+					for i = 1, MAX_RAID_MEMBERS do
+						local candidate, _, candidateClass = GetMasterLootCandidate(slot, i)
+						if candidate and candidateClass == classToken then
+							table.insert(candidates, {name = candidate, id = i})
+						end
+					end
+					table.sort(candidates, function(a, b) return a.name < b.name end)
+
+					for _, entry in ipairs(candidates) do
+						local candidateId = entry.id
+						local candidateName = entry.name
+						classMenu:CreateButton((hexColors[classToken] or hexColors.UNKNOWN)..candidateName.."|r", function()
+							MasterLoot_GiveLoot(slot, candidateId, candidateName)
+						end)
+					end
+				end
+			end
+		else
+			for i = 1, MAX_PARTY_MEMBERS + 1 do
+				local candidate, _, classToken = GetMasterLootCandidate(slot, i)
+				if candidate then
+					local candidateId = i
+					local candidateName = candidate
+					rootDescription:CreateButton((hexColors[classToken] or hexColors.UNKNOWN)..candidateName.."|r", function()
+						MasterLoot_GiveLoot(slot, candidateId, candidateName)
+					end)
+				end
 			end
 		end
-		return
-	end
 
-	info.isTitle = 1
-	info.text = GIVE_LOOT
-	info.textHeight = 12
-	info.notCheckable = 1
-	info.disabled = nil
-	info.notClickable = nil
-	UIDropDownMenu_AddButton(info)
+		rootDescription:CreateButton(REQUEST_ROLL, function()
+			MasterLoot_RequestRoll(slot)
+		end)
 
-	if IsInRaid() then
-		-- In a raid
-		wipe(classesInRaid)
+		local randomCandidates = {}
+		local selfCandidate
+		local fullName = NameUtil.GetUnmodifiedUnitFullName("player") -- T.name is only the first name
 		for i = 1, MAX_RAID_MEMBERS do
-			candidate, lclass, className = GetMasterLootCandidate(slot, i)
+			local candidate, _, classToken = GetMasterLootCandidate(slot, i)
 			if candidate then
-				classesInRaid[className] = lclass
+				table.insert(randomCandidates, i)
+				if candidate == fullName then
+					selfCandidate = {id = i, name = candidate, classToken = classToken}
+				end
 			end
 		end
 
-		for _, class in ipairs(CLASS_SORT_ORDER) do
-			local cname = classesInRaid[class]
-			if cname then
-				info.isTitle = nil
-				info.text = cname
-				info.colorCode = hexColors[class] or hexColors["UNKNOWN"]
-				info.textHeight = 12
-				info.hasArrow = 1
-				info.notCheckable = 1
-				info.value = class
-				info.func = nil
-				info.disabled = nil
-				UIDropDownMenu_AddButton(info)
-			end
+		if #randomCandidates > 0 then
+			local randomCandidateId = randomCandidates[math.random(1, #randomCandidates)]
+			rootDescription:CreateButton(L_LOOT_RANDOM, function()
+				local candidateName = GetMasterLootCandidate(slot, randomCandidateId)
+				MasterLoot_GiveLoot(slot, randomCandidateId, candidateName)
+			end)
 		end
-	else
-		-- In a party
-		for i = 1, MAX_PARTY_MEMBERS + 1, 1 do
-			candidate, lclass, className = GetMasterLootCandidate(slot, i)
-			if candidate then
-				-- Add candidate button
-				info.text = candidate
-				info.colorCode = hexColors[className] or hexColors["UNKNOWN"]
-				info.textHeight = 12
-				info.value = i
-				info.notCheckable = 1
-				info.hasArrow = nil
-				info.isTitle = nil
-				info.disabled = nil
-				info.func = MasterLoot_GiveLoot
-				UIDropDownMenu_AddButton(info)
-			end
-		end
-	end
 
-	info.colorCode = "|cffffffff"
-	info.isTitle = nil
-	info.textHeight = 12
-	info.value = slot
-	info.notCheckable = 1
-	info.hasArrow = nil
-	info.text = REQUEST_ROLL
-	info.func = MasterLoot_RequestRoll
-	info.icon = "Interface\\Buttons\\UI-GroupLoot-Dice-Up"
-	UIDropDownMenu_AddButton(info)
-
-	wipe(randoms)
-	for i = 1, MAX_RAID_MEMBERS do
-		candidate, lclass, className = GetMasterLootCandidate(slot, i)
-		if candidate then
-			table.insert(randoms, i)
+		if selfCandidate then
+			local candidateId = selfCandidate.id
+			local candidateName = selfCandidate.name
+			local classToken = selfCandidate.classToken
+			rootDescription:CreateButton((hexColors[classToken] or hexColors.UNKNOWN)..L_LOOT_SELF.."|r", function()
+				MasterLoot_GiveLoot(slot, candidateId, candidateName)
+			end)
 		end
-	end
-	if #randoms > 0 then
-		info.colorCode = "|cffffffff"
-		info.isTitle = nil
-		info.textHeight = 12
-		info.value = randoms[math.random(1, #randoms)]
-		info.notCheckable = 1
-		info.text = L_LOOT_RANDOM
-		info.func = MasterLoot_GiveLoot
-		info.icon = "Interface\\Buttons\\UI-GroupLoot-Coin-Up"
-		UIDropDownMenu_AddButton(info)
-	end
-	for i = 1, MAX_RAID_MEMBERS do
-		candidate, lclass, className = GetMasterLootCandidate(slot, i)
-		if candidate and candidate == T.name then
-			info.colorCode = hexColors[className] or hexColors["UNKNOWN"]
-			info.isTitle = nil
-			info.textHeight = 12
-			info.value = i
-			info.notCheckable = 1
-			info.text = L_LOOT_SELF
-			info.func = MasterLoot_GiveLoot
-			info.icon = "Interface\\GossipFrame\\VendorGossipIcon"
-			UIDropDownMenu_AddButton(info)
-		end
-	end
+	end)
 end
-
---FIXME UIDropDownMenu_Initialize(GroupLootDropDown, init, "MENU")
