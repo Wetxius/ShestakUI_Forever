@@ -71,6 +71,7 @@ C["skins"] = {
 	["flyout_button"] = false,					-- FlyoutButtonCustom skin
 	["macro_toolkit"] = false,					-- Macro Toolkit skin
 	["my_role_play"] = false,					-- MyRolePlay skin
+	["naowh_forever"] = false,					-- NaowhForever skin
 	["opie"] = false,							-- OPie skin
 	["plater"] = false,							-- Plater skin
 	["postal"] = false,							-- Postal skin
