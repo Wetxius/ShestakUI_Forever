@@ -11,18 +11,39 @@ local function LoadSkin()
 		end
 	end
 
-	local function SkinAchievementAlert(frame)
+	-- Keep the alert at full alpha. Alert frames are reused, so hook only once
+	local function HookAlpha(frame)
 		frame:SetAlpha(1)
 		if not frame.hooked then
 			hooksecurefunc(frame, "SetAlpha", forceAlpha)
 			frame.hooked = true
 		end
+	end
 
+	local function CreateAlertBackdrop(frame, left, right)
 		if not frame.backdrop then
 			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -1, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 6)
+			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", left, -6)
+			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", right, 6)
 		end
+	end
+
+	local function CreateIconBorder(frame, icon, level)
+		if not icon.b then
+			icon.b = CreateFrame("Frame", nil, frame)
+			icon.b:SetTemplate("Default")
+			if level then
+				icon.b:SetFrameLevel(level)
+			end
+			icon.b:SetPoint("TOPLEFT", icon, "TOPLEFT", -2, 2)
+			icon.b:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 2, -2)
+			icon:SetParent(icon.b)
+		end
+	end
+
+	local function SkinAchievementAlert(frame)
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -1, -2)
 
 		-- Background
 		frame.Background:SetTexture(nil)
@@ -41,29 +62,13 @@ local function LoadSkin()
 		frame.Icon.Texture:ClearAllPoints()
 		frame.Icon.Texture:SetPoint("LEFT", frame, 8, 0)
 
-		-- Icon border
-		if not frame.Icon.Texture.b then
-			frame.Icon.Texture.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.Texture.b:SetTemplate("Default")
-			frame.Icon.Texture.b:SetPoint("TOPLEFT", frame.Icon.Texture, "TOPLEFT", -2, 2)
-			frame.Icon.Texture.b:SetPoint("BOTTOMRIGHT", frame.Icon.Texture, "BOTTOMRIGHT", 2, -2)
-			frame.Icon.Texture:SetParent(frame.Icon.Texture.b)
-		end
+		CreateIconBorder(frame, frame.Icon.Texture)
 	end
 	hooksecurefunc(AchievementAlertSystem, "setUpFunction", SkinAchievementAlert)
 
 	local function SkinCriteriaAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -9, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 5, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -9, 5)
 
 		frame.Unlocked:SetTextColor(1, 1, 1)
 		frame.Name:SetTextColor(1, 0.8, 0)
@@ -79,30 +84,14 @@ local function LoadSkin()
 		frame.Icon.Texture:ClearAllPoints()
 		frame.Icon.Texture:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.Texture.b then
-			frame.Icon.Texture.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.Texture.b:SetTemplate("Default")
-			frame.Icon.Texture.b:SetPoint("TOPLEFT", frame.Icon.Texture, "TOPLEFT", -2, 2)
-			frame.Icon.Texture.b:SetPoint("BOTTOMRIGHT", frame.Icon.Texture, "BOTTOMRIGHT", 2, -2)
-			frame.Icon.Texture:SetParent(frame.Icon.Texture.b)
-		end
+		CreateIconBorder(frame, frame.Icon.Texture)
 	end
 	hooksecurefunc(CriteriaAlertSystem, "setUpFunction", SkinCriteriaAlert)
 	hooksecurefunc(MonthlyActivityAlertSystem, "setUpFunction", SkinCriteriaAlert)
 
 	local function SkinDungeonCompletionAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 31, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -35, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 31, -35)
 
 		if frame.glowFrame then
 			frame.glowFrame:Kill()
@@ -127,29 +116,13 @@ local function LoadSkin()
 		frame.dungeonTexture:ClearAllPoints()
 		frame.dungeonTexture:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.dungeonTexture.b then
-			frame.dungeonTexture.b = CreateFrame("Frame", nil, frame)
-			frame.dungeonTexture.b:SetTemplate("Default")
-			frame.dungeonTexture.b:SetPoint("TOPLEFT", frame.dungeonTexture, "TOPLEFT", -2, 2)
-			frame.dungeonTexture.b:SetPoint("BOTTOMRIGHT", frame.dungeonTexture, "BOTTOMRIGHT", 2, -2)
-			frame.dungeonTexture:SetParent(frame.dungeonTexture.b)
-		end
+		CreateIconBorder(frame, frame.dungeonTexture)
 	end
 	hooksecurefunc(DungeonCompletionAlertSystem, "setUpFunction", SkinDungeonCompletionAlert)
 
 	local function SkinGuildChallengeAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -2, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -2, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -2, -2)
 
 		-- Background
 		local region = select(2, frame:GetRegions())
@@ -169,13 +142,8 @@ local function LoadSkin()
 		frame.EmblemBackground:SetDrawLayer("ARTWORK", 1)
 		frame.EmblemIcon:SetDrawLayer("ARTWORK", 2)
 
-		-- Icon border
 		if not frame.EmblemBackground.b then
-			frame.EmblemBackground.b = CreateFrame("Frame", nil, frame)
-			frame.EmblemBackground.b:SetTemplate("Default")
-			frame.EmblemBackground.b:SetPoint("TOPLEFT", frame.EmblemBackground, "TOPLEFT", -2, 2)
-			frame.EmblemBackground.b:SetPoint("BOTTOMRIGHT", frame.EmblemBackground, "BOTTOMRIGHT", 2, -2)
-			frame.EmblemBackground:SetParent(frame.EmblemBackground.b)
+			CreateIconBorder(frame, frame.EmblemBackground)
 			frame.EmblemIcon:SetParent(frame.EmblemBackground.b)
 		end
 	end
@@ -183,12 +151,8 @@ local function LoadSkin()
 
 	local function SkinInvasionAlert(frame)
 		if not frame.isSkinned then
-			frame:SetAlpha(1)
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -7, 6)
+			HookAlpha(frame)
+			CreateAlertBackdrop(frame, 4, -7)
 
 			local region, icon = frame:GetRegions()
 			if region and region:GetObjectType() == "Texture" then
@@ -199,11 +163,7 @@ local function LoadSkin()
 			-- Icon border
 			if icon and icon:GetObjectType() == "Texture" then
 				if icon:GetTexture() == 236293 then
-					icon.b = CreateFrame("Frame", nil, frame)
-					icon.b:SetTemplate("Default")
-					icon.b:SetPoint("TOPLEFT", icon, "TOPLEFT", -2, 2)
-					icon.b:SetPoint("BOTTOMRIGHT", icon, "BOTTOMRIGHT", 2, -2)
-					icon:SetParent(icon.b)
+					CreateIconBorder(frame, icon)
 					icon:SetDrawLayer("OVERLAY")
 					icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 					icon:ClearAllPoints()
@@ -217,17 +177,8 @@ local function LoadSkin()
 	hooksecurefunc(InvasionAlertSystem, "setUpFunction", SkinInvasionAlert)
 
 	local function SkinScenarioAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 4, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -7, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 4, -7)
 
 		-- Background
 		for i = 1, frame:GetNumRegions() do
@@ -249,26 +200,13 @@ local function LoadSkin()
 		frame.dungeonTexture:SetPoint("LEFT", frame.backdrop, 9, 0)
 		frame.dungeonTexture:SetDrawLayer("OVERLAY")
 
-		-- Icon border
-		if not frame.dungeonTexture.b then
-			frame.dungeonTexture.b = CreateFrame("Frame", nil, frame)
-			frame.dungeonTexture.b:SetTemplate("Default")
-			frame.dungeonTexture.b:SetPoint("TOPLEFT", frame.dungeonTexture, "TOPLEFT", -2, 2)
-			frame.dungeonTexture.b:SetPoint("BOTTOMRIGHT", frame.dungeonTexture, "BOTTOMRIGHT", 2, -2)
-			frame.dungeonTexture:SetParent(frame.dungeonTexture.b)
-		end
+		CreateIconBorder(frame, frame.dungeonTexture)
 	end
 	hooksecurefunc(ScenarioAlertSystem, "setUpFunction", SkinScenarioAlert)
 
 	local function SkinWorldQuestCompleteAlert(frame)
-		frame:SetAlpha(1)
-		hooksecurefunc(frame, "SetAlpha", forceAlpha)
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 18, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -22, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 18, -22)
 
 		-- Background
 		frame.ToastBackground:Kill()
@@ -279,29 +217,13 @@ local function LoadSkin()
 		frame.QuestTexture:SetDrawLayer("ARTWORK")
 		frame.QuestTexture:SetPoint("LEFT", frame.backdrop, 8, 0)
 
-		-- Icon border
-		if not frame.QuestTexture.b then
-			frame.QuestTexture.b = CreateFrame("Frame", nil, frame)
-			frame.QuestTexture.b:SetTemplate("Default")
-			frame.QuestTexture.b:SetPoint("TOPLEFT", frame.QuestTexture, "TOPLEFT", -2, 2)
-			frame.QuestTexture.b:SetPoint("BOTTOMRIGHT", frame.QuestTexture, "BOTTOMRIGHT", 2, -2)
-			frame.QuestTexture:SetParent(frame.QuestTexture.b)
-		end
+		CreateIconBorder(frame, frame.QuestTexture)
 	end
 	hooksecurefunc(WorldQuestCompleteAlertSystem, "setUpFunction", SkinWorldQuestCompleteAlert)
 
 	local function SkinGarrisonFollowerAlert(frame, _, _, _, quality)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -353,11 +275,7 @@ local function LoadSkin()
 	hooksecurefunc(GarrisonFollowerAlertSystem, "setUpFunction", SkinGarrisonFollowerAlert)
 
 	local function SkinGarrisonShipFollowerAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -368,11 +286,7 @@ local function LoadSkin()
 	hooksecurefunc(GarrisonShipFollowerAlertSystem, "setUpFunction", SkinGarrisonShipFollowerAlert)
 
 	local function SkinGarrisonTalentAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 21, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -25, 6)
-		end
+		CreateAlertBackdrop(frame, 21, -25)
 
 		frame:GetRegions():Hide()
 		frame.glow:Kill()
@@ -384,23 +298,12 @@ local function LoadSkin()
 		frame.Icon:SetDrawLayer("ARTWORK")
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(GarrisonTalentAlertSystem, "setUpFunction", SkinGarrisonTalentAlert)
 
 	local function SkinGarrisonBuildingAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -411,23 +314,12 @@ local function LoadSkin()
 		frame.Icon:SetDrawLayer("ARTWORK")
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(GarrisonBuildingAlertSystem, "setUpFunction", SkinGarrisonBuildingAlert)
 
 	local function SkinGarrisonMissionAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -441,14 +333,7 @@ local function LoadSkin()
 		frame.MissionType:ClearAllPoints()
 		frame.MissionType:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.MissionType.b then
-			frame.MissionType.b = CreateFrame("Frame", nil, frame)
-			frame.MissionType.b:SetTemplate("Default")
-			frame.MissionType.b:SetPoint("TOPLEFT", frame.MissionType, "TOPLEFT", -2, 2)
-			frame.MissionType.b:SetPoint("BOTTOMRIGHT", frame.MissionType, "BOTTOMRIGHT", 2, -2)
-			frame.MissionType:SetParent(frame.MissionType.b)
-		end
+		CreateIconBorder(frame, frame.MissionType)
 
 		frame.EncounterIcon:SetSize(45, 45)
 		frame.EncounterIcon:SetOutside(frame.MissionType.b)
@@ -461,11 +346,7 @@ local function LoadSkin()
 	hooksecurefunc(GarrisonMissionAlertSystem, "setUpFunction", SkinGarrisonMissionAlert)
 
 	local function SkinGarrisonShipMissionAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.Background:Kill()
 		frame.glow:Kill()
@@ -478,23 +359,12 @@ local function LoadSkin()
 		frame.MissionType:ClearAllPoints()
 		frame.MissionType:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.MissionType.b then
-			frame.MissionType.b = CreateFrame("Frame", nil, frame)
-			frame.MissionType.b:SetTemplate("Default")
-			frame.MissionType.b:SetPoint("TOPLEFT", frame.MissionType, "TOPLEFT", -2, 2)
-			frame.MissionType.b:SetPoint("BOTTOMRIGHT", frame.MissionType, "BOTTOMRIGHT", 2, -2)
-			frame.MissionType:SetParent(frame.MissionType.b)
-		end
+		CreateIconBorder(frame, frame.MissionType)
 	end
 	hooksecurefunc(GarrisonShipMissionAlertSystem, "setUpFunction", SkinGarrisonShipMissionAlert)
 
 	local function SkinGarrisonRandomMissionAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 7, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -10, 6)
-		end
+		CreateAlertBackdrop(frame, 7, -10)
 
 		frame.Background:Kill()
 		frame.Blank:Kill()
@@ -509,23 +379,12 @@ local function LoadSkin()
 		frame.MissionType:ClearAllPoints()
 		frame.MissionType:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.MissionType.b then
-			frame.MissionType.b = CreateFrame("Frame", nil, frame)
-			frame.MissionType.b:SetTemplate("Default")
-			frame.MissionType.b:SetPoint("TOPLEFT", frame.MissionType, "TOPLEFT", -2, 2)
-			frame.MissionType.b:SetPoint("BOTTOMRIGHT", frame.MissionType, "BOTTOMRIGHT", 2, -2)
-			frame.MissionType:SetParent(frame.MissionType.b)
-		end
+		CreateIconBorder(frame, frame.MissionType)
 	end
 	hooksecurefunc(GarrisonRandomMissionAlertSystem, "setUpFunction", SkinGarrisonRandomMissionAlert)
 
 	local function SkinLegendaryItemAlert(frame)
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 14, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -18, 6)
-		end
+		CreateAlertBackdrop(frame, 14, -18)
 
 		frame.Background:Kill()
 		frame.Background2:Kill()
@@ -544,29 +403,13 @@ local function LoadSkin()
 		frame.Icon:ClearAllPoints()
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(LegendaryItemAlertSystem, "setUpFunction", SkinLegendaryItemAlert)
 
 	local function SkinLootWonAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -5, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 1, -5)
 
 		frame.Background:Kill()
 		frame.glow:Kill()
@@ -583,29 +426,13 @@ local function LoadSkin()
 		lootItem.IconBorder:Kill()
 		lootItem.SpecRing:SetTexture("")
 
-		-- Icon border
-		if not lootItem.Icon.b then
-			lootItem.Icon.b = CreateFrame("Frame", nil, frame)
-			lootItem.Icon.b:SetTemplate("Default")
-			lootItem.Icon.b:SetPoint("TOPLEFT", lootItem.Icon, "TOPLEFT", -2, 2)
-			lootItem.Icon.b:SetPoint("BOTTOMRIGHT", lootItem.Icon, "BOTTOMRIGHT", 2, -2)
-			lootItem.Icon:SetParent(lootItem.Icon.b)
-		end
+		CreateIconBorder(frame, lootItem.Icon)
 	end
 	hooksecurefunc(LootAlertSystem, "setUpFunction", SkinLootWonAlert)
 
 	local function SkinLootUpgradeAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -5, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 1, -5)
 
 		frame.Background:Kill()
 		frame.BaseQualityBorder:Kill()
@@ -618,30 +445,13 @@ local function LoadSkin()
 		frame.Icon:ClearAllPoints()
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetFrameLevel(1)
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon, 1)
 	end
 	hooksecurefunc(LootUpgradeAlertSystem, "setUpFunction", SkinLootUpgradeAlert)
 
 	local function SkinMoneyWonAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -13, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 9, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -13, 9)
 
 		frame.Background:Kill()
 		frame.IconBorder:Kill()
@@ -654,29 +464,13 @@ local function LoadSkin()
 		frame.Amount:ClearAllPoints()
 		frame.Amount:SetPoint("CENTER", frame.backdrop, 0, -10)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(MoneyWonAlertSystem, "setUpFunction", SkinMoneyWonAlert)
 
 	local function SkinHonorAwardedAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -12, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 9, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -12, 9)
 
 		frame.Background:Kill()
 		frame.IconBorder:Kill()
@@ -689,29 +483,13 @@ local function LoadSkin()
 		frame.Amount:ClearAllPoints()
 		frame.Amount:SetPoint("CENTER", frame.backdrop, 0, -10)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(HonorAwardedAlertSystem, "setUpFunction", SkinHonorAwardedAlert)
 
 	local function SkinEntitlementDeliveredAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 10, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -14, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 10, -14)
 
 		-- Background
 		frame.Background:Kill()
@@ -723,29 +501,13 @@ local function LoadSkin()
 		frame.Icon:ClearAllPoints()
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(EntitlementDeliveredAlertSystem, "setUpFunction", SkinEntitlementDeliveredAlert)
 
 	local function SkinRafRewardDeliveredAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 10, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -14, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 10, -14)
 
 		-- Background
 		frame.StandardBackground:Kill()
@@ -758,30 +520,14 @@ local function LoadSkin()
 		frame.Icon:ClearAllPoints()
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 
 	hooksecurefunc(RafRewardDeliveredAlertSystem, "setUpFunction", SkinRafRewardDeliveredAlert)
 
 	local function SkinDigsiteCompleteAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -17, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 13, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, -17, 13)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -792,17 +538,8 @@ local function LoadSkin()
 	hooksecurefunc(DigsiteCompleteAlertSystem, "setUpFunction", SkinDigsiteCompleteAlert)
 
 	local function SkinNewRecipeLearnedAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 19, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -23, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 19, -23)
 
 		frame.glow:Kill()
 		frame.shine:Kill()
@@ -814,30 +551,14 @@ local function LoadSkin()
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 		frame.Icon:SetSize(50, 50)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(NewRecipeLearnedAlertSystem, "setUpFunction", SkinNewRecipeLearnedAlert)
 	hooksecurefunc(SkillLineSpecsUnlockedAlertSystem, "setUpFunction", SkinNewRecipeLearnedAlert)
 
 	local function SkinNewPetMountAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -5, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 1, -5)
 
 		frame.Background:Kill()
 		frame.IconBorder:Kill()
@@ -849,14 +570,7 @@ local function LoadSkin()
 		frame.Icon:SetDrawLayer("BORDER", 5)
 		frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 
-		-- Icon border
-		if not frame.Icon.b then
-			frame.Icon.b = CreateFrame("Frame", nil, frame)
-			frame.Icon.b:SetTemplate("Default")
-			frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-			frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-			frame.Icon:SetParent(frame.Icon.b)
-		end
+		CreateIconBorder(frame, frame.Icon)
 	end
 	hooksecurefunc(NewPetAlertSystem, "setUpFunction", SkinNewPetMountAlert)
 	hooksecurefunc(NewMountAlertSystem, "setUpFunction", SkinNewPetMountAlert)
@@ -866,17 +580,8 @@ local function LoadSkin()
 	hooksecurefunc(NewWarbandSceneAlertSystem, "setUpFunction", SkinNewPetMountAlert)
 
 	local function SkinHousingItemAlert(frame)
-		frame:SetAlpha(1)
-		if not frame.hooked then
-			hooksecurefunc(frame, "SetAlpha", forceAlpha)
-			frame.hooked = true
-		end
-
-		if not frame.backdrop then
-			frame:CreateBackdrop("Transparent")
-			frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", 1, -6)
-			frame.backdrop:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", -5, 6)
-		end
+		HookAlpha(frame)
+		CreateAlertBackdrop(frame, 1, -5)
 
 		frame.Background:Kill()
 		frame:DisableDrawLayer("BORDER")
@@ -892,14 +597,7 @@ local function LoadSkin()
 			frame.Icon:SetPoint("LEFT", frame.backdrop, 9, 0)
 			frame.Icon:SetSize(50, 50)
 
-			-- Icon border
-			if not frame.Icon.b then
-				frame.Icon.b = CreateFrame("Frame", nil, frame)
-				frame.Icon.b:SetTemplate("Default")
-				frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-				frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-				frame.Icon:SetParent(frame.Icon.b)
-			end
+			CreateIconBorder(frame, frame.Icon)
 		end
 	end
 	hooksecurefunc(HousingItemEarnedAlertFrameSystem, "setUpFunction", SkinHousingItemAlert)
@@ -921,17 +619,11 @@ local function LoadSkin()
 
 	-- Bonus Roll Money
 	local frame = BonusRollMoneyWonFrame
-	frame:SetAlpha(1)
-	hooksecurefunc(frame, "SetAlpha", forceAlpha)
+	HookAlpha(frame)
 	frame.Background:Kill()
 	frame.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	frame.IconBorder:Kill()
-	-- Icon border
-	frame.Icon.b = CreateFrame("Frame", nil, frame)
-	frame.Icon.b:SetTemplate("Default")
-	frame.Icon.b:SetPoint("TOPLEFT", frame.Icon, "TOPLEFT", -2, 2)
-	frame.Icon.b:SetPoint("BOTTOMRIGHT", frame.Icon, "BOTTOMRIGHT", 2, -2)
-	frame.Icon:SetParent(frame.Icon.b)
+	CreateIconBorder(frame, frame.Icon)
 	-- Create Backdrop
 	frame:CreateBackdrop("Transparent")
 	frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -9, 6)
@@ -939,8 +631,7 @@ local function LoadSkin()
 
 	-- Bonus Roll Loot
 	frame = BonusRollLootWonFrame
-	frame:SetAlpha(1)
-	hooksecurefunc(frame, "SetAlpha", forceAlpha)
+	HookAlpha(frame)
 	frame.Background:Kill()
 	frame.glow:Kill()
 	frame.shine:Kill()
@@ -948,13 +639,7 @@ local function LoadSkin()
 	local lootItem = frame.lootItem
 	lootItem.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
 	lootItem.IconBorder:SetAlpha(0)
-	-- Icon border
-	lootItem.Icon.b = CreateFrame("Frame", nil, frame)
-	lootItem.Icon.b:SetTemplate("Default")
-	lootItem.Icon.b:SetFrameLevel(1)
-	lootItem.Icon.b:SetPoint("TOPLEFT", lootItem.Icon, "TOPLEFT", -2, 2)
-	lootItem.Icon.b:SetPoint("BOTTOMRIGHT", lootItem.Icon, "BOTTOMRIGHT", 2, -2)
-	lootItem.Icon:SetParent(lootItem.Icon.b)
+	CreateIconBorder(frame, lootItem.Icon, 1)
 	-- Create Backdrop
 	frame:CreateBackdrop("Transparent")
 	frame.backdrop:SetPoint("TOPLEFT", frame, "TOPLEFT", -9, 6)
