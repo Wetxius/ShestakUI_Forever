@@ -261,52 +261,6 @@ local function LoadSkin()
 		end
 	end
 
-	-- Arrows next to the slots
-	local arrows = {
-		LEFT = "Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up",
-		RIGHT = "Interface\\Buttons\\UI-SpellbookIcon-NextPage-Up",
-		UP = "Interface\\ChatFrame\\UI-ChatIcon-ScrollUp-Up",
-		DOWN = "Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up"
-	}
-	local opposite = {LEFT = "RIGHT", RIGHT = "LEFT", UP = "DOWN", DOWN = "UP"}
-
-	local function SkinPopoutButton(button)
-		local direction = button:GetParent().flyoutDirection or "RIGHT"
-
-		if not button.arrow then
-			button:GetNormalTexture():SetAlpha(0)
-			button:GetPushedTexture():SetAlpha(0)
-			button:GetHighlightTexture():SetAlpha(0)
-
-			button:CreateBackdrop("Overlay")
-			button.backdrop:SetAllPoints()
-
-			button.arrow = button:CreateTexture(nil, "ARTWORK")
-			button.arrow:SetPoint("CENTER")
-			button.arrow:SetSize(10, 10)
-			button.arrow:SetTexCoord(0.3, 0.29, 0.3, 0.81, 0.65, 0.29, 0.65, 0.81)
-
-			local highlight = button:CreateTexture(nil, "HIGHLIGHT")
-			highlight:SetInside()
-			highlight:SetColorTexture(1, 1, 1, 0.3)
-		end
-
-		if direction == "UP" or direction == "DOWN" then
-			button:SetSize(37, 14)
-		else
-			button:SetSize(14, 37)
-		end
-
-		button.arrow:SetTexture(arrows[button.flyoutLocked and opposite[direction] or direction])
-	end
-
-	for _, slot in next, {_G.PaperDollItemsFrame:GetChildren()} do
-		if slot.popoutButton then
-			SkinPopoutButton(slot.popoutButton)
-		end
-	end
-	hooksecurefunc("EquipmentFlyoutPopoutButton_RefreshVisualState", SkinPopoutButton)
-
 	-- Equipement Manager
 	hooksecurefunc(_G.PaperDollFrame.EquipmentManagerPane.ScrollBox, "Update", function(frame)
 		for _, child in next, {frame.ScrollTarget:GetChildren()} do
