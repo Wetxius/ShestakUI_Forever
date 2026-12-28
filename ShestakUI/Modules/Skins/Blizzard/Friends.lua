@@ -164,6 +164,17 @@ local function LoadSkin()
 	-- Ignore
 	T.SkinFrame(SocialUIFrame.IgnoreListFrame)
 
+	-- Raid info
+	local RaidInfoFrame = SocialUIFrame.RaidInfoFrame
+	if RaidInfoFrame then
+		RaidInfoFrame:StripTextures()
+		RaidInfoFrame.Border:StripTextures()
+		RaidInfoFrame.Border:SetFrameLevel(RaidInfoFrame:GetFrameLevel())
+		RaidInfoFrame.Border:SetTemplate("Transparent") -- the frame resizes to fit its children, a new backdrop would count as one
+		T.SkinCloseButton(RaidInfoFrame.CloseButton)
+		T.SkinScrollBar(RaidInfoFrame.ScrollBar)
+	end
+
 	-- Recruit a Friend
 	local SplashFrame = RecruitAFriendFrame.SplashFrame
 	SplashFrame:CreateBackdrop("Overlay")
