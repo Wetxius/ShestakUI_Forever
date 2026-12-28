@@ -158,7 +158,10 @@ local function SkinHistory()
 	frame.inset:CreateBackdrop("Overlay")
 	for _, child in next, {frame:GetChildren()} do
 		if child:IsObjectType("EditBox") then
+			child:SetFrameLevel(child:GetFrameLevel() + 1) -- its border was behind the inset
 			T.SkinEditBox(child)
+			child.backdrop:SetPoint("TOPLEFT", -4, 0) -- as high as the button next to it
+			child.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
 		elseif child:IsObjectType("Button") and child ~= frame.close then
 			child:SkinButton()
 		end
