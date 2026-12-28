@@ -91,7 +91,7 @@ function t.ADDON_LOADED(addon)
 			cfid[id] = frame -- access by id, used for /tcfh and ordered iteration of t.missed
 		end)
 		hooksecurefunc("FCFManager_RegisterDedicatedFrame", function(frame)
-			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows then
+			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and not issecretvalue(frame.name) then
 				t.pushfront(frame)
 				if DB[frame.name] then
 					t.timestamps(frame)
@@ -100,7 +100,7 @@ function t.ADDON_LOADED(addon)
 			end
 		end) -- restore any history for Pet Combat Log and whispers
 		hooksecurefunc("FCFManager_UnregisterDedicatedFrame", function(frame)
-			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows then
+			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and not issecretvalue(frame.name) then
 				DB[frame.name] = frame.historyBuffer.elements
 			end
 		end) -- save any history for Pet Combat Log and whispers
@@ -136,7 +136,7 @@ end
 
 function t.PLAYER_LEAVING_WORLD()
 	for frame, id in next, CF do
-		if frame ~= COMBATLOG then
+		if frame ~= COMBATLOG and not issecretvalue(frame.name) then
 			DB[id > Constants.ChatFrameConstants.MaxChatWindows and frame.name or id] = frame.historyBuffer.elements
 		end
 	end -- save any history for all ChatFrames (excluding Combat Log)
