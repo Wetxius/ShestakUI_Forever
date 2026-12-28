@@ -47,10 +47,13 @@
 	<Script file="Modules\TotemBar.lua"/>
 	<Script file="Modules\Trinkets.lua"/>
 
+	<!-- Party|Raid Template to allow right-click in combat -->
+	<Button name="oUF_ClickTemplate" inherits="SecureUnitButtonTemplate, SecureHandlerStateTemplate, SecureHandlerEnterLeaveTemplate, PingableUnitFrameTemplate" registerForClicks="AnyUp" virtual="true"/>
+
 	<!-- MT/MTT/MTTT Template -->
-	<Button name="oUF_MainTank" inherits="SecureUnitButtonTemplate" virtual="true">
+	<Button name="oUF_MainTank" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp" virtual="true">
 		<Frames>
-			<Button name="$parentTarget" inherits="SecureUnitButtonTemplate">
+			<Button name="$parentTarget" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp">
 				<Anchors>
 					<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parent">
 						<Offset>
@@ -67,9 +70,9 @@
 			</Button>
 		</Frames>
 	</Button>
-	<Button name="oUF_MainTankTT" inherits="SecureUnitButtonTemplate" virtual="true">
+	<Button name="oUF_MainTankTT" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp" virtual="true">
 		<Frames>
-			<Button name="$parentTarget" inherits="SecureUnitButtonTemplate">
+			<Button name="$parentTarget" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp">
 				<Anchors>
 					<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parent">
 						<Offset>
@@ -84,7 +87,7 @@
 					<Attribute name="initial-unitWatch" type="boolean" value="true"/>
 				</Attributes>
 			</Button>
-			<Button name="$parentTargetTarget" inherits="SecureUnitButtonTemplate">
+			<Button name="$parentTargetTarget" inherits="SecureUnitButtonTemplate" registerForClicks="AnyUp">
 				<Anchors>
 					<Anchor point="LEFT" relativePoint="RIGHT" relativeTo="$parentTarget">
 						<Offset>

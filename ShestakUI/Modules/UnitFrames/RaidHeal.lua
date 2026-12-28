@@ -34,8 +34,7 @@ local function Shared(self, unit)
 	-- Set our own colors
 	self.colors = T.oUF_colors
 
-	-- Register click
-	self:RegisterForClicks("AnyUp")
+	-- Register tooltip
 	self:SetScript("OnEnter", T.UnitFrame_OnEnter)
 	self:SetScript("OnLeave", UnitFrame_OnLeave)
 
@@ -323,6 +322,7 @@ oUF:Factory(function(self)
 	oUF:SetActiveStyle("ShestakHeal")
 	if C.raidframe.show_party == true then
 		local party = self:SpawnHeader("oUF_Party", nil,
+			"template", "oUF_ClickTemplate",
 			"oUF-initialConfigFunction", [[
 				local header = self:GetParent()
 				self:SetWidth(header:GetAttribute("initial-width"))
@@ -352,6 +352,7 @@ oUF:Factory(function(self)
 		-- Party targets
 		if C.raidframe.show_target then
 			local partytarget = self:SpawnHeader("oUF_PartyTarget", nil,
+				"template", "oUF_ClickTemplate",
 				"oUF-initialConfigFunction", [[
 					local header = self:GetParent()
 					self:SetWidth(header:GetAttribute("initial-width"))
@@ -384,6 +385,7 @@ oUF:Factory(function(self)
 		-- Party pets
 		if C.raidframe.show_pet then
 			local partypet = self:SpawnHeader("oUF_PartyPet", nil,
+				"template", "oUF_ClickTemplate",
 				"oUF-initialConfigFunction", [[
 					local header = self:GetParent()
 					self:SetWidth(header:GetAttribute("initial-width"))
@@ -419,6 +421,7 @@ oUF:Factory(function(self)
 		local raid = {}
 		for i = 1, C.raidframe.raid_groups do
 			local raidgroup = self:SpawnHeader("oUF_RaidHeal"..i, nil,
+				"template", "oUF_ClickTemplate",
 				"oUF-initialConfigFunction", [[
 					local header = self:GetParent()
 					self:SetWidth(header:GetAttribute("initial-width"))
@@ -463,6 +466,7 @@ oUF:Factory(function(self)
 			local raidpet = {}
 			for i = 1, C.raidframe.raid_groups do
 				local petgroup = self:SpawnHeader("oUF_RaidPet"..i, nil,
+					"template", "oUF_ClickTemplate",
 					"oUF-initialConfigFunction", [[
 						local header = self:GetParent()
 						self:SetWidth(header:GetAttribute("initial-width"))
