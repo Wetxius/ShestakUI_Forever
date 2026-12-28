@@ -21,6 +21,21 @@ local function LayoutInbox()
 	end
 end
 
+local function SkinAttachButton(button)
+	if button.isSkinned then return end
+
+	button:SetNormalTexture(0)
+	button.IconMask:Hide()
+	button.SlotArt:SetAlpha(0)
+	button.SlotBackground:SetAlpha(0)
+	button:SetTemplate("Default")
+	button:StyleButton()
+	button.icon:CropIcon()
+	button.icon:SetDrawLayer("BACKGROUND", 7)
+	button:SetScale(1)
+	button.isSkinned = true
+end
+
 local function SkinQuickAttach()
 	local column, columnX, previous
 	local i = 1
@@ -28,16 +43,7 @@ local function SkinQuickAttach()
 	while button do
 		local _, _, _, x = button:GetPoint()
 
-		button:SetNormalTexture(0)
-		button.IconMask:Hide()
-		button.SlotArt:SetAlpha(0)
-		button.SlotBackground:SetAlpha(0)
-		button:SetTemplate("Default")
-		button:StyleButton()
-		button.icon:CropIcon()
-		button.icon:SetDrawLayer("BACKGROUND", 7)
-
-		button:SetScale(1)
+		SkinAttachButton(button)
 		button:SetSize(32, 32)
 		button:ClearAllPoints()
 		if x ~= columnX then -- first button of a column
@@ -53,24 +59,80 @@ local function SkinQuickAttach()
 	end
 end
 
--- Posty Forever: list of recipients next to the quick attach buttons
-local function SkinQuickRecipients()
-	local frame = PostyQR_Frame
-	if not frame then return end
+-- Posty Forever: panel next to the mail window with the quick attach buttons and a list of recipients.
+-- With its option "Minimalist" they are shown without the panel.
+local PostyPanel = PostyForever and PostyForever.Panel
 
-	if not frame.isSkinned then
-		frame:SetTemplate("Transparent")
-		frame.isSkinned = true
+local function LayoutItems(section, height)
+	local buttons = {section.frame:GetChildren()}
+	local columns, rows = 1, 1
+	for _, button in next, buttons do
+		columns, rows = max(columns, button.col + 1), max(rows, button.row + 1)
 	end
 
-	for _, button in next, {frame:GetChildren()} do
-		if button:IsObjectType("Button") and not button.isSkinned then
-			button:SkinButton()
-			button:SetHeight(20)
-			button.isSkinned = true
+	local isMinimal = PostyPanel:IsMinimal()
+	local step = isMinimal and 35 or max(24, min(36, floor(height / rows)))
+	for _, button in next, buttons do
+		SkinAttachButton(button)
+		button:SetSize(step - 3, step - 3)
+		button:ClearAllPoints()
+		button:SetPoint("TOPLEFT", button.col * step + (isMinimal and 3 or 0), -button.row * step)
+	end
+	return columns * step - (isMinimal and 1 or 3), rows * step
+end
+
+local function SkinRecipients(section)
+	for _, list in next, {section.frame:GetChildren()} do
+		if list.backdropInfo and not list.isSkinned then -- only the list of "Minimalist" has a border
+			list:SetTemplate("Transparent")
+			list.isSkinned = true
+		end
+
+		for _, button in next, {list:GetChildren()} do
+			if button:IsObjectType("Button") and not button.isSkinned then
+				if button.Left then
+					button:SkinButton()
+					button:SetHeight(20)
+				else
+					button:GetHighlightTexture():SetColorTexture(1, 0.82, 0, 0.2)
+				end
+				button.isSkinned = true
+			end
 		end
 	end
-	frame:SetHeight(frame:GetHeight() - 2)
+end
+
+local function SkinPanel()
+	local panel = PostyForeverSendPanel
+	if panel.isSkinned then return end
+
+	T.SkinFrame(panel, true, 0, 0)
+	panel.backdrop:SetPoint("TOPLEFT", 3, 0)
+	panel:SetPoint("TOPLEFT", MailFrame, "TOPRIGHT") -- it overlaps the border of Blizzard's window
+	panel:SetPoint("BOTTOMLEFT", MailFrame, "BOTTOMRIGHT")
+	panel:SetHitRectInsets(3, 0, 0, 0)
+	T.SkinCheckBox(PostyForeverMinimalCheck)
+	panel.isSkinned = true
+end
+
+if PostyPanel then
+	local AddSection = PostyPanel.AddSection
+	function PostyPanel:AddSection(order, ...)
+		local section = AddSection(self, order, ...)
+		SkinPanel()
+		section.inset:StripTextures()
+		section.inset:SetTemplate("Overlay")
+
+		local layout = section.layout
+		section.layout = function(height)
+			if order == 1 then
+				return LayoutItems(section, height)
+			end
+			SkinRecipients(section)
+			return layout(height)
+		end
+		return section
+	end
 end
 
 -- Posty Forever: own dropdown menus
@@ -85,6 +147,37 @@ local function SkinMenus()
 		i = i + 1
 		list = _G["PostyDDList"..i]
 	end
+end
+
+-- Posty Forever: window with the sent mails
+local function SkinHistory()
+	local frame = PostyForeverHistoryFrame
+	if frame.isSkinned then return end
+
+	T.SkinFrame(frame)
+	frame.inset:CreateBackdrop("Overlay")
+	for _, child in next, {frame:GetChildren()} do
+		if child:IsObjectType("EditBox") then
+			child:SetFrameLevel(child:GetFrameLevel() + 1) -- its border was behind the inset
+			T.SkinEditBox(child)
+			child.backdrop:SetPoint("TOPLEFT", -4, 0) -- as high as the button next to it
+			child.backdrop:SetPoint("BOTTOMRIGHT", 0, 0)
+		elseif child:IsObjectType("Button") and child ~= frame.close then
+			child:SkinButton()
+		end
+	end
+	frame.isSkinned = true
+end
+
+-- Its attached items
+local function CreateHistoryIcon(parent, size)
+	local button = CreateFrame("Button", nil, parent)
+	button:SetSize(size, size)
+	button:SetTemplate("Default")
+	button:StyleButton()
+	button.tex = button:CreateTexture(nil, "ARTWORK")
+	button.tex:CropIcon()
+	return button
 end
 
 local frame = CreateFrame("Frame")
@@ -141,14 +234,17 @@ frame:SetScript("OnEvent", function()
 		OpenMailForwardButton:SetPoint("RIGHT", OpenMailReplyButton, "LEFT", -2, 0)
 	end
 
-	SkinQuickAttach()
+	if not PostyPanel then
+		SkinQuickAttach()
+	end
 
 	if isPosty then
 		hooksecurefunc("PostyDDM_Toggle", SkinMenus)
 
-		local recipients = PostyForever:GetModule("QuickRecipients", true)
-		if recipients then
-			hooksecurefunc(recipients, "Refresh", SkinQuickRecipients)
+		if PostyForever.Skin then
+			PostyForever.Skin.Icon = CreateHistoryIcon
+			hooksecurefunc(PostyForever, "OpenHistory", SkinHistory)
+			hooksecurefunc(PostyForever, "ToggleHistory", SkinHistory)
 		end
 	end
 end)
