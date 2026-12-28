@@ -13,11 +13,167 @@ local function LoadSkin()
 	end
 
 	local filterButtons = {
+		MountJournal.FilterDropdown,
+		PetJournal.FilterDropdown,
+		ToyBox.FilterDropdown,
 		WardrobeCollectionFrame.FilterButton
 	}
 
 	for i = 1, #filterButtons do
 		T.SkinFilter(filterButtons[i], true)
+	end
+
+	-- Mounts and Pets
+	local function SkinListButton(button, dragButton)
+		button.background:SetTexture(nil) -- SetVertexColor on every update would bring its alpha back
+		button.iconBorder:SetAlpha(0)
+		button.selectedTexture:SetAlpha(0)
+		button:CreateBackdrop("Overlay")
+		button.backdrop:SetPoint("TOPLEFT", 2, -2)
+		button.backdrop:SetPoint("BOTTOMRIGHT", -2, 2)
+		button:StyleButton(nil, 4)
+
+		dragButton:CreateBackdrop("Default")
+		dragButton.backdrop:SetPoint("TOPLEFT", -1, 1)
+		dragButton.backdrop:SetPoint("BOTTOMRIGHT", 1, -1)
+		dragButton:StyleButton(nil, 1)
+		dragButton.ActiveTexture:SetColorTexture(0, 1, 0, 0.3)
+		dragButton.ActiveTexture:SetInside(dragButton, 1, 1)
+
+		button.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+
+		button.isSkinned = true
+	end
+
+	local function UpdateListButton(button)
+		local dragButton = button.DragButton or button.dragButton
+		if not button.isSkinned then
+			SkinListButton(button, dragButton)
+		end
+
+		local size = button:GetHeight() - 8 -- some addons make the rows smaller
+		button.icon:SetSize(size, size)
+		button.icon:ClearAllPoints()
+		button.icon:SetPoint("RIGHT", button, "LEFT", -3, 0)
+		dragButton:SetSize(size + 2, size + 2)
+
+		local color = button.selectedTexture:IsShown() and {1, 1, 0} or C.media.border_color
+		button.backdrop:SetBackdropBorderColor(unpack(color))
+		dragButton.backdrop:SetBackdropBorderColor(unpack(color))
+	end
+
+	local function InitListButton(button)
+		UpdateListButton(button)
+		if button.selectedTexture:IsShown() then
+			button.name:SetTextColor(1, 1, 0)
+		elseif (button.DragButton or button.dragButton):IsEnabled() then
+			button.name:SetTextColor(1, 1, 1)
+		else -- not collected
+			button.name:SetTextColor(0.5, 0.5, 0.5)
+		end
+	end
+
+	-- Mounts
+	MountJournal.LeftInset:StripTextures()
+	MountJournal.RightInset:StripTextures()
+	MountJournal.MountCount:StripTextures()
+	MountJournal.MountDisplay:StripTextures()
+	MountJournal.MountDisplay.ShadowOverlay:StripTextures()
+
+	MountJournal.MountDisplay:SetPoint("BOTTOMRIGHT", MountJournal.RightInset, "BOTTOMRIGHT", -3, 6)
+	MountJournal.MountDisplay:CreateBackdrop("Overlay")
+	MountJournal.MountDisplay.backdrop:SetPoint("TOPLEFT", 2, -2)
+	MountJournal.MountDisplay.backdrop:SetPoint("BOTTOMRIGHT", 1, -2)
+	T.SkinModelControl(MountJournal.MountDisplay.ModelScene)
+	T.SkinCheckBox(MountJournal.MountDisplay.ModelScene.TogglePlayer, 26)
+
+	T.SkinEditBox(MountJournalSearchBox, nil, 18)
+	T.SkinScrollBar(MountJournal.ScrollBar)
+	MountJournalMountButton:SkinButton()
+
+	MountJournal.FilterDropdown:SetPoint("TOPLEFT", MountJournalSearchBox, "TOPRIGHT", 5, 2)
+
+	hooksecurefunc("MountJournal_InitMountButton", InitListButton)
+
+	-- Some addons replace the function above
+	local function UpdateMountList()
+		MountJournal.ScrollBox:ForEachFrame(UpdateListButton)
+	end
+	hooksecurefunc(MountJournal.ScrollBox, "Update", UpdateMountList)
+	hooksecurefunc("MountJournal_SetSelected", UpdateMountList)
+
+	do
+		local button = MountJournal.MountDisplay.InfoButton
+		button:CreateBackdrop("Default")
+		button.backdrop:SetOutside(button.Icon)
+		button.Icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+	end
+
+	-- Pets
+	PetJournal.LeftInset:StripTextures()
+	PetJournal.RightInset:StripTextures()
+	PetJournal.PetCount:StripTextures()
+	PetJournalPetCard:StripTextures()
+	PetJournalPetCard.ShadowOverlay:StripTextures()
+
+	PetJournalPetCard:SetPoint("BOTTOMRIGHT", PetJournal.RightInset, "BOTTOMRIGHT", -3, 6)
+	PetJournalPetCard:CreateBackdrop("Overlay")
+	PetJournalPetCard.backdrop:SetPoint("TOPLEFT", 2, -2)
+	PetJournalPetCard.backdrop:SetPoint("BOTTOMRIGHT", 1, -2)
+	T.SkinRotateButton(PetJournalPetCard.modelScene.RotateLeftButton)
+	T.SkinRotateButton(PetJournalPetCard.modelScene.RotateRightButton)
+
+	T.SkinEditBox(PetJournalSearchBox, nil, 18)
+	T.SkinScrollBar(PetJournal.ScrollBar)
+	PetJournalSummonButton:SkinButton()
+
+	PetJournal.FilterDropdown:SetPoint("TOPLEFT", PetJournalSearchBox, "TOPRIGHT", 5, 2)
+
+	hooksecurefunc("PetJournal_InitPetButton", InitListButton)
+
+	do
+		local button = PetJournalPetCardPetInfo
+		button:CreateBackdrop("Default")
+		button.backdrop:SetOutside(button.icon)
+		button.icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+	end
+
+	-- Toys
+	ToyBox.iconsFrame:StripTextures()
+	ToyBox.ProgressTracker:StripTextures()
+	T.SkinEditBox(ToyBox.searchBox, nil, 18)
+	T.SkinNextPrevButton(ToyBox.PagingFrame.PrevPageButton, true)
+	T.SkinNextPrevButton(ToyBox.PagingFrame.NextPageButton)
+
+	ToyBox.FilterDropdown:SetPoint("TOPLEFT", ToyBox.searchBox, "TOPRIGHT", 5, 2)
+
+	local function SkinSpellButton(button)
+		button:StyleButton(nil, 0)
+		button:CreateBackdrop("Default")
+		button.cooldown:SetAllPoints(button)
+
+		button.slotFrameCollected:SetTexture("")
+		button.slotFrameUncollected:SetTexture("")
+		button.slotFrameUncollectedInnerGlow:SetTexture("")
+
+		for _, icon in next, {button.iconTexture, button.iconTextureUncollected} do
+			icon:ClearAllPoints()
+			icon:SetAllPoints(button)
+			icon:SetTexCoord(0.1, 0.9, 0.1, 0.9)
+		end
+	end
+
+	local function ColorToy(button)
+		if button.iconTextureUncollected:IsShown() then
+			button.name:SetTextColor(0.6, 0.6, 0.6)
+		end
+	end
+	hooksecurefunc("ToySpellButton_UpdateButton", ColorToy)
+
+	for i = 1, 18 do
+		local button = ToyBox.iconsFrame["spellButton"..i]
+		SkinSpellButton(button)
+		hooksecurefunc(button, "updateFunction", ColorToy)
 	end
 
 	-- Wardrobe
