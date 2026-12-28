@@ -34,8 +34,10 @@ local function LoadSkin()
 		CharacterFrameInsetRight,
 		PaperDollSidebarTabs,
 		PaperDollFrame.EquipmentManagerPane,
+		PaperDollFrame.TitleManagerPane,
 		PaperDollFrame.TopBackgroundStripHost,
-		CharacterStatsPaneScrollBox
+		CharacterStatsPaneScrollBox,
+		CharacterStatsPanePetScrollBox
 	}
 
 	for i = 1, #charframe do
@@ -47,12 +49,17 @@ local function LoadSkin()
 
 	local scrollbars = {
 		CharacterStatsPaneScrollBox.ScrollBar,
+		CharacterStatsPanePetScrollBox.ScrollBar,
 		PaperDollFrame.EquipmentManagerPane.ScrollBar,
+		PaperDollFrame.TitleManagerPane.ScrollBar,
 		ReputationFrame.ScrollBar,
+		ReputationFrame.ReputationDetailFrame.DescriptionScrollBar,
 		SkillsFrame.ScrollBar,
 		SkillsFrame.SkillDetailFrame.DescriptionScrollBar,
 		TokenFrame.ScrollBar,
-		StatisticsFrame.ScrollBar
+		TokenDetailFrame.DescriptionScrollBar,
+		StatisticsFrame.ScrollBar,
+		PVPRankFrame.DetailFrame.DescriptionScrollBar
 	}
 
 	for i = 1, #scrollbars do
@@ -80,6 +87,7 @@ local function LoadSkin()
 	PaperDollFrameEquipSet:SkinButton()
 	PaperDollFrameSaveSet:SkinButton()
 	PaperDollFrameNewSet:SkinButton()
+	PaperDollFrameNewSet.StateTexture:SetAlpha(0)
 
 	T.SkinIconSelectionFrame(GearManagerPopupFrame)
 
@@ -91,15 +99,32 @@ local function LoadSkin()
 		end
 	end
 
-	hooksecurefunc(CharacterStatsPaneScrollBox.ScrollBox, "Update", function(frame)
-		for _, child in next, {frame.ScrollTarget:GetChildren()} do
-			if child and not child.isSkinned then
-				if child.Title then
-					child:CreateBackdrop("Overlay")
-					child.backdrop:SetPoint("TOPLEFT", child, 3, -6)
-					child.backdrop:SetPoint("BOTTOMRIGHT", child, -2, 6)
-					child.Background:SetAlpha(0)
+	for _, pane in next, {CharacterStatsPaneScrollBox, CharacterStatsPanePetScrollBox} do
+		hooksecurefunc(pane.ScrollBox, "Update", function(frame)
+			for _, child in next, {frame.ScrollTarget:GetChildren()} do
+				if child and not child.isSkinned then
+					if child.Title then
+						child:CreateBackdrop("Overlay")
+						child.backdrop:SetPoint("TOPLEFT", child, 3, -6)
+						child.backdrop:SetPoint("BOTTOMRIGHT", child, -2, 6)
+						child.Background:SetAlpha(0)
+					end
+
+					child.isSkinned = true
 				end
+			end
+		end)
+	end
+
+	-- Titles
+	hooksecurefunc(PaperDollFrame.TitleManagerPane.ScrollBox, "Update", function(frame)
+		for _, child in next, {frame.ScrollTarget:GetChildren()} do
+			if child.Stripe and not child.isSkinned then
+				child.Stripe:SetAlpha(0)
+				child.SelectedBar:SetColorTexture(1, 0.82, 0, 0.3)
+				child.SelectedBar:SetDrawLayer("BACKGROUND")
+				child.SelectedBar:SetAlpha(1)
+				child:GetHighlightTexture():SetColorTexture(1, 1, 1, 0.3)
 
 				child.isSkinned = true
 			end
@@ -151,7 +176,7 @@ local function LoadSkin()
 		end)
 	end
 
-	for _, bar in next, {ReputationFrame.ReputationDetailFrame.StandingBar, SkillsFrame.SkillDetailFrame.RankBar} do
+	for _, bar in next, {ReputationFrame.ReputationDetailFrame.StandingBar, SkillsFrame.SkillDetailFrame.RankBar, PetPaperDollFrameExpBar} do
 		bar:DisableDrawLayer("BACKGROUND")
 		bar:CreateBackdrop("Overlay")
 		bar.backdrop:SetInside(nil, 4, 6)
@@ -235,6 +260,52 @@ local function LoadSkin()
 			end
 		end
 	end
+
+	-- Arrows next to the slots
+	local arrows = {
+		LEFT = "Interface\\Buttons\\UI-SpellbookIcon-PrevPage-Up",
+		RIGHT = "Interface\\Buttons\\UI-SpellbookIcon-NextPage-Up",
+		UP = "Interface\\ChatFrame\\UI-ChatIcon-ScrollUp-Up",
+		DOWN = "Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up"
+	}
+	local opposite = {LEFT = "RIGHT", RIGHT = "LEFT", UP = "DOWN", DOWN = "UP"}
+
+	local function SkinPopoutButton(button)
+		local direction = button:GetParent().flyoutDirection or "RIGHT"
+
+		if not button.arrow then
+			button:GetNormalTexture():SetAlpha(0)
+			button:GetPushedTexture():SetAlpha(0)
+			button:GetHighlightTexture():SetAlpha(0)
+
+			button:CreateBackdrop("Overlay")
+			button.backdrop:SetAllPoints()
+
+			button.arrow = button:CreateTexture(nil, "ARTWORK")
+			button.arrow:SetPoint("CENTER")
+			button.arrow:SetSize(10, 10)
+			button.arrow:SetTexCoord(0.3, 0.29, 0.3, 0.81, 0.65, 0.29, 0.65, 0.81)
+
+			local highlight = button:CreateTexture(nil, "HIGHLIGHT")
+			highlight:SetInside()
+			highlight:SetColorTexture(1, 1, 1, 0.3)
+		end
+
+		if direction == "UP" or direction == "DOWN" then
+			button:SetSize(37, 14)
+		else
+			button:SetSize(14, 37)
+		end
+
+		button.arrow:SetTexture(arrows[button.flyoutLocked and opposite[direction] or direction])
+	end
+
+	for _, slot in next, {_G.PaperDollItemsFrame:GetChildren()} do
+		if slot.popoutButton then
+			SkinPopoutButton(slot.popoutButton)
+		end
+	end
+	hooksecurefunc("EquipmentFlyoutPopoutButton_RefreshVisualState", SkinPopoutButton)
 
 	-- Equipement Manager
 	hooksecurefunc(_G.PaperDollFrame.EquipmentManagerPane.ScrollBox, "Update", function(frame)
