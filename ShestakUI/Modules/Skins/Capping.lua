@@ -86,14 +86,14 @@ end
 ----------------------------------------------------------------------------------------
 --	Enemies
 ----------------------------------------------------------------------------------------
-local function StyleRow(row, powerHeight)
+local function StyleRow(row, db)
 	SetBorder(row.backdrop, row)
 	row.targetBorder:SetOutside(row)
 
 	row.healthBar:GetStatusBarTexture():SetTexture(C.media.texture)
-	if powerHeight > 0 then
+	if db.enemiesPowerHeight > 0 then
 		row.powerBar:GetStatusBarTexture():SetTexture(C.media.texture)
-		row.healthBar:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 0, powerHeight + T.Scale(1))
+		row.healthBar:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", 0, db.enemiesPowerHeight + T.Scale(1))
 	end
 
 	SetFont(row.nameText)
@@ -101,13 +101,24 @@ local function StyleRow(row, powerHeight)
 	SetFont(row.targetCountText)
 	SetFont(row.carrierStackText)
 
-	-- Flag or orb on the left, number of teammates targeting this enemy on the right
+	-- Flag or orb
 	row.carrierIcon:SetSize(row:GetHeight(), row:GetHeight())
-	row.carrierIcon:SetPoint("RIGHT", row.carrierFrame, "RIGHT", -3, 0)
 	row.carrierFrame:CreateBackdrop("Default")
 	row.carrierFrame.backdrop:SetOutside(row.carrierIcon)
-	row.carrierStackText:SetPoint("RIGHT", row.carrierIcon, "LEFT", -5, 0)
-	row.targetCountText:SetPoint("LEFT", row.targetCountFrame, "LEFT", 2, 0)
+	if db.enemiesCarrierIconPosition == "RIGHT" then
+		row.carrierIcon:SetPoint("LEFT", row.carrierFrame, "LEFT", 3, 0)
+		row.carrierStackText:SetPoint("LEFT", row.carrierIcon, "RIGHT", 5, 0)
+	else
+		row.carrierIcon:SetPoint("RIGHT", row.carrierFrame, "RIGHT", -3, 0)
+		row.carrierStackText:SetPoint("RIGHT", row.carrierIcon, "LEFT", -5, 0)
+	end
+
+	-- Number of teammates targeting this enemy
+	if db.enemiesTargetCountPosition == "LEFT" then
+		row.targetCountText:SetPoint("RIGHT", row.targetCountFrame, "RIGHT", -2, 0)
+	else
+		row.targetCountText:SetPoint("LEFT", row.targetCountFrame, "LEFT", 2, 0)
+	end
 end
 
 local function StyleEnemies()
@@ -120,7 +131,7 @@ local function StyleEnemies()
 	local db = CappingFrame.db.profile
 	for _, child in pairs({CappingEnemiesFrame:GetChildren()}) do
 		if child.healthBar then
-			StyleRow(child, db.enemiesPowerHeight)
+			StyleRow(child, db)
 		else
 			StyleMover(child, db.enemiesGrowUp)
 		end
