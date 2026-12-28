@@ -210,8 +210,8 @@ OnLogon:SetScript("OnEvent", function(self)
 	-- Welcome message
 	if C.general.welcome_message == true then
 		C_Timer.After(0.1, function()
-			print("|cffffff00"..L_WELCOME_LINE_1..T.version.." "..T.client..", "..T.name..".|r")
-			print("|cffffff00"..L_WELCOME_LINE_2_1.." |cffffff00"..L_WELCOME_LINE_2_2.."|r")
+			DEFAULT_CHAT_FRAME:AddMessage(L_WELCOME_LINE_1..T.version.." "..T.client..", "..T.name..".", 1, 1, 0, "temp")
+			DEFAULT_CHAT_FRAME:AddMessage(L_WELCOME_LINE_2_1.." "..L_WELCOME_LINE_2_2, 1, 1, 0, "temp")
 		end)
 	end
 end)
