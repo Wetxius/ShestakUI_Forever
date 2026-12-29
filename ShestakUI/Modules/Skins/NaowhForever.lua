@@ -158,6 +158,20 @@ hooksecurefunc(T, "SkinSideTabs", function(tab)
 	hooksecurefunc(tab, "SetParent", HideOutline)
 end)
 
+-- Its tabs below the auction house get the border of the tabs next to them
+local HouseTabs = C.skins.blizzard_frames == true and Naowh.Market and Naowh.Market.HouseTabs
+if HouseTabs then
+	local New = HouseTabs.New
+	HouseTabs.New = function(...)
+		local row = New(...)
+		for _, button in next, row.buttons do
+			T.SkinTab(button)
+		end
+
+		return row
+	end
+end
+
 -- NaowhForever puts Blizzard's professions on its own cards, there our boxes would cover the skill bars
 if T.SkinFuncs["Blizzard_Professions"] then
 	hooksecurefunc(T.SkinFuncs, "Blizzard_Professions", function()
