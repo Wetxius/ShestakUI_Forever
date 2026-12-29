@@ -1480,6 +1480,7 @@ do
 		{"postal"},
 		{"rarescanner"},
 		{"rematch"},
+		{"simple_addon_manager"},
 		{"skada"},
 		{"vanaskos"},
 		{"weak_auras"},
