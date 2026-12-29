@@ -1473,6 +1473,7 @@ do
 		{"dominos"},
 		{"flyout_button"},
 		{"macro_toolkit"},
+		{"mount_journal_enhanced"},
 		{"my_role_play"},
 		{"naowh_forever"},
 		{"opie"},
