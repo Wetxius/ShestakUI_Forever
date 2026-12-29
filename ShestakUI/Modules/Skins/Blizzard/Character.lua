@@ -34,8 +34,10 @@ local function LoadSkin()
 		CharacterFrameInsetRight,
 		PaperDollSidebarTabs,
 		PaperDollFrame.EquipmentManagerPane,
+		PaperDollFrame.TitleManagerPane,
 		PaperDollFrame.TopBackgroundStripHost,
-		CharacterStatsPaneScrollBox
+		CharacterStatsPaneScrollBox,
+		CharacterStatsPanePetScrollBox
 	}
 
 	for i = 1, #charframe do
@@ -47,12 +49,17 @@ local function LoadSkin()
 
 	local scrollbars = {
 		CharacterStatsPaneScrollBox.ScrollBar,
+		CharacterStatsPanePetScrollBox.ScrollBar,
 		PaperDollFrame.EquipmentManagerPane.ScrollBar,
+		PaperDollFrame.TitleManagerPane.ScrollBar,
 		ReputationFrame.ScrollBar,
+		ReputationFrame.ReputationDetailFrame.DescriptionScrollBar,
 		SkillsFrame.ScrollBar,
 		SkillsFrame.SkillDetailFrame.DescriptionScrollBar,
 		TokenFrame.ScrollBar,
-		StatisticsFrame.ScrollBar
+		TokenDetailFrame.DescriptionScrollBar,
+		StatisticsFrame.ScrollBar,
+		PVPRankFrame.DetailFrame.DescriptionScrollBar
 	}
 
 	for i = 1, #scrollbars do
@@ -80,6 +87,7 @@ local function LoadSkin()
 	PaperDollFrameEquipSet:SkinButton()
 	PaperDollFrameSaveSet:SkinButton()
 	PaperDollFrameNewSet:SkinButton()
+	PaperDollFrameNewSet.StateTexture:SetAlpha(0)
 
 	T.SkinIconSelectionFrame(GearManagerPopupFrame)
 
@@ -91,15 +99,32 @@ local function LoadSkin()
 		end
 	end
 
-	hooksecurefunc(CharacterStatsPaneScrollBox.ScrollBox, "Update", function(frame)
-		for _, child in next, {frame.ScrollTarget:GetChildren()} do
-			if child and not child.isSkinned then
-				if child.Title then
-					child:CreateBackdrop("Overlay")
-					child.backdrop:SetPoint("TOPLEFT", child, 3, -6)
-					child.backdrop:SetPoint("BOTTOMRIGHT", child, -2, 6)
-					child.Background:SetAlpha(0)
+	for _, pane in next, {CharacterStatsPaneScrollBox, CharacterStatsPanePetScrollBox} do
+		hooksecurefunc(pane.ScrollBox, "Update", function(frame)
+			for _, child in next, {frame.ScrollTarget:GetChildren()} do
+				if child and not child.isSkinned then
+					if child.Title then
+						child:CreateBackdrop("Overlay")
+						child.backdrop:SetPoint("TOPLEFT", child, 3, -6)
+						child.backdrop:SetPoint("BOTTOMRIGHT", child, -2, 6)
+						child.Background:SetAlpha(0)
+					end
+
+					child.isSkinned = true
 				end
+			end
+		end)
+	end
+
+	-- Titles
+	hooksecurefunc(PaperDollFrame.TitleManagerPane.ScrollBox, "Update", function(frame)
+		for _, child in next, {frame.ScrollTarget:GetChildren()} do
+			if child.Stripe and not child.isSkinned then
+				child.Stripe:SetAlpha(0)
+				child.SelectedBar:SetColorTexture(1, 0.82, 0, 0.3)
+				child.SelectedBar:SetDrawLayer("BACKGROUND")
+				child.SelectedBar:SetAlpha(1)
+				child:GetHighlightTexture():SetColorTexture(1, 1, 1, 0.3)
 
 				child.isSkinned = true
 			end
@@ -151,7 +176,7 @@ local function LoadSkin()
 		end)
 	end
 
-	for _, bar in next, {ReputationFrame.ReputationDetailFrame.StandingBar, SkillsFrame.SkillDetailFrame.RankBar} do
+	for _, bar in next, {ReputationFrame.ReputationDetailFrame.StandingBar, SkillsFrame.SkillDetailFrame.RankBar, PetPaperDollFrameExpBar} do
 		bar:DisableDrawLayer("BACKGROUND")
 		bar:CreateBackdrop("Overlay")
 		bar.backdrop:SetInside(nil, 4, 6)
