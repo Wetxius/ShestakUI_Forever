@@ -38,6 +38,14 @@ local function restore(frame, elements)
 	end
 end
 
+-- Battle.net names and their links belong to other friends after a game restart, so the BattleTag is saved as text
+local function bnet(text)
+	return (text:gsub("|HBNplayer.-|h(.-)|h", "%1"):gsub("|K.-|k", function(name)
+		local info = C_BattleNet.GetAccountInfoByID(BNet_GetBNetIDAccount(name) or 0)
+		return info and info.battleTag or UNKNOWN
+	end))
+end
+
  -- CircularBuffer bug (feature?) due to modulus usage (CircularBuffer.lua:38,46,123), causing elements to be added at the back when buffer is full, screwing up saved data
 function t.pushfront(frame)
 	if frame == COMBATLOG then return end -- ensure Combat Log is ignored
@@ -54,7 +62,7 @@ end
 
  -- element fading timestamp comes from GetTime() (ScrollingMessageFrame.lua:583), causing restored elements to effectively not fade if you restart your computer
 function t.timestamps(frame)
-	local nameorid, timestamp = CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and frame.name or CF[frame], GetTime()
+	local nameorid, timestamp = CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and bnet(frame.name) or CF[frame], GetTime()
 	if DB[nameorid] then
 		for element = #DB[nameorid], 1, -1 do
 			DB[nameorid][element].timestamp = timestamp
@@ -71,7 +79,7 @@ function t.ADDON_LOADED(addon)
 			else
 				for element = #elements, 1, -1 do
 					local e = elements[element]
-					if type(e) ~= "table" then
+					if type(e) ~= "table" or type(e.message) == "string" and e.message:find("|K", 1, true) then -- or a name saved by an older version
 						table.remove(elements, element)
 					elseif type(e.extraData) == "table" then
 						for _, v in next, e.extraData do
@@ -93,15 +101,15 @@ function t.ADDON_LOADED(addon)
 		hooksecurefunc("FCFManager_RegisterDedicatedFrame", function(frame)
 			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and not issecretvalue(frame.name) then
 				t.pushfront(frame)
-				if DB[frame.name] then
+				if DB[bnet(frame.name)] then
 					t.timestamps(frame)
-					restore(frame, DB[frame.name])
+					restore(frame, DB[bnet(frame.name)])
 				end
 			end
 		end) -- restore any history for Pet Combat Log and whispers
 		hooksecurefunc("FCFManager_UnregisterDedicatedFrame", function(frame)
 			if CF[frame] > Constants.ChatFrameConstants.MaxChatWindows and not issecretvalue(frame.name) then
-				DB[frame.name] = frame.historyBuffer.elements
+				DB[bnet(frame.name)] = frame.historyBuffer.elements
 			end
 		end) -- save any history for Pet Combat Log and whispers
 	end
@@ -125,7 +133,7 @@ function t.PLAYER_ENTERING_WORLD()
 			if id <= Constants.ChatFrameConstants.MaxChatWindows and DB[id] and #DB[id] > 0 then
 				restore(cfid[id], DB[id])
 			end -- restore any history for ChatFrame1-10 (excluding Combat Log)
-			local saved = DB[id > Constants.ChatFrameConstants.MaxChatWindows and cfid[id].name or id]
+			local saved = DB[id > Constants.ChatFrameConstants.MaxChatWindows and bnet(cfid[id].name) or id]
 			if saved and #saved > 0 then
 				prnt(cfid[id], "|cffBCEE68--- "..HISTORY.." ---|r")
 			end -- only mark windows that got saved lines back, so empty windows (e.g. a docked damage meter) stay blank
@@ -137,11 +145,22 @@ end
 function t.PLAYER_LEAVING_WORLD()
 	for frame, id in next, CF do
 		if frame ~= COMBATLOG and not issecretvalue(frame.name) then
-			DB[id > Constants.ChatFrameConstants.MaxChatWindows and frame.name or id] = frame.historyBuffer.elements
+			DB[id > Constants.ChatFrameConstants.MaxChatWindows and bnet(frame.name) or id] = frame.historyBuffer.elements
 		end
 	end -- save any history for all ChatFrames (excluding Combat Log)
 end
 
+function t.PLAYER_LOGOUT()
+	for _, elements in next, DB do
+		for _, e in next, elements do
+			if type(e.message) == "string" and not issecretvalue(e.message) then
+				e.message = bnet(e.message)
+			end
+		end
+	end
+end
+
 f:RegisterEvent("ADDON_LOADED")
 f:RegisterEvent("PLAYER_LEAVING_WORLD")
+f:RegisterEvent("PLAYER_LOGOUT")
 f:SetScript("OnEvent", function(_, event,...)t[event](...)end)
