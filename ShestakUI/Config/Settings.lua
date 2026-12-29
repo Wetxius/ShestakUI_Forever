@@ -78,6 +78,7 @@ C["skins"] = {
 	["postal"] = false,							-- Postal skin
 	["rarescanner"] = false,					-- RareScanner skin
 	["rematch"] = false,						-- Rematch skin
+	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
 	["skada"] = false,							-- Skada skin
 	["vanaskos"] = false,						-- VanasKoS skin
 	["weak_auras"] = false,						-- WeakAuras skin
