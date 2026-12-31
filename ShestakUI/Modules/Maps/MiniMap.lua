@@ -228,7 +228,9 @@ end)
 --	Right click menu
 ----------------------------------------------------------------------------------------
 local menuFrame = CreateFrame("Frame", "MinimapRightClickMenu", UIParent, "UIDropDownMenuTemplate")
-local guildText = IsInGuild() and ACHIEVEMENTS_GUILD_TAB or LOOKINGFORGUILD
+local guildButton = {notCheckable = 1, func = function()
+	ToggleGuildFrame()
+end}
 local journalText = T.client == "ruRU" and ENCOUNTER_JOURNAL or ADVENTURE_JOURNAL
 local micromenu = {
 	{text = CHARACTER_BUTTON, notCheckable = 1, func = function()
@@ -270,9 +272,7 @@ local micromenu = {
 			C_Map.OpenWorldMap()
 		end
 	end},
-	{text = guildText, notCheckable = 1, func = function()
-		ToggleGuildFrame()
-	end},
+	guildButton,
 	{text = SOCIAL_BUTTON, notCheckable = 1, func = function()
 		ToggleFriendsFrame()
 	end},
@@ -350,6 +350,7 @@ MinimapArea:SetScript("OnMouseUp", function(_, button)
 			_G.UIErrorsFrame:AddMessage(ERR_NOT_IN_COMBAT, 1.0, 0.2, 0.2, 1.0)
 			print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r") return
 		end
+		guildButton.text = IsInGuild() and ACHIEVEMENTS_GUILD_TAB or LOOKINGFORGUILD	-- guild is not known yet at login
 		if position:match("LEFT") then
 			EasyMenu(micromenu, menuFrame, "cursor", 0, 0, "MENU")
 		else
