@@ -1144,6 +1144,38 @@ function T.SkinExpandOrCollapse(f)
 	end)
 end
 
+-- Plus and minus symbols that are textures of a row, T.SkinExpandOrCollapse is for buttons
+function T.SkinExpandTexture(texture)
+	local offset = floor((texture:GetWidth() - 13) / 2)
+	local bg = CreateFrame("Frame", nil, texture:GetParent())
+	bg:SetSize(13, 13)
+	bg:SetPoint("TOPLEFT", texture, offset, -offset - 1)
+	bg:SetTemplate("Overlay")
+
+	bg.minus = bg:CreateTexture(nil, "OVERLAY")
+	bg.minus:SetSize(5, 1)
+	bg.minus:SetPoint("CENTER")
+	bg.minus:SetTexture(C.media.blank)
+
+	bg.plus = bg:CreateTexture(nil, "OVERLAY")
+	bg.plus:SetSize(1, 5)
+	bg.plus:SetPoint("CENTER")
+	bg.plus:SetTexture("Interface\\Buttons\\UI-PlusButton-Up")
+	bg.plus:SetShown(bg.plus:GetTexture() == texture:GetTexture()) -- the symbol it has already
+	bg.plus:SetTexture(C.media.blank)
+
+	local function UpdateSymbol(_, name)
+		if type(name) ~= "string" then return end
+		bg.plus:SetShown((name:find("Plus") or name:find("closed")) and true or false)
+	end
+	hooksecurefunc(texture, "SetTexture", UpdateSymbol)
+	hooksecurefunc(texture, "SetAtlas", UpdateSymbol)
+	hooksecurefunc(texture, "SetShown", function(_, isShown)
+		bg:SetShown(isShown)
+	end)
+	texture:SetAlpha(0)
+end
+
 function T.SkinProfessionsFlyout(_, parent)
 	for i = 1, parent:GetNumChildren() do
 		local frame = select(i, parent:GetChildren())

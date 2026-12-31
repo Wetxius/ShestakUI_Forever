@@ -76,6 +76,7 @@ C["skins"] = {
 	["opie"] = false,							-- OPie skin
 	["plater"] = false,							-- Plater skin
 	["postal"] = false,							-- Postal skin
+	["questie"] = false,						-- Questie skin
 	["rarescanner"] = false,					-- RareScanner skin
 	["rematch"] = false,						-- Rematch skin
 	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
