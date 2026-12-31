@@ -54,6 +54,7 @@ frame:SetScript("OnEvent", function(self, event)
 	QueueStatusButton:SetPoint("TOP", Minimap, "TOP", 1, -1)
 	QueueStatusButton:SetParent(Minimap)
 	QueueStatusButton:SetScale(0.5)
+	QueueStatusButton:SetFrameLevel(Minimap:GetFrameLevel() + 11)	-- above MinimapArea, which catches right-clicks
 
 	hooksecurefunc(QueueStatusButton, "SetPoint", function(self, _, anchor)
 		if anchor ~= Minimap then
