@@ -81,15 +81,9 @@ end)
 ----------------------------------------------------------------------------------------
 --	Keep right bars at normal scale
 ----------------------------------------------------------------------------------------
--- Blizzard scales MultiBarRight and MultiBarLeft down if they don't fit below its minimap
-local function ResetRightBarsScale()
-	if InCombatLockdown() then return end
-	MultiBarRight:SetScaleBase(1)
-	MultiBarLeft:SetScaleBase(1)
-end
-
-hooksecurefunc(EditModeManagerFrame, "UpdateRightActionBarPositions", ResetRightBarsScale)
-T:RegisterEvent("PLAYER_REGEN_ENABLED", ResetRightBarsScale)
+-- Blizzard scales MultiBarRight and MultiBarLeft down if they don't fit between minimap and this frame (also in combat)
+MicroButtonAndBagsBar:ClearAllPoints()
+MicroButtonAndBagsBar:SetPoint("TOP", UIParent, "BOTTOM", 0, -1000)
 
 ----------------------------------------------------------------------------------------
 --	Set mouseover for bars
