@@ -1472,6 +1472,7 @@ do
 		{"details"},
 		{"dominos"},
 		{"flyout_button"},
+		{"global_ignore_list"},
 		{"macro_toolkit"},
 		{"mount_journal_enhanced"},
 		{"my_role_play"},
