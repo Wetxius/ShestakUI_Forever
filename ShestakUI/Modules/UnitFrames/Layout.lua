@@ -1102,6 +1102,39 @@ if C.unitframe.show_target_target then
 	targettarget:SetSize(pet_width, 16 + (C.unitframe.extra_health_height / 2))
 end
 
+-- Move boss and arena frames next to the right bars if the bars are always visible
+if C.actionbar.enable and not C.actionbar.rightbars_mouseover then
+	local offset = 0
+	for i, bar in ipairs({"bar4", "bar3", "bar6"}) do -- from right to left
+		if i <= C.actionbar.rightbars and not (C.actionbar.editor and C.actionbar[bar.."_mouseover"]) then
+			local size = C.actionbar.editor and C.actionbar[bar.."_size"] or C.actionbar.button_size
+			offset = max(offset, i * (size + C.actionbar.button_space))
+		end
+	end
+
+	-- Vertical pet and stance bar
+	local columns = C.actionbar.rightbars
+	if not C.actionbar.petbar_hide and not C.actionbar.petbar_horizontal then
+		columns = columns + 1
+	end
+	if not C.actionbar.stancebar_hide and not C.actionbar.stancebar_horizontal then
+		columns = columns + 1
+	end
+	if columns > C.actionbar.rightbars then
+		offset = max(offset, columns * (C.actionbar.button_size + C.actionbar.button_space))
+	end
+
+	if offset > 0 then
+		local position = C.position.unitframes
+		if C.unitframe.boss_on_right then
+			position.boss[4] = position.boss[4] - offset
+		end
+		if C.unitframe.arena_on_right then
+			position.arena[4] = position.arena[4] - offset - T.extraHeight -- target box is wider with extra height
+		end
+	end
+end
+
 if C.unitframe.show_boss then
 	local boss = {}
 	for i = 1, 10 do
