@@ -57,7 +57,6 @@ local function LoadSkin()
 		local icon = _G["Inspect"..slot.."IconTexture"]
 		local slot = _G["Inspect"..slot]
 
-		-- slot:StripTextures()
 		slot:StyleButton()
 		slot:SetNormalTexture(0)
 		if slot.BorderFrame then slot.BorderFrame:SetAlpha(0) end
