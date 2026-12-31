@@ -1479,6 +1479,7 @@ do
 		{"opie"},
 		{"plater"},
 		{"postal"},
+		{"questie"},
 		{"rarescanner"},
 		{"rematch"},
 		{"simple_addon_manager"},
