@@ -79,6 +79,19 @@ T:RegisterEvent("PLAYER_LOGOUT", function()	-- this event will prevent taint wit
 end)
 
 ----------------------------------------------------------------------------------------
+--	Keep right bars at normal scale
+----------------------------------------------------------------------------------------
+-- Blizzard scales MultiBarRight and MultiBarLeft down if they don't fit below its minimap
+local function ResetRightBarsScale()
+	if InCombatLockdown() then return end
+	MultiBarRight:SetScaleBase(1)
+	MultiBarLeft:SetScaleBase(1)
+end
+
+hooksecurefunc(EditModeManagerFrame, "UpdateRightActionBarPositions", ResetRightBarsScale)
+T:RegisterEvent("PLAYER_REGEN_ENABLED", ResetRightBarsScale)
+
+----------------------------------------------------------------------------------------
 --	Set mouseover for bars
 ----------------------------------------------------------------------------------------
 local function SetButtonsAlpha(name, alpha, first, last)
