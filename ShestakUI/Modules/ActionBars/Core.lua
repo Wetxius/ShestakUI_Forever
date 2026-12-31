@@ -79,6 +79,13 @@ T:RegisterEvent("PLAYER_LOGOUT", function()	-- this event will prevent taint wit
 end)
 
 ----------------------------------------------------------------------------------------
+--	Keep right bars at normal scale
+----------------------------------------------------------------------------------------
+-- Blizzard scales MultiBarRight and MultiBarLeft down if they don't fit between minimap and this frame (also in combat)
+MicroButtonAndBagsBar:ClearAllPoints()
+MicroButtonAndBagsBar:SetPoint("TOP", UIParent, "BOTTOM", 0, -1000)
+
+----------------------------------------------------------------------------------------
 --	Set mouseover for bars
 ----------------------------------------------------------------------------------------
 local function SetButtonsAlpha(name, alpha, first, last)
