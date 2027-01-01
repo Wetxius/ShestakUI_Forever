@@ -180,7 +180,9 @@ local function SetChatStyle(frame)
 		CombatLogQuickButtonFrame_CustomProgressBar:SetPoint("TOPLEFT", CombatLogQuickButtonFrame_Custom.backdrop, 2, -2)
 		CombatLogQuickButtonFrame_CustomProgressBar:SetPoint("BOTTOMRIGHT", CombatLogQuickButtonFrame_Custom.backdrop, -2, 2)
 		CombatLogQuickButtonFrame_CustomProgressBar:SetStatusBarTexture(C.media.texture)
-		CombatLogQuickButtonFrameButton1:SetPoint("BOTTOM", 0, 0)
+		if CombatLogQuickButtonFrameButton1 then
+			CombatLogQuickButtonFrameButton1:SetPoint("BOTTOM", 0, 0)
+		end
 	end
 
 	if _G[chat] ~= _G["ChatFrame2"] then
