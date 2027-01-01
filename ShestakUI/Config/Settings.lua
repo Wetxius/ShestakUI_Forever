@@ -60,7 +60,6 @@ C["skins"] = {
 	["minimap_buttons_mouseover"] = true,		-- Addons icons on mouseover
 	-- Addons
 	["ace3"] = false,							-- Ace3 options elements skin
-	["assistedcombat"] = false,					-- Simple Assisted Combat Icon skin
 	["atlasloot"] = false,						-- AtlasLoot skin
 	["bigwigs"] = false,						-- BigWigs skin
 	["capping"] = false,						-- Capping skin
@@ -78,11 +77,9 @@ C["skins"] = {
 	["postal"] = false,							-- Postal skin
 	["questie"] = false,						-- Questie skin
 	["rarescanner"] = false,					-- RareScanner skin
-	["rematch"] = false,						-- Rematch skin
 	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
 	["skada"] = false,							-- Skada skin
 	["vanaskos"] = false,						-- VanasKoS skin
-	["weak_auras"] = false,						-- WeakAuras skin
 }
 
 ----------------------------------------------------------------------------------------
