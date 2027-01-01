@@ -33,6 +33,7 @@ frame:SetScript("OnEvent", function(self, event)
 	-- MinimapCluster.InstanceDifficulty.Default.Border:Hide()
 	-- MinimapCluster.InstanceDifficulty.Default.Background:SetSize(28, 28)
 	-- MinimapCluster.InstanceDifficulty.Default.Background:SetVertexColor(0.6, 0.3, 0)
+	-- MinimapCluster.InstanceDifficulty:SetPassThroughButtons("RightButton", "MiddleButton") -- Allow to work our menu
 
 	-- Guild Instance Difficulty icon
 	-- MinimapCluster.InstanceDifficulty.Guild.Border:Hide()
@@ -54,6 +55,7 @@ frame:SetScript("OnEvent", function(self, event)
 	QueueStatusButton:SetPoint("TOP", Minimap, "TOP", 1, -1)
 	QueueStatusButton:SetParent(Minimap)
 	QueueStatusButton:SetScale(0.5)
+	QueueStatusButton:SetFrameLevel(Minimap:GetFrameLevel() + 2) -- Allow to right-click
 
 	hooksecurefunc(QueueStatusButton, "SetPoint", function(self, _, anchor)
 		if anchor ~= Minimap then
@@ -228,7 +230,6 @@ end)
 --	Right click menu
 ----------------------------------------------------------------------------------------
 local menuFrame = CreateFrame("Frame", "MinimapRightClickMenu", UIParent, "UIDropDownMenuTemplate")
-local guildText = IsInGuild() and ACHIEVEMENTS_GUILD_TAB or LOOKINGFORGUILD
 local journalText = T.client == "ruRU" and ENCOUNTER_JOURNAL or ADVENTURE_JOURNAL
 local micromenu = {
 	{text = CHARACTER_BUTTON, notCheckable = 1, func = function()
@@ -257,8 +258,8 @@ local micromenu = {
 			end
 		end
 	end},
-	{text = ACHIEVEMENT_BUTTON, notCheckable = 1, func = function()
-		ToggleAchievementFrame()
+	{text = LEGACY_BUTTON, notCheckable = 1, func = function()
+		ToggleLegacySystemUI()
 	end},
 	{text = QUESTLOG_BUTTON, notCheckable = 1, func = function()
 		-- if InCombatLockdown() then
@@ -270,7 +271,7 @@ local micromenu = {
 			C_Map.OpenWorldMap()
 		end
 	end},
-	{text = guildText, notCheckable = 1, func = function()
+	{text = ACHIEVEMENTS_GUILD_TAB, notCheckable = 1, func = function()
 		ToggleGuildFrame()
 	end},
 	{text = SOCIAL_BUTTON, notCheckable = 1, func = function()
@@ -341,8 +342,6 @@ local MinimapArea = CreateFrame("Frame", nil, Minimap)
 MinimapArea:SetPassThroughButtons("LeftButton")
 MinimapArea:SetPropagateMouseMotion(true)
 MinimapArea:SetAllPoints()
-MinimapArea:SetFrameLevel(Minimap:GetFrameLevel() + 10)
-
 MinimapArea:SetScript("OnMouseUp", function(_, button)
 	local position = MinimapAnchor:GetPoint()
 	if button == "RightButton" then
