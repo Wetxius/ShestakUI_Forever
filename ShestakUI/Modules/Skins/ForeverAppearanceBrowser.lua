@@ -61,31 +61,20 @@ frame:SetScript("OnEvent", function()
 
 	EventUtil.ContinueOnAddOnLoaded("Blizzard_Collections", function()
 		C_Timer.After(0, function() -- the addon waits for this window too
-			local items = WardrobeCollectionFrame.ItemsCollectionFrame
-			for _, child in next, {items:GetChildren()} do
-				if child.Arrow and child.Background and child ~= items.WeaponDropdown then
-					T.SkinDropDownBox(child)
-				end
-			end
-
-			for _, child in next, {WardrobeCollectionFrame:GetChildren()} do
-				if child.ArmorDropdown and child.Grid then
-					SkinSets(child)
-				end
-			end
-		end)
-	end)
-
-	-- Window with a link
-	hooksecurefunc("CreateFrame", function(_, name)
-		if name == "ForeverAppearanceBrowserWowheadBox" then
-			C_Timer.After(0, function()
-				local box = _G[name]
-				box:SetTemplate("Transparent")
-				box:SetBackdropColor(unpack(C.media.backdrop_color)) -- solid, it opens on top of the collection
-				T.SkinCloseButton(box.Close)
-				T.SkinEditBox(box.Edit)
+			-- Tab with the items
+			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_ARMOR", function(dropdown)
+				if dropdown.isSkinned then return end
+				dropdown.isSkinned = true
+				T.SkinDropDownBox(dropdown)
 			end)
-		end
+
+			-- Tab with the sets
+			Menu.ModifyMenu("MENU_FOREVER_APPEARANCE_BROWSER_SETS", function(filter)
+				local panel = filter:GetParent()
+				if panel.isSkinned then return end
+				panel.isSkinned = true
+				SkinSets(panel)
+			end)
+		end)
 	end)
 end)
