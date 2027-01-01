@@ -1471,6 +1471,7 @@ do
 		{"dbm"},
 		{"details"},
 		{"dominos"},
+		{"forever_appearance_browser"},
 		{"flyout_button"},
 		{"macro_toolkit"},
 		{"mount_journal_enhanced"},
