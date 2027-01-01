@@ -1333,54 +1333,6 @@ function T.SkinFrame(frame, backdrop, x, y)
 	if artFrameOverlay then artFrameOverlay:SetAlpha(0) end
 end
 
--- Skins the widgets of an addon by their type. It can be repeated for widgets that are added later.
--- The addon's own skin can take care of a widget with skipFunc.
-function T.SkinWidgets(parent, skipFunc)
-	for _, child in next, {parent:GetChildren()} do
-		local isDone = child.isSkinned or skipFunc and skipFunc(child)
-		child.isSkinned = true
-
-		if not isDone then
-			local name = child:GetName()
-			local normal = child.GetNormalTexture and child:GetNormalTexture()
-
-			if child:IsObjectType("CheckButton") then
-				T.SkinCheckBox(child)
-			elseif child:IsObjectType("EditBox") then
-				if child.Left then
-					T.SkinEditBox(child)
-				end
-			elseif child.Track and child.Back or child.ScrollUpButton or name and _G[name.."ScrollUpButton"] then
-				T.SkinScrollBar(child)
-			elseif child:IsObjectType("Slider") then
-				T.SkinSlider(child)
-			elseif child.Arrow and child.Background then
-				T.SkinDropDownBox(child)
-			elseif child.Button and child.Left and child.Middle and child.Right then
-				if child.Left:IsShown() then -- hidden if it's only used for a menu
-					T.SkinDropDownBox(child, child:GetWidth())
-				end
-			elseif child.MaximizeButton and child.MinimizeButton then
-				T.SkinMaxMinFrame(child)
-			elseif normal and normal:GetAtlas() == "RedButton-Exit" then
-				local point, anchor, relativePoint, x, y = child:GetPoint()
-				T.SkinCloseButton(child)
-				if point ~= "TOPRIGHT" then -- not in the corner of a window
-					child:ClearAllPoints()
-					child:SetPoint(point, anchor, relativePoint, x, y)
-				end
-			elseif child:IsObjectType("Button") then
-				if child.Left and child.Middle and child.Right then
-					child:SkinButton()
-				end
-			else
-				child.isSkinned = nil
-				T.SkinWidgets(child, skipFunc)
-			end
-		end
-	end
-end
-
 function T.CreateBorderTexture(f)
 	local top = f:CreateTexture(nil, "BORDER", nil, 1)
 	top:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
