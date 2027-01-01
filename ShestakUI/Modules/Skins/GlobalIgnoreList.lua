@@ -188,37 +188,24 @@ frame:SetScript("OnEvent", function()
 		SkinWindow()
 	end)
 
-	-- Everything else is created when it is needed
-	local function SkinPopup(popup)
-		popup:SetTemplate("Transparent")
-		popup:SetBackdropColor(unpack(C.media.backdrop_color)) -- solid, it opens on top of the lists
+	-- Button and tooltip in the group finder, the addon creates both when they are needed
+	local function SkinGroupFinder()
+		if not GILLFGButton or GILLFGButton.isSkinned then return end
+		GILLFGButton.isSkinned = true
+		GILLFGButton:SkinButton()
+
+		hooksecurefunc("LFGBrowseSearchEntryTooltip_UpdateAndShow", function()
+			if not GILLFGTooltip or GILLFGTooltip.backdrop then return end
+			GILLFGTooltip.NineSlice:SetAlpha(0)
+			GILLFGTooltip:CreateBackdrop("Transparent")
+			GILLFGTooltip.backdrop:SetAllPoints()
+		end)
 	end
 
-	local function SkinDialog(dialog)
-		SkinPopup(dialog)
-		T.SkinEditBox(dialog.edit)
-		dialog.button1:SkinButton()
-		dialog.button2:SkinButton()
-	end
-
-	local skins = {
-		GIL_ContextMenu = SkinPopup,
-		GILLFGButton = function(button) -- group finder
-			button:SkinButton()
-		end,
-		GILLFGTooltip = function(tooltip) -- group finder
-			tooltip.NineSlice:SetAlpha(0)
-			tooltip:CreateBackdrop("Transparent")
-			tooltip.backdrop:SetAllPoints()
-		end
-	}
-
-	hooksecurefunc("CreateFrame", function(_, name)
-		local skin = type(name) == "string" and (skins[name] or name:find("^GIL_Dialog") and SkinDialog)
-		if skin then
-			C_Timer.After(0, function() -- the addon adds its backdrop and buttons first
-				skin(_G[name])
-			end)
-		end
+	EventUtil.ContinueOnAddOnLoaded("Blizzard_GroupFinder_VanillaStyle", function()
+		hooksecurefunc("LFGBrowseSearchEntry_Update", function()
+			if GILLFGButton and GILLFGButton.isSkinned then return end
+			C_Timer.After(0, SkinGroupFinder) -- the addon creates the button after this
+		end)
 	end)
 end)
