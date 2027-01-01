@@ -1463,7 +1463,6 @@ do
 	ace3:SetPoint("TOPLEFT", subheader, "BOTTOMLEFT", 0, -8)
 
 	local skinTable = {
-		{"assistedcombat"},
 		{"atlasloot"},
 		{"bigwigs"},
 		{"capping"},
@@ -1481,11 +1480,9 @@ do
 		{"postal"},
 		{"questie"},
 		{"rarescanner"},
-		{"rematch"},
 		{"simple_addon_manager"},
 		{"skada"},
 		{"vanaskos"},
-		{"weak_auras"},
 	}
 
 	local last
