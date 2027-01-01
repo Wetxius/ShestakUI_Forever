@@ -72,7 +72,6 @@ C["skins"] = {
 	["macro_toolkit"] = false,					-- Macro Toolkit skin
 	["mount_journal_enhanced"] = false,			-- Mount Journal Enhanced skin
 	["my_role_play"] = false,					-- MyRolePlay skin
-	["layer_anarchy"] = false,					-- Layer Anarchy skin
 	["layer_swap"] = false,						-- LayerSwap skin
 	["naowh_forever"] = false,					-- NaowhForever skin
 	["opie"] = false,							-- OPie skin

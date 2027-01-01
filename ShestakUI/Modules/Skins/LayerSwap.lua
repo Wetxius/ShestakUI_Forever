@@ -39,7 +39,7 @@ frame:SetScript("OnEvent", function()
 		field.backdrop:SetPoint("BOTTOMRIGHT", 0, -1)
 	end
 
-	-- The panel has no name
+	-- The panel has no name, it's found through its close button
 	local panel
 	local function SkinPanel()
 		panel:SetTemplate("Transparent")
@@ -57,14 +57,22 @@ frame:SetScript("OnEvent", function()
 		panel.swapButton:SkinButton()
 		panel.hostButton:SkinButton()
 
-		for _, region in next, {panel.lang:GetRegions()} do
-			if region:IsObjectType("Texture") and region:GetDrawLayer() ~= "ARTWORK" then
-				region:SetTexture(nil)
-			end
+		-- Language, its background and its four edges come first and have no name
+		for i = 1, 5 do
+			select(i, panel.lang:GetRegions()):SetTexture(nil)
 		end
+		panel.lang:DisableDrawLayer("HIGHLIGHT")
 		panel.lang:SetTemplate("Overlay")
 		panel.lang:HookScript("OnEnter", T.SetModifiedBackdrop)
 		panel.lang:HookScript("OnLeave", T.SetOriginalBackdrop)
+		panel.lang:HookScript("OnClick", function() -- creates its menu
+			local menu = panel.langMenu
+			if menu and not menu.isSkinned then
+				menu.isSkinned = true
+				SkinPopup(menu)
+				menu.fold.yes:SkinButton()
+			end
+		end)
 	end
 
 	local function SkinOptions(options)
@@ -98,12 +106,9 @@ frame:SetScript("OnEvent", function()
 
 		-- Window with a link
 		local link = options.alsoLink
+		local close = link:GetChildren()
 		SkinPopup(link)
-		for _, child in next, {link:GetChildren()} do
-			if child:IsObjectType("Button") then
-				T.SkinCloseButton(child)
-			end
-		end
+		T.SkinCloseButton(close)
 		link.field:SetFrameLevel(link.field:GetFrameLevel() + 1)
 		SkinField(link.field)
 	end
@@ -136,11 +141,6 @@ frame:SetScript("OnEvent", function()
 					panel = parent
 					SkinPanel()
 				end
-			end)
-		elseif panel and parent == panel and not name and template == "BackdropTemplate" then -- language menu
-			C_Timer.After(0, function()
-				SkinPopup(panel.langMenu)
-				panel.langMenu.fold.yes:SkinButton()
 			end)
 		end
 	end)

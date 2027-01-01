@@ -202,7 +202,6 @@
 	<Script file="Modules\Skins\MacroToolkit.lua"/>
 	<Script file="Modules\Skins\MountJournalEnhanced.lua"/>
 	<Script file="Modules\Skins\MyRolePlay.lua"/>
-	<Script file="Modules\Skins\LayerAnarchy.lua"/>
 	<Script file="Modules\Skins\LayerSwap.lua"/>
 	<Script file="Modules\Skins\NaowhForever.lua"/>
 	<Script file="Modules\Skins\OPie.lua"/>

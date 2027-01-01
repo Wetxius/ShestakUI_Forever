@@ -1475,7 +1475,6 @@ do
 		{"macro_toolkit"},
 		{"mount_journal_enhanced"},
 		{"my_role_play"},
-		{"layer_anarchy"},
 		{"layer_swap"},
 		{"naowh_forever"},
 		{"opie"},
