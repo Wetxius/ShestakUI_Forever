@@ -94,7 +94,7 @@ local applystyle = function(bar)
 
 	-- Create or reparent and use icon background
 	local ibg = nil
-	if bar.candyBarIconFrame:GetTexture() then
+	if bar:IsIconVisible() then -- the texture is set after the style
 		if #freebg > 0 then
 			ibg = table.remove(freebg)
 		else
@@ -148,15 +148,17 @@ local function registerStyle(myProfile)
 	BigWigsAPI:RegisterBarStyle("ShestakUI", {
 		apiVersion = 1,
 		version = 10,
-		GetSpacing = function() return T.Scale(13) end,
+		barSpacing = 13,
 		ApplyStyle = applystyle,
 		BarStopped = freestyle,
 		GetStyleName = function() return "ShestakUI" end,
 	})
 
 	if BigWigsLoader and myProfile and myProfile.barStyle == "ShestakUI" then
-		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function()
-			BigWigsProximityAnchor:SetTemplate("Transparent")
+		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_FrameCreated", function(_, frame, name)
+			if name == "Proximity" then
+				frame:SetTemplate("Transparent")
+			end
 		end)
 
 		BigWigsLoader.RegisterMessage("BigWigs_Plugins", "BigWigs_BarEmphasized", function(_, _, bar)
@@ -175,8 +177,8 @@ f:SetScript("OnEvent", function(_, event, addon)
 		if addon == "BigWigs_Plugins" then
 			local myProfile
 			if BigWigs3DB then
-				if BigWigs3DB.profileKeys and BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
-					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigs3DB.profileKeys[UnitName("player").." - "..GetRealmName()]]
+				if BigWigs3DB.namespaces and BigWigs3DB.namespaces.BigWigs_Plugins_Bars and BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles then
+					myProfile = BigWigs3DB.namespaces.BigWigs_Plugins_Bars.profiles[BigWigsLoader.db:GetCurrentProfile()]
 				end
 				if not myProfile then
 					StaticPopup_Show("SETTINGS_BIGWIGS")
@@ -208,6 +210,7 @@ function T.UploadBW()
 	local bars = BigWigs:GetPlugin("Bars", true)
 	if bars then
 		bars.db.profile.barStyle = "ShestakUI"
+		bars.db.profile.spacing = 13
 		bars.db.profile.fontName = "Hooge"
 		--FIXME bars.db.profile.BigWigsAnchor_width = 185
 		-- bars.db.profile.BigWigsAnchor_x = 188 / UIParent:GetEffectiveScale()
@@ -226,7 +229,7 @@ function T.UploadBW()
 			-- bars.db.profile.BigWigsEmphasizeAnchor_y = 400 * UIParent:GetEffectiveScale()
 		-- end
 	end
-	local mess = BigWigs:GetPlugin("Messages")
+	local mess = BigWigs:GetPlugin("Messages", true)
 	if mess then
 		mess.db.profile.fontName = "Calibri"
 		mess.db.profile.fontSize = 20
@@ -238,12 +241,15 @@ function T.UploadBW()
 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_x = 665
 		-- mess.db.profile.BWEmphasizeCountdownMessageAnchor_y = 477
 	end
-	local prox = BigWigs:GetPlugin("Proximity")
+	local prox = BigWigs:GetPlugin("Proximity", true)
 	if prox then
 		prox.db.profile.fontName = "Calibri"
 		prox.db.profile.objects.ability = false
 	end
-	BigWigs:GetPlugin("AltPower").db.profile.fontName = "Calibri"
+	local altPower = BigWigs:GetPlugin("AltPower", true)
+	if altPower then
+		altPower.db.profile.fontName = "Calibri"
+	end
 	BigWigsIconDB.hide = true
 	if InCombatLockdown() then
 		print("|cffffff00"..ERR_NOT_IN_COMBAT.."|r")
@@ -267,7 +273,7 @@ StaticPopupDialogs.SETTINGS_BIGWIGS = {
 
 SlashCmdList.BWSKIN = function()
 	SlashCmdList["BigWigs"]()
-	HideUIPanel(InterfaceOptionsFrame)
+	BigWigsOptions:Close()
 	StaticPopup_Show("SETTINGS_BIGWIGS")
 end
 SLASH_BWSKIN1 = "/bwskin"
