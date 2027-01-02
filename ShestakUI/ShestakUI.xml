@@ -199,6 +199,7 @@
 	<Script file="Modules\Skins\Dominos.lua"/>
 	<Script file="Modules\Skins\ForeverAppearanceBrowser.lua"/>
 	<Script file="Modules\Skins\FlyoutButtonCustom.lua"/>
+	<Script file="Modules\Skins\GlobalIgnoreList.lua"/>
 	<Script file="Modules\Skins\MacroToolkit.lua"/>
 	<Script file="Modules\Skins\MountJournalEnhanced.lua"/>
 	<Script file="Modules\Skins\MyRolePlay.lua"/>
