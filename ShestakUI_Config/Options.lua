@@ -1463,6 +1463,7 @@ do
 	ace3:SetPoint("TOPLEFT", subheader, "BOTTOMLEFT", 0, -8)
 
 	local skinTable = {
+		{"allthethings"},
 		{"atlasloot"},
 		{"bigwigs"},
 		{"capping"},
