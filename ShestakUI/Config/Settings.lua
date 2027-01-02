@@ -81,6 +81,7 @@ C["skins"] = {
 	["simple_addon_manager"] = false,			-- Simple Addon Manager skin
 	["skada"] = false,							-- Skada skin
 	["vanaskos"] = false,						-- VanasKoS skin
+	["zmap"] = false,							-- Zmap skin
 }
 
 ----------------------------------------------------------------------------------------
