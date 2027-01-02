@@ -68,7 +68,6 @@ C["skins"] = {
 	["details"] = false,						-- Details skin
 	["dominos"] = false,						-- Dominos skin
 	["forever_appearance_browser"] = false,		-- Forever Appearance Browser skin
-	["flyout_button"] = false,					-- FlyoutButtonCustom skin
 	["global_ignore_list"] = false,				-- Global Ignore List skin
 	["macro_toolkit"] = false,					-- Macro Toolkit skin
 	["mount_journal_enhanced"] = false,			-- Mount Journal Enhanced skin
