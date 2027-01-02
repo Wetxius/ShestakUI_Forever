@@ -116,6 +116,7 @@ L.skins_rarescanner = "RareScanner"
 L.skins_simple_addon_manager = "Simple Addon Manager"
 L.skins_skada = "Skada"
 L.skins_vanaskos = "VanasKoS"
+L.skins_zmap = "Zmap"
 L.skins_minimap_buttons_mouseover = "Addons icons on mouseover"
 L.skins_bubbles = "Skin Blizzard chat bubbles"
 

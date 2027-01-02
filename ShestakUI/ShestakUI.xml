@@ -211,6 +211,7 @@
 	<Script file="Modules\Skins\SimpleAddonManager.lua"/>
 	<Script file="Modules\Skins\Skada.lua"/>
 	<Script file="Modules\Skins\VanasKoS.lua"/>
+	<Script file="Modules\Skins\Zmap.lua"/>
 
 	<Script file="Modules\Tooltip\Tooltip.lua"/>
 	<Script file="Modules\Tooltip\HyperLink.lua"/>
