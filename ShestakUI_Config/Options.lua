@@ -1471,7 +1471,6 @@ do
 		{"details"},
 		{"dominos"},
 		{"forever_appearance_browser"},
-		{"flyout_button"},
 		{"global_ignore_list"},
 		{"macro_toolkit"},
 		{"mount_journal_enhanced"},
