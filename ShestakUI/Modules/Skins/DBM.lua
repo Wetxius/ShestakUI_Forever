@@ -9,11 +9,13 @@ local backdrop = {
 	insets = {left = 0, right = 0, top = 0, bottom = 0},
 }
 
+local coreSkinned, guiSkinned
 local DBMSkin = CreateFrame("Frame")
 DBMSkin:RegisterEvent("PLAYER_LOGIN")
 DBMSkin:RegisterEvent("ADDON_LOADED")
-DBMSkin:SetScript("OnEvent", function()
-	if C_AddOns.IsAddOnLoaded("DBM-Core") then
+DBMSkin:SetScript("OnEvent", function(self)
+	if not coreSkinned and C_AddOns.IsAddOnLoaded("DBM-Core") then
+		coreSkinned = true
 		local function SkinBars(self)
 			for bar in self:GetBarIterator() do
 				if not bar.injected then
@@ -129,6 +131,7 @@ DBMSkin:SetScript("OnEvent", function()
 						tbar:SetAlpha(1)
 						frame:SetAlpha(1)
 						frame:Show()
+						bar:SetVariance()
 						bar:Update(0)
 						bar.injected = true
 					end
@@ -154,20 +157,14 @@ DBMSkin:SetScript("OnEvent", function()
 				end
 			end)
 		end
-		local replace = string.gsub
-		local old = RaidNotice_AddMessage
-		RaidNotice_AddMessage = function(noticeFrame, textString, colorInfo)
-			if textString:find(" |T") then
-				textString = replace(textString, "(:12:12)", ":13:13:0:0:64:64:5:59:5:59")
-			end
-			return old(noticeFrame, textString, colorInfo)
-		end
 	end
-	if C_AddOns.IsAddOnLoaded("DBM-GUI") then
+	if not guiSkinned and C_AddOns.IsAddOnLoaded("DBM-GUI") then
+		guiSkinned = true
 		tinsert(UISpecialFrames, "DBM_GUI_OptionsFrame")
 		_G["DBM_GUI_OptionsFrame"]:StripTextures()
 		_G["DBM_GUI_OptionsFrame"]:SetTemplate("Transparent")
 		_G["DBM_GUI_OptionsFramePanelContainer"]:SetTemplate("Overlay")
+		_G["DBM_GUI_OptionsFrameList"]:GetParent():StripTextures() -- border around both lists
 
 		_G["DBM_GUI_OptionsFrameTab1"]:ClearAllPoints()
 		_G["DBM_GUI_OptionsFrameTab1"]:SetPoint("TOPLEFT", _G["DBM_GUI_OptionsFrameList"], "TOPLEFT", 10, 30)
@@ -183,7 +180,9 @@ DBMSkin:SetScript("OnEvent", function()
 
 		local buttons = {
 			"DBM_GUI_OptionsFrameWebsiteButton",
-			"DBM_GUI_OptionsFrameOkay"
+			"DBM_GUI_OptionsFrameOkay",
+			"DBM_GUI_OptionsFrameCollapseButton",
+			"DBM_GUI_OptionsFrameSearchClear"
 		}
 
 		for i = 1, #buttons do
@@ -193,19 +192,18 @@ DBMSkin:SetScript("OnEvent", function()
 			end
 		end
 
+		if DBM_GUI_OptionsFrameSearchBox then
+			T.SkinEditBox(DBM_GUI_OptionsFrameSearchBox, nil, 18)
+		end
+
 		DBM_GUI_OptionsFrameTab1:SetPoint("TOPLEFT", DBM_GUI_OptionsFrameList, "TOPLEFT", 10, 38)
 
-		local tabs = {
-			"DBM_GUI_OptionsFrameTab1",
-			"DBM_GUI_OptionsFrameTab2",
-			"DBM_GUI_OptionsFrameTab3",
-			"DBM_GUI_OptionsFrameTab4",
-			"DBM_GUI_OptionsFrameTab5"
-		}
-
-		for i = 1, #tabs do
-			local tab = _G[tabs[i]]
+		for i = 1, 8 do
+			local tab = _G["DBM_GUI_OptionsFrameTab"..i]
 			if tab then
+				tab.Left:SetAlpha(0) -- the game sets these textures again
+				tab.Middle:SetAlpha(0)
+				tab.Right:SetAlpha(0)
 				T.SkinTab(tab, true)
 			end
 		end
@@ -221,6 +219,9 @@ DBMSkin:SetScript("OnEvent", function()
 				T.SkinScrollBar(scrollBar)
 			end
 		end
+	end
+	if coreSkinned and guiSkinned then
+		self:UnregisterAllEvents()
 	end
 end)
 
